@@ -1,0 +1,171 @@
+\clearpage
+\section{自编码器与变分自编码器}
+\label{sec:L08}
+
+\begin{readbox}
+\textbf{入门（约 30 分钟）}：苹果书第 11 章“自编码器”。
+
+\textbf{Bishop 先复习两节你熟悉的内容}（都只需翻 20 分钟）：
+\begin{itemize}
+  \item 15.4 证据下界（中译本第 412–417 页）：用 ELBO 重新推导 EM 算法，式 (15.52)–(15.54) 和图 15.13–15.16 是本讲的地基。
+  \item 16.2 概率潜变量（第 430–439 页）：概率 PCA 与因子分析。重点看后验式 (16.43) 和“潜空间旋转不可识别”的两处讨论（第 433 页、第 434–435 页）。
+  \item 16.3 证据下界（第 439–444 页）：同一个下界用于连续潜变量，16.3.3 节是因子分析的 EM，浏览即可。
+\end{itemize}
+\textbf{Bishop 精读}：
+\begin{itemize}
+  \item 16.4 非线性潜变量模型（第 444–449 页）：16.4.2 似然函数（式 (16.82)–(16.83)，为什么直接用 Monte Carlo 算似然行不通）；16.4.4 构建生成式模型的 4 种方法（第 448 页），这一小节是第 8、9 讲的路线图。
+  \item 第 19 章 自编码器（第 479–491 页）：19.1.1–19.1.2 线性与深度自编码器（第 480–482 页）；19.1.4 去噪自编码器（第 482 页，和第 9 讲有关）；19.1.5 掩蔽自编码器（第 483 页）；19.2 变分自编码器（第 484 页起），式 (19.10)–(19.19)、图 19.7–19.11。
+\end{itemize}
+\textbf{Prince 对照}：第 17 章。图 17.1–17.3（潜变量模型怎样生成数据）、图 17.4–17.6（Jensen 不等式与 ELBO）、图 17.7–17.8（后验与变分近似）、图 17.9–17.11（VAE 的结构与重参数化）、图 17.15（EM 算法）。Prince 第 17 章比 Bishop 讲得更慢，推导卡住时先看它。注意两本书的参数记号相反：Bishop 的解码器参数是 $\vw$、编码器是 $\vphi$；Prince 的解码器是 $\vphi$、编码器是 $\vtheta$。
+\end{readbox}
+
+\subsection{先建立直觉}
+
+自编码器的想法很简单：训练一个网络把输入原样输出，但中间经过一个很窄的瓶颈。网络被迫把数据压缩进瓶颈，瓶颈处的表示就是一种降维。线性时它就是主成分分析（图~\ref{fig:L08-ae}(a)）；加上非线性层，它能学到弯曲的低维结构（图~\ref{fig:L08-ae}(b)）。
+
+但普通自编码器不是概率模型，不能用来“生成”新数据：瓶颈空间里随便取一点，解码出来的东西不一定像真实数据。变分自编码器（VAE）把它改造成一个潜变量模型：
+\[
+  \vz\sim\Normal(\mathbf 0,\mI),\qquad \vx\mid\vz\sim p(\vx\mid\vz,\vw),
+\]
+其中条件分布的参数由一个网络（解码器）给出。这个结构你非常熟悉：把 $\vz$ 换成随机效应、解码器换成条件均值模型，就是 GLMLMM 讲义里 Fitzmaurice 第 14 章的广义线性混合模型。困难也一样：边际似然 $p(\vx)=\int p(\vx\mid\vz)p(\vz)\,\mathrm d\vz$ 积不出来。GLMM 的对策是 Laplace 近似、Gauss–Hermite 积分或 PQL；VAE 的对策是\emph{变分推断}：用另一个网络（编码器）给出后验的近似 $q(\vz\mid\vx)$，然后最大化 EM 里那个证据下界（ELBO）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L08-autoencoder.pdf}
+\caption{模拟数据：400 个点分布在一段圆弧附近，瓶颈只有 1 维。(a) 线性自编码器的最优解就是第一主成分：所有点被投影到一条直线上。(b) 深度自编码器（编码器和解码器各有一个 32 单元的 tanh 隐藏层）学到了弧形的一维流形，重建误差约为 PCA 的 6\%。细线连接原始点和它的重建。}
+\label{fig:L08-ae}
+\end{figure}
+
+\subsection{统计对照}
+
+{\small
+\begin{longtable}{@{}p{3.2cm} p{4.0cm} p{7.3cm}@{}}
+\caption{第 8 讲的统计对照}\label{tab:L08-bridge}\\
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endfirsthead
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+线性自编码器 & 主成分分析（ESL 14.5）；以 $\mX$ 为结局、$\mX$ 为协变量的降秩回归 & Bishop 19.1.1：平方误差下最优解张成前 $M$ 个主成分的子空间，但网络权重本身不必是正交的主成分方向 \\
+深度自编码器 & 非线性主成分、主曲线与主曲面（ESL 14.5.2） & 没有唯一解，学到的流形取决于初始化和正则化 \\
+潜变量 $\vz$ & 随机效应；因子分析的公因子 & 先验 $\Normal(\mathbf 0,\mI)$ 对旋转不变，所以 $\vz$ 只识别到一个旋转（Bishop 16.2.2），和因子分析的因子旋转是同一个问题 \\
+解码器 $p(\vx\mid\vz,\vw)$ & 给定随机效应的条件模型（GLMM 的条件分布） & 条件均值是 $\vz$ 的任意非线性函数，而不是 $\mathbf Z\mathbf b$ 这样的线性项 \\
+边际似然 $p(\vx)$ & GLMM 的边际似然：对随机效应积分 & 积不出来；直接 Monte Carlo（式 (16.83)）方差极大，见推导~\ref{der:L08-elbo} \\
+真实后验 $p(\vz\mid\vx)$ & 随机效应的后验；经验 Bayes 预测（BLUP） & 线性 Gaussian 时有闭式解（式 (16.43)），非线性时没有 \\
+编码器 $q(\vz\mid\vx,\vphi)$ & 用一个回归函数直接从 $\vx$ 预测后验的均值和方差 & “摊销推断”（19.2.1）：不为每个观测单独求后验，而是学一个对所有观测通用的映射，代价是近似误差（摊销缺口） \\
+ELBO & EM 算法里的下界 $\mathcal L(q,\theta)$（Bishop 15.4） & EM 的 E 步令 $q$ 等于真实后验，缺口为 0；VAE 的 $q$ 被限定为 Gaussian，缺口一般不为 0（图~\ref{fig:L08-gap}） \\
+ELBO 的两项 & 拟合优度 + 惩罚：期望对数似然减去“后验离先验多远” & 像惩罚似然：KL 项把每个观测的后验往先验收缩 \\
+$\beta$-VAE & 调节惩罚强度的系数，类似岭回归的 $\lambda$ & $\beta>1$ 时是更松的下界，$\beta<1$ 时不再是下界 \\
+重参数化 $\vz=\vmu+\vsigma\odot\vepsilon$ & 位置-尺度族；对积分求导时把随机性移到与参数无关的 $\vepsilon$ 上 & 只适用于连续潜变量；离散潜变量要用得分函数估计量（推导~\ref{der:L08-reparam}） \\
+得分函数估计量（REINFORCE） & 用统计里的得分 $\nabla_{\vphi}\ln q$ 构造的无偏梯度估计 & 无偏但方差大（图~\ref{fig:L08-rep}） \\
+去噪自编码器（19.1.4） & 由带噪观测预测真值：$\E[\vx\mid\tilde\vx]$ & Gaussian 噪声下恰好有 $\E[\vx\mid\tilde\vx]-\tilde\vx=\sigma^2\nabla_{\tilde\vx}\ln p(\tilde\vx)$（Tweedie 公式）：学会去噪就学会了带噪数据的得分，这是第 9 讲扩散模型的出发点 \\
+掩码自编码器（19.1.5，书上译“掩蔽”） & 和 BERT 一样的“填空”（第 7 讲） & Bishop 图 19.6 的例子遮住了 80\% 的图块仍能重建，说明图像的冗余度极高 \\
+\end{longtable}
+}
+
+\subsection{核心公式与结构}
+
+\paragraph{线性自编码器就是 PCA。}Bishop 19.1.1 节：网络 $D\to M\to D$，平方误差，隐藏层线性时，误差函数的全局最小点把数据投影到前 $M$ 个主成分张成的子空间上，与 ESL 14.5 节的 PCA 完全一致。有意思的是，即使这一个隐藏层用非线性激活（输出层仍是线性的），最优解仍然是投影到主成分子空间（Bourlard 与 Kamp 1988）。要学到非线性结构，必须像图 19.2 那样在瓶颈两侧各加一层非线性隐藏层，图~\ref{fig:L08-ae}(b) 就是这样的网络。
+
+\paragraph{从潜变量模型到 VAE。}VAE 的生成模型与概率 PCA（Bishop 16.2 节）只差一处：
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & 概率 PCA & VAE \\
+\midrule
+先验 & $\vz\sim\Normal(\mathbf 0,\mI)$ & 同左 \\
+条件分布 & $\vx\mid\vz\sim\Normal(\mW\vz+\vmu,\ \sigma^2\mI)$ & $\vx\mid\vz\sim\Normal(\mathbf g(\vz,\vw),\ \sigma^2\mI)$，$\mathbf g$ 是网络 \\
+边际似然 & $\Normal(\vmu,\ \mW\mW\T+\sigma^2\mI)$，闭式 & 积不出来 \\
+后验 & $\Normal\bigl(\mathbf M^{-1}\mW\T(\vx-\vmu),\ \sigma^2\mathbf M^{-1}\bigr)$，式 (16.43) & 没有闭式 \\
+估计 & EM，或直接最大化似然 & 最大化 ELBO \\
+\bottomrule
+\end{tabular}
+\end{center}
+线性时后验的均值是 $\vx$ 的线性函数、协方差是常数，所以一个“线性编码器”就能精确表示后验，ELBO 的缺口为 0，VAE 退化成概率 PCA。一个细节：后验协方差 $\sigma^2\mathbf M^{-1}$ 一般不是对角阵，而 VAE 的编码器通常只给对角协方差；不过利用旋转的自由度，总可以选 $\mW$ 的各列互相正交（式 (16.46) 取 $\mathbf R=\mI$），这时 $\mathbf M$ 是对角阵，对角的 $q$ 也能精确等于后验。非线性时后验可能是任何形状，Gaussian 的 $q$ 只是近似。
+
+\begin{derivationbox}[推导 1：ELBO，以及它和 EM 的关系]
+\label{der:L08-elbo}
+对任意分布 $q(\vz)$，Bishop 式 (15.52) 的分解对每个观测都成立：
+\[
+  \ln p(\vx\mid\vw)=\underbrace{\E_{q}\!\left[\ln\frac{p(\vx\mid\vz,\vw)\,p(\vz)}{q(\vz)}\right]}_{\mathcal L(q,\vw)\ (\text{ELBO})}+\KL\bigl(q(\vz)\,\|\,p(\vz\mid\vx,\vw)\bigr).
+\]
+KL 非负，所以 $\mathcal L\le\ln p(\vx)$，缺口恰好是 $q$ 与真实后验的 KL 散度。把 $\mathcal L$ 换一种写法（式 (19.14)）：
+\[
+  \mathcal L=\underbrace{\E_{q}\bigl[\ln p(\vx\mid\vz,\vw)\bigr]}_{\text{重建：拟合数据}}-\underbrace{\KL\bigl(q(\vz)\,\|\,p(\vz)\bigr)}_{\text{后验不要离先验太远}} .
+\]
+\begin{itemize}
+  \item \textbf{EM}：E 步取 $q=p(\vz\mid\vx,\vw^{\text{old}})$，缺口变成 0；M 步对 $\vw$ 最大化 $\mathcal L$。前提是后验算得出来（混合模型、因子分析都可以）。
+  \item \textbf{VAE}：后验算不出来，就让 $q(\vz\mid\vx,\vphi)=\Normal\bigl(\vmu(\vx,\vphi),\operatorname{diag}\vsigma^2(\vx,\vphi)\bigr)$，由编码器给出参数，对 $\vw$ 和 $\vphi$ 同时做梯度上升。$q$ 的形状受限，缺口一般降不到 0（Bishop 图 19.9）。
+\end{itemize}
+为什么不直接用 Monte Carlo 估计 $p(\vx)=\E_{p(\vz)}[p(\vx\mid\vz)]$（式 (16.83)）？因为从先验里抽的 $\vz$ 绝大多数解码出来和 $\vx$ 毫不相干，$p(\vx\mid\vz)$ 几乎为 0，少数抽中的样本主导估计，方差极大。用 $q(\vz\mid\vx)$ 作为重要性抽样的提议分布就好得多，这正是编码器的另一种理解。
+
+第二项是两个 Gaussian 之间的 KL 散度，有闭式：
+\[
+  \KL\bigl(q(\vz\mid\vx)\,\|\,\Normal(\mathbf 0,\mI)\bigr)=-\frac12\sum_{j=1}^{M}\bigl(1+\ln\sigma_j^2-\mu_j^2-\sigma_j^2\bigr).
+\]
+注意前面的负号：Bishop 式 (19.15) 漏了它（英文原版同样如此）；式 (19.19) 里的符号是对的。
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/L08-elbo-gap.pdf}
+\caption{ELBO 的缺口（数值积分）。模型 $z\sim\Normal(0,1)$，$x\mid z\sim\Normal(z^2,0.3^2)$，观测到 $x^*=1.5$ 时，$z$ 可能是 $\pm\sqrt{1.5}$，后验有两个峰。在所有 Gaussian 分布里使 ELBO 最大的 $q$ 只盖住其中一个峰；缺口 $0.703$ 非常接近 $\ln2\approx0.693$，因为 $q$ 只覆盖了一半的后验概率。最大化 ELBO 等于最小化 $\KL(q\,\|\,p)$，它宁可漏掉一个峰，也不愿把概率放到两峰之间后验几乎为 0 的地方。}
+\label{fig:L08-gap}
+\end{figure}
+
+\begin{derivationbox}[推导 2：重参数化技巧与得分函数估计量]
+\label{der:L08-reparam}
+要对 ELBO 的第一项求关于编码器参数的梯度，形式是 $\nabla_{\mu}\E_{z\sim\Normal(\mu,\sigma^2)}[f(z)]$。直接从 $q$ 抽样再求导行不通：抽出的 $z$ 是一个数，看不出它怎样随 $\mu$ 变化（Bishop 图 19.10）。两种办法：
+\begin{enumerate}
+  \item \textbf{得分函数估计量}：$\nabla_\mu\E_q[f(z)]=\E_q\bigl[f(z)\,\nabla_\mu\ln q(z)\bigr]$，用的正是统计里的得分函数。它对任何分布都适用，离散的也行，但方差往往很大。
+  \item \textbf{重参数化}：写 $z=\mu+\sigma\varepsilon$，$\varepsilon\sim\Normal(0,1)$ 与参数无关（式 (19.17)），于是 $\nabla_\mu\E[f(z)]=\E_\varepsilon\bigl[f'(\mu+\sigma\varepsilon)\bigr]$，梯度可以穿过抽样这一步反向传播（图 19.11）。
+\end{enumerate}
+例：$f(z)=z^2$，$\sigma=1$，真梯度是 $2\mu$。单个样本时，重参数化估计量是 $2(\mu+\varepsilon)$，标准差恒为 2；得分函数估计量是 $z^2(z-\mu)$，标准差随 $\mu$ 迅速变大（图~\ref{fig:L08-rep}）。
+
+Bishop 式 (19.18) 写成了 $\mu_j\varepsilon_{nj}^{(l)}+\sigma_j^2$：$\mu$ 和 $\sigma$ 的位置写反了，标准差也错写成了方差（英文原版同样如此，算法 19.1 里抄了同一行），正确的是 $z_{nj}^{(l)}=\mu_j(\vx_n,\vphi)+\sigma_j(\vx_n,\vphi)\,\varepsilon_{nj}^{(l)}$，与式 (19.17) 和式 (19.19) 下面的说明一致。
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L08-reparam.pdf}
+\caption{估计 $\frac{\mathrm d}{\mathrm d\mu}\E_{z\sim\Normal(\mu,1)}[z^2]=2\mu$ 的两种单样本估计量（模拟）。(a) $\mu=2$ 时两者都以真值 4 为中心，得分函数估计量的分布偏斜、尾巴很长（右尾已截断）。(b) 重参数化估计量的标准差恒为 2；得分函数估计量的标准差在 $\mu=2$ 时为 $\sqrt{87}\approx9.3$（一般地为 $\sqrt{\mu^4+14\mu^2+15}$），并随 $\mu$ 继续增大。}
+\label{fig:L08-rep}
+\end{figure}
+
+\paragraph{VAE 的训练与生成。}Bishop 算法 19.1：对小批量里每个 $\vx_n$，编码器给出 $\vmu_n,\vsigma_n$；抽 $\vepsilon$（通常只抽一个），算 $\vz_n=\vmu_n+\vsigma_n\odot\vepsilon$；解码器给出 $p(\vx_n\mid\vz_n)$；按式 (19.19) 算 ELBO，反向传播更新两个网络。训练完生成新数据时，扔掉编码器，从先验 $\Normal(\mathbf 0,\mI)$ 抽 $\vz$ 送进解码器。
+
+\paragraph{去噪自编码器与得分。}Bishop 19.1.4 节：给输入加噪声 $\tilde\vx=\vx+\sigma\vepsilon$，训练网络还原 $\vx$。平方误差下，最优的网络输出是 $\E[\vx\mid\tilde\vx]$。统计里有一个漂亮的结果（Tweedie 公式）：
+\[
+  \E[\vx\mid\tilde\vx]=\tilde\vx+\sigma^2\nabla_{\tilde\vx}\ln p(\tilde\vx),
+\]
+其中 $p(\tilde\vx)$ 是带噪数据的边际密度。所以学会去噪，就学会了带噪数据分布的得分 $\nabla\ln p$（Bishop 图 19.4 的箭头）。这是第 9 讲扩散模型的核心，在那里再推导。
+
+\begin{pitfallbox}
+\begin{enumerate}
+  \item \textbf{书上几处有误}：式 (19.15) 的 KL 少了负号；式 (19.18) 和算法 19.1 应为 $z=\mu+\sigma\varepsilon$；第 491 页讲 $\beta$-VAE 时两次把 KL 项说成式 (19.14) 的“第一项”（应为第二项），并且按 $\beta$ 乘在 KL 项前的通常定义，调节方向也说反了：重建差时应减小 $\beta$，生成的样本差时应增大 $\beta$。这些英文原版同样有误，不是翻译问题（\texttt{DeepLearning/书库/勘误.md} 已收录前几处）。
+  \item \textbf{潜变量的单个维度不一定有含义}：先验对旋转不变，$\vz$ 只识别到一个旋转，和因子分析一样。说“第 3 个潜变量代表物体大小”之前，要先说明用了什么约束来固定方向（Prince 图 17.14 的“解耦”就是在做这类约束）。
+  \item \textbf{ELBO 不是对数似然}：它只是下界，缺口取决于 $q$ 有多灵活。两个模型的 ELBO 比较，不完全等于似然比较；要比较似然，用重要性抽样估计 $\ln p(\vx)$。
+  \item \textbf{后验坍缩}：解码器太强（例如自回归解码器）时，模型可以完全不用 $\vz$，让 $q(\vz\mid\vx)=p(\vz)$，KL 项为 0，潜变量什么也没学到。
+  \item \textbf{VAE 生成的图像偏模糊}：Gaussian 解码器加平方误差，最优输出是条件均值；一个 $\vz$ 对应的多种可能取平均，细节就被抹掉了，这和回归预测总比个体观测“平滑”是同一个道理。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{自测}
+
+\begin{exercisebox}{KL 项}{L08-kl}
+一维时 $q=\Normal(\mu,\sigma^2)$，先验 $\Normal(0,1)$。用推导~1 末尾的公式，说明 KL 在 $\mu=0,\sigma=1$ 时为 0，并分别说明 $\mu$ 偏离 0、$\sigma$ 变小时 KL 怎样变化。这对编码器有什么约束？
+\end{exercisebox}
+
+\begin{exercisebox}{线性 VAE}{L08-linear}
+解码器是线性的（$\mathbf g(\vz)=\mW\vz+\vmu$），编码器也是线性的。根据式 (16.43)，最优编码器的均值和方差各是什么？此时 ELBO 和对数似然有什么关系？
+\end{exercisebox}
+
+\begin{exercisebox}{为什么缺口接近 $\ln 2$}{L08-ln2}
+在图~\ref{fig:L08-gap} 中，假设后验是两个完全分开、形状相同的峰，$q$ 恰好等于其中一个峰（归一化后）。直接算 $\KL(q\,\|\,p)$，说明它等于 $\ln2$。
+\end{exercisebox}

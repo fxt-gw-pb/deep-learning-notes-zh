@@ -1,0 +1,156 @@
+\clearpage
+\section{循环网络与自注意力}
+\label{sec:L06}
+
+\begin{readbox}
+\textbf{入门（约 1 小时）}：苹果书第 5 章“循环神经网络”、第 6 章“自注意力机制”；3Blue1Brown 深度学习系列的“Transformer 中的注意力机制”一集。
+
+\textbf{Bishop 精读}：第 12 章前两节。建议\emph{先读 12.2、再读 12.1}，顺序和书上相反：先看清循环网络卡在哪里，再看注意力怎样解决。
+\begin{itemize}
+  \item 12.2 自然语言（中译本第 319–326 页）：12.2.1 词嵌入（式 (12.26)）、12.2.3 词袋模型（就是朴素 Bayes，式 (12.30)）、12.2.4 自回归模型（式 (12.31)–(12.32)）、12.2.5 循环神经网络（图 12.13–12.14）、12.2.6 通过时间的反向传播。12.2.2 分词只需知道“token 不一定是一个完整的词”。
+  \item 12.1 注意力（第 306–319 页）：12.1.2 注意力系数、12.1.3 自注意力（式 (12.2)–(12.6)）、12.1.4 网络参数（式 (12.10)–(12.13)）、12.1.5 缩放自注意力（式 (12.14)）、12.1.6 多头注意力（式 (12.15)–(12.19)）、12.1.7 Transformer 层（式 (12.20)–(12.23)）、12.1.8 计算复杂性、12.1.9 位置编码（式 (12.24)–(12.25)）。
+\end{itemize}
+
+\textbf{Prince 对照}：Prince 没有单独讲循环网络，只在第 12 章末的注释里用图 12.19 画了一下。注意力部分看图 12.1–12.4（自注意力怎样算，矩阵形式）、图 12.5（位置编码）、图 12.6（多头）、图 12.7（Transformer 层）。Prince 的矩阵是 Bishop 的转置（每一列是一个 token），对照公式前先看 \texttt{DeepLearning/记号与译名.md}。
+\end{readbox}
+
+\subsection{先建立直觉}
+
+序列数据（一句话、一个人的多次随访、一段心电信号）有两个特点：长度不固定，前后有依赖。前几讲的网络都要求输入长度固定，所以要换一种结构。
+
+\textbf{循环网络（RNN）}的思路和你熟悉的时间序列模型一样：维护一个“状态”，每读入一个新元素就更新一次，
+\[
+  \vz_n=f(\vz_{n-1},\vx_n;\vw),
+\]
+所有时间点共用同一组参数 $\vw$。线性、一维时，这就是 AR(1) 型的状态方程。它的弱点也和 AR(1) 一样：$k$ 步以前的信息要经过 $k$ 次更新才能传到现在，每次都乘上一个因子，影响按几何级数衰减或放大（图~\ref{fig:L06-rnn}）。翻译一个长句时，编码器要把整句话压进最后一个状态向量，信息瓶颈很严重（Bishop 图 12.14）。
+
+\textbf{自注意力}换了一个思路：不再一步步传递，而是让每个位置\emph{直接}去看所有位置，按“相关程度”加权平均。用统计语言说，这就是核平滑：输出是所有“值”的加权平均，权重由“查询”和“键”之间的相似度决定（推导~\ref{der:L06-kernel}，图~\ref{fig:L06-att}）。和普通核平滑的区别只有一处：相似度不是按时间或空间上的距离算，而是在学出来的特征空间里算。所以第 1 个词可以直接“看到”第 50 个词，只要两者在内容上相关。
+
+\subsection{统计对照}
+
+{\small
+\begin{longtable}{@{}p{3.2cm} p{4.0cm} p{7.3cm}@{}}
+\caption{第 6 讲的统计对照}\label{tab:L06-bridge}\\
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endfirsthead
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+token & 一个观测单位（序列中的一个元素） & 文本里常是一个词或词的一部分（12.2.2 节）；图像里可以是一小块（第 7 讲） \\
+独热编码、词嵌入 $\vv_n=\mathbf E\vx_n$ & 多水平分类变量的哑变量；把几万个水平压成几百维的低秩表示 & 和第 1 讲一样，嵌入矩阵就是第一层权重；词向量相近表示用法相近。word2vec 可以近似看成对词的共现矩阵（点互信息）做低秩分解 \\
+词袋模型（式 (12.30)） & 朴素 Bayes：给定类别，各词条件独立（ESL 6.6.3） & 完全不管词序 \\
+自回归分解（式 (12.31)） & 联合分布的链式法则 & 恒等式，不是假设；假设出现在怎样简化每个条件分布 \\
+$n$ 元模型（式 (12.32)） & $L$ 阶 Markov 链；纵向数据里的转移模型 & 参数（概率表）随阶数指数增长，所以只能看很短的历史 \\
+循环网络 & 非线性状态空间模型；线性时是 AR 型的状态方程 & 所有时间点共用参数，相当于假设平稳；默认时间点等间隔，不规则随访要另想办法 \\
+通过时间的反向传播 & 把序列展开成很深的网络，再用第 2 讲的链式法则 & 梯度是一串 Jacobian 的连乘，像 $\phi^k$ 一样消失或爆炸（图~\ref{fig:L06-rnn}） \\
+LSTM、GRU 的“门” & 由数据决定的、随时间变化的自回归系数 & 遗忘门接近 1 时信息可以几乎无损地传很远，作用类似残差连接（第 3 讲） \\
+注意力权重 $a_{nm}$ & 核平滑（Nadaraya–Watson）的权重；每行和为 1 的平滑矩阵（ESL 6.1、5.4） & 相似度在学出来的特征空间里算，而且可以不对称（推导~\ref{der:L06-kernel}） \\
+softmax 的温度、$\sqrt{D_k}$ & 核的带宽 & 带宽越小越接近“只看最像的那一个”（硬注意力） \\
+多头注意力 & 多个用不同度量的核平滑并列，结果拼接 & 每个头可以关注不同的“关系”，例如语法上的和语义上的 \\
+位置编码 & 把时间（位置）作为协变量加进去；正弦编码是位置的 Fourier 基函数（ESL 第 5 章基展开） & 注意力本身对输入顺序是置换等变的，不加位置编码就是“词袋” \\
+Transformer 层中的 MLP & 对每个观测单独做的非线性变换，参数在观测间共享 & 注意力负责“观测之间交流”，MLP 负责“观测内部加工” \\
+注意力的 $O(N^2)$ 计算量 & 核平滑要算所有点对之间的权重 & 序列很长时代价很高，这是第 7 讲各种“高效注意力”的出发点 \\
+\end{longtable}
+}
+
+\subsection{核心公式与结构}
+
+\paragraph{循环网络与梯度消失。}Bishop 12.2.5 节把循环网络写成一个反复使用的网络（图 12.13）：输入 $\vx_n$ 和上一步的隐藏状态 $\vz_{n-1}$，输出 $\vy_n$ 和新的状态 $\vz_n$。训练时把它沿时间展开，就是一个层数等于序列长度、每层参数相同的深度网络，用第 2 讲的反向传播求梯度（12.2.6 节）。考虑最简单的线性一维情形 $z_n=\phi z_{n-1}+x_n$：
+\[
+  z_n=\sum_{k\ge0}\phi^k x_{n-k},\qquad \frac{\partial z_n}{\partial x_{n-k}}=\phi^k .
+\]
+这和 AR(1) 过程的脉冲响应完全一样。$|\phi|<1$ 时远处输入的影响（以及传回去的梯度）指数衰减，网络学不会长程依赖；$|\phi|>1$ 时指数爆炸，训练不稳定。多维非线性时 $\phi^k$ 换成 $k$ 个 Jacobian 矩阵的乘积，结论类似。LSTM 和 GRU 的办法是加一条“加法”通路：$\mathbf c_n=\mathbf f_n\odot\mathbf c_{n-1}+\dots$，其中遗忘门 $\mathbf f_n\in(0,1)$ 由当前输入和上一步的隐状态算出，需要时可以接近 1，信息和梯度就能传得很远。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/L06-rnn-memory.pdf}
+\caption{线性一维循环网络 $z_n=\phi z_{n-1}+x_n$ 中，$k$ 步之前的输入对当前状态的影响 $\phi^k$（解析计算）。$\phi=0.5$ 时 20 步以前的输入影响不到百万分之一；$\phi=1.1$ 时 60 步就放大了约 300 倍。梯度沿时间反向传播时乘的是同样的因子。}
+\label{fig:L06-rnn}
+\end{figure}
+
+\paragraph{自注意力。}把一个序列的 $N$ 个 token 向量按行排成 $N\times D$ 矩阵 $\mX$（Bishop 图 12.3）。第 $n$ 个输出是所有输入的加权平均（式 (12.2)），权重非负、和为 1：
+\[
+  \vy_n=\sum_{m=1}^{N}a_{nm}\vv_m,\qquad a_{nm}=\frac{\exp(\vq_n\T\vk_m/\sqrt{D_k})}{\sum_{m'}\exp(\vq_n\T\vk_{m'}/\sqrt{D_k})}.
+\]
+查询、键、值都是输入的线性变换：$\mQ=\mX\mW^{(q)}$，$\mK=\mX\mW^{(k)}$，$\mV=\mX\mW^{(v)}$（式 (12.10)–(12.12)）。写成矩阵就是 Bishop 式 (12.14)：
+\begin{equation}
+  \mY=\operatorname{Softmax}\!\left[\frac{\mQ\mK\T}{\sqrt{D_k}}\right]\mV ,
+  \label{eq:L06-att}
+\end{equation}
+Softmax 对矩阵的每一行分别归一化。$N\times N$ 的矩阵 $\mA=\operatorname{Softmax}[\cdot]$ 每行和为 1，就是一个平滑矩阵。Bishop 用了一个检索的比喻：查询是你想找什么，键是每部电影的标签，值是电影本身。
+
+\begin{derivationbox}[推导 1：点积注意力就是 Gaussian 核平滑]
+\label{der:L06-kernel}
+Nadaraya–Watson 核平滑（ESL 6.1 节）在点 $\vq$ 处的估计是 $\hat f(\vq)=\sum_m w_m y_m$，其中 $w_m=K_h(\vq,\vk_m)/\sum_{m'}K_h(\vq,\vk_{m'})$。取 Gaussian 核并展开平方：
+\[
+  K_h(\vq,\vk_m)=\exp\Bigl(-\frac{\|\vq-\vk_m\|^2}{2h^2}\Bigr)
+  =\exp\Bigl(-\frac{\|\vq\|^2}{2h^2}\Bigr)\exp\Bigl(-\frac{\|\vk_m\|^2}{2h^2}\Bigr)\exp\Bigl(\frac{\vq\T\vk_m}{h^2}\Bigr).
+\]
+第一个因子与 $m$ 无关，归一化时约掉。如果所有键的长度相同（实际中只是近似成立），第二个因子也约掉，剩下
+\[
+  w_m=\frac{\exp(\vq\T\vk_m/h^2)}{\sum_{m'}\exp(\vq\T\vk_{m'}/h^2)},
+\]
+正是注意力权重，带宽满足 $h^2=\sqrt{D_k}$。所以单个注意力头就是：先用 $\mW^{(q)},\mW^{(k)}$ 把输入投影到一个空间，在那里做核平滑，被平滑的“$y$”是 $\mV$ 的各列。
+
+两点区别：
+\begin{enumerate}
+  \item 普通核平滑在固定的空间里按距离加权；注意力的空间由 $\mW^{(q)},\mW^{(k)}$ 学出来，相当于学一个度量。而且 $\mW^{(q)}\neq\mW^{(k)}$ 时相似度不对称：“斧头”可以很关注“工具”，“工具”却不必关注“斧头”（Bishop 12.1.4 节的例子）。
+  \item 为什么除以 $\sqrt{D_k}$（Bishop 12.1.5 节）：若 $\vq,\vk$ 的各分量独立、均值 0、方差 1，则 $\Var(\vq\T\vk)=D_k$。不缩放的话维数越高点积越大，softmax 越接近“只取最大的那一个”，梯度几乎为 0。除以标准差 $\sqrt{D_k}$ 相当于把带宽随维数调整，这与第 2 讲初始化时按 $1/\sqrt{D}$ 缩放权重是同一个道理。
+\end{enumerate}
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L06-attention-smoother.pdf}
+\caption{用注意力做一维平滑（模拟数据，60 个点）。每个点的键和查询都是由位置 $x$ 决定的单位长度二维向量，值就是 $y$，$\beta$ 是点积前乘的系数（即 1/温度）。(a)(b) 注意力矩阵（行：输出位置，列：被看的位置，按 $x$ 排序）。温度高时权重铺得宽，矩阵的迹小（有效参数少）；温度低时集中在对角线附近，迹大。(c) 对应的输出：温度高时平滑、偏倚大；温度低时紧贴数据、方差大。这就是核平滑里带宽的取舍。}
+\label{fig:L06-att}
+\end{figure}
+
+\paragraph{多头注意力。}一个头只能表达一种“相关”。用 $H$ 个头，各有自己的 $\mW^{(q)}_h,\mW^{(k)}_h,\mW^{(v)}_h$，各自算式 \eqref{eq:L06-att}，再把结果拼起来乘一个矩阵 $\mW^{(o)}$（式 (12.15)–(12.19)）。通常让每个头的维数为 $D/H$，总计算量和单头差不多。
+
+\paragraph{Transformer 层。}Bishop 12.1.7 节：一层由两部分组成，都带残差连接和层归一化（第 2、3 讲）：
+\begin{align}
+  \mathbf Z&=\operatorname{LayerNorm}\bigl[\mY(\mX)+\mX\bigr], &&\text{多头自注意力：在 token 之间交换信息}\\
+  \tilde\mX&=\operatorname{LayerNorm}\bigl[\operatorname{MLP}(\mathbf Z)+\mathbf Z\bigr], &&\text{MLP：对每个 token 单独加工，参数共享}
+\end{align}
+这是“后归一化”版本（式 (12.20) 和式 (12.22)）；现在更常用的“前归一化”把 LayerNorm 移到注意力和 MLP 之前（式 (12.21) 和式 (12.23)），训练更稳。Transformer 就是把这样的层叠十几层到上百层。
+
+\paragraph{位置编码。}式 \eqref{eq:L06-att} 对输入的行做任何重排，输出也只是同样重排一下（置换等变）：注意力本身不知道谁在前谁在后。所以要把位置信息加进输入，$\tilde\vx_n=\vx_n+\mathbf r_n$（式 (12.24)）。Bishop 式 (12.25) 的正弦编码用一组频率按几何级数递减的正弦和余弦函数，$\mathbf r_n$ 就是位置 $n$ 在这组 Fourier 基函数上的取值。它有两个好性质：内积 $\mathbf r_m\T\mathbf r_n$ 只取决于 $m$ 与 $n$ 相隔多远（图~\ref{fig:L06-pos}；它关于 $m-n$ 对称，分不出前后）；而且对每个固定的 $k$，存在一个只依赖 $k$ 的线性变换（把每一对正弦、余弦分量转一个角度）把 $\mathbf r_n$ 变成 $\mathbf r_{n+k}$，经过学出来的线性投影，模型就容易表达“往前数第 3 个词”这类有方向的相对位置。现在的大模型多用学出来的位置编码或旋转位置编码（RoPE），思路相同。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L06-position.pdf}
+\caption{正弦位置编码（Bishop 式 (12.25)，$D=64$，前 100 个位置；解析计算）。(a) 每一行是一个位置的编码向量，左边的分量频率高、变化快，右边的频率低、变化慢，像二进制计数里的低位和高位。(b) 以不同位置为基准，与其他位置编码的内积随相对位置的变化：三条曲线（线型不同）完全重合，说明内积只取决于相对位置；曲线左右对称，说明内积本身分不出前后。}
+\label{fig:L06-pos}
+\end{figure}
+
+\paragraph{计算量。}Bishop 12.1.8 节：注意力要算 $N\times N$ 个权重，计算量 $O(N^2D)$（各层的线性投影和 MLP 另有 $O(ND^2)$，与循环网络相同）；循环网络是 $O(ND^2)$，但必须一步一步顺序算。注意力的所有位置可以并行计算，这是它能在 GPU 上训练超大模型的关键。
+
+\begin{pitfallbox}
+\begin{enumerate}
+  \item \textbf{softmax 在这里没有概率含义}：注意力权重只是归一化的加权系数（Bishop 式 (12.5) 后专门说明）。不要把 $a_{nm}$ 解释成“第 $n$ 个词属于第 $m$ 个词的概率”。
+  \item \textbf{注意力权重不等于解释}：权重大只说明这一层在这一步“看了”那里，经过多层多头的混合和 MLP 之后，输出到底依赖哪个输入要另算。和第 4 讲的显著性图一样，不要当因果解释。
+  \item \textbf{“递归神经网络”}：中译本把 recurrent neural network 译成“递归神经网络”，本讲义沿用多数中文教材的“循环神经网络”。另有一种 recursive neural network（在树结构上递归）也叫递归神经网络，是另一回事。
+  \item \textbf{循环网络默认等间隔}：和 AR 模型一样，$\vz_{n-1}\to\vz_n$ 假设相邻观测间隔相同。不规则随访（两次就诊相隔一周或一年）直接套用，等于假设间隔无关紧要；常见做法是把时间间隔作为额外输入，或用连续时间模型。
+  \item \textbf{自回归分解不是假设}：式 (12.31) 是恒等式，任何联合分布都能这样写；建模假设体现在“每个条件分布怎样参数化”上。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{自测}
+
+\begin{exercisebox}{注意力与平滑矩阵}{L06-smoother}
+图~\ref{fig:L06-att} 中注意力矩阵 $\mA$ 每行和为 1，输出 $\hat\vy=\mA\vy$。仿照 ESL 5.4 节的平滑样条，$\operatorname{tr}(\mA)$ 可以看成什么？温度 $\to0$ 和温度 $\to\infty$ 时，$\mA$ 分别趋于什么，$\operatorname{tr}(\mA)$ 各是多少？
+\end{exercisebox}
+
+\begin{exercisebox}{置换等变}{L06-perm}
+设 $\mathbf P$ 是 $N\times N$ 置换矩阵。证明对式 \eqref{eq:L06-att}，把输入换成 $\mathbf P\mX$，输出变成 $\mathbf P\mY$。这对“不加位置编码的 Transformer 能否区分‘狗咬人’和‘人咬狗’”意味着什么？
+\end{exercisebox}
+
+\begin{exercisebox}{参数个数}{L06-params}
+$D=512$、$H=8$ 个头、每头 $D_k=D_v=64$ 的多头自注意力层（不计偏置）有多少个参数？它和序列长度 $N$ 有关吗？
+\end{exercisebox}

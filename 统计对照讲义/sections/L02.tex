@@ -1,0 +1,188 @@
+\clearpage
+\section{训练：梯度下降与反向传播}
+\label{sec:L02}
+
+\begin{readbox}
+\textbf{入门（约 30 分钟）}：3Blue1Brown 第 3–4 集（梯度下降、反向传播）；苹果书第 3 章前半（局部极小值与鞍点、批量和动量、自适应学习率、学习率调度）。
+
+\textbf{Bishop 精读}：第 7 章“梯度下降”（中译本第 181–200 页）。
+\begin{itemize}
+  \item 7.1 错误平面（第 182 页）：损失在最小点附近的二次近似，Hessian 的特征值决定了曲面的形状。
+  \item 7.2 梯度下降优化（第 184 页）：批量、随机、小批量梯度下降（7.2.2–7.2.4），参数初始化（7.2.5，第 188 页）。
+  \item 7.3 收敛（第 189 页）：学习率的上限 $\eta<2/\lambda_{\max}$ 和条件数；动量（7.3.1）、学习率调度（7.3.2）、AdaGrad、RMSProp 与 Adam（7.3.3，第 193 页）。
+  \item 7.4 归一化（第 195 页）：数据归一化、批量归一化、层归一化。中译本这一节的标题印成了“正则化”，见本讲末尾。
+\end{itemize}
+第 8 章“反向传播”（第 201–218 页）：精读 8.1.1–8.1.3（第 202–206 页）；8.1.4 数值微分、8.1.5 雅可比矩阵、8.1.6 黑塞矩阵浏览；8.2 自动微分（第 211 页）只读懂“前向模式”和“逆模式”的区别。
+
+\textbf{Prince 对照}：第 6 章看图 6.1（线性回归上的梯度下降）、图 6.4–6.6（非凸损失与随机梯度下降）、图 6.7–6.9（动量、Nesterov 动量、Adam）；第 7 章看图 7.1–7.5（反向传播的前向和后向两遍），图 7.7（初始化方差对激活值的影响）。批量归一化在 Prince 11.4 节（放在第 11 章残差网络里），图 11.14 对比了批量归一化、层归一化等几种做法。
+\end{readbox}
+
+\subsection{先建立直觉}
+
+训练一个网络，统计上说就是\textbf{数值求极大似然估计}：第 1 讲已经看到，误差函数 $E(\vw)$ 就是负对数似然。你在 Dobson 第 4 章学过的 Newton–Raphson 和 Fisher 得分法（IRLS）做的也是这件事。那为什么深度学习不用 IRLS，而用看起来更“笨”的梯度下降？三个原因：
+\begin{enumerate}
+  \item \textbf{参数太多}。IRLS 每一步要解一个 $P\times P$ 的线性方程组（$P$ 是参数个数）。GLM 里 $P$ 不过几十，一个中等的网络 $P$ 就有几百万，Hessian 有 $10^{12}$ 量级的元素，存都存不下。梯度下降只需要梯度，长度为 $P$。
+  \item \textbf{数据太多}。每一步都用全部 $N$ 个观测算梯度太慢；随机梯度下降每一步只用一小批观测，牺牲精度换速度。
+  \item \textbf{不是凸问题}。GLM 的负对数似然（典则连接时）是凸的，Newton 法从哪里出发都能很快走到唯一的最小点；网络的损失有大量等价的最小点和鞍点（第 1 讲图~\ref{fig:L01-sym}），二阶方法在这里并没有明显优势。
+\end{enumerate}
+
+反向传播（第 8 章）不是另一种训练方法，它只是\emph{计算梯度}的方法：把链式法则按网络结构从输出往输入依次展开，使得算出全部 $P$ 个偏导数的代价只相当于前向计算两三遍。真正更新参数的仍是梯度下降。
+
+\subsection{统计对照}
+
+{\small
+\begin{longtable}{@{}p{3.4cm} p{3.9cm} p{7.2cm}@{}}
+\caption{第 2 讲的统计对照}\label{tab:L02-bridge}\\
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endfirsthead
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+梯度下降 & 求 MLE 的一阶方法；Newton–Raphson、Fisher 得分（IRLS）去掉二阶信息 & IRLS 用 Fisher 信息矩阵自动定步长和方向，梯度下降只用梯度，步长靠学习率 $\eta$ 人工给定 \\
+损失在最小点附近的二次近似（7.1） & 对数似然的二次近似；观测信息矩阵 & Hessian 的特征值是各方向的曲率，最大与最小特征值之比（条件数）决定梯度下降有多慢（推导~\ref{der:L02-rate}） \\
+单个观测的梯度 $\nabla E_n$ & 第 $n$ 个观测对得分向量的贡献 $U_n$ & 总梯度是各观测贡献之和，和得分向量一样 \\
+小批量梯度 & 得分贡献的样本均值，是“平均梯度” $\nabla E/N$ 的无偏估计 & $B\ll N$ 时标准差按 $1/\sqrt{B}$ 下降；无放回抽样还要乘有限总体校正（图~\ref{fig:L02-sgd}） \\
+随机梯度下降 & 随机逼近（Robbins–Monro），Bishop 3.2.8 序贯估计 & 学习率要逐渐减小才能收敛到一点；实际中常不减到 0，噪声反而有正则化作用（第 3 讲） \\
+epoch（轮） & 把全部数据用一遍 & $N=10\,000$、批量 $B=100$ 时，一轮是 100 步 \\
+动量 & 梯度的指数加权移动平均（EWMA） & 平均掉小批量噪声；在狭长的谷底沿谷底方向越走越快 \\
+Adam 的“偏倚校正” & EWMA 初值取 0 造成的偏倚，除以 $1-\beta^\tau$ 校正 & 字面意义上的偏倚校正。一阶矩（默认 $\beta_1=0.9$）只影响最初几十步；二阶矩（默认 $\beta_2=0.999$）在前几千步里都很显著 \\
+Adam 的二阶矩 $\vv$ & 小批量梯度平方的 EWMA；批量为 1 时近似经验 Fisher 信息矩阵的对角线 & Adam 用 $\sqrt{\vv}$ 给每个参数单独缩放步长，像“对角版、开了根号的” Fisher 得分。但批量为 $B$ 时，$\vv\approx(\text{平均梯度})^2+(\text{单样本梯度的方差})/B$：离最小点远时前一项为主；接近最小点时只剩后一项，约为经验 Fisher 对角线的 $1/B$（全批量时趋于 0）。它随批量大小而变，不是曲率或 Fisher 信息的估计，更不能拿来算标准误；它也不是 Newton 法 \\
+反向传播 & 链式法则；Dobson 推导 GLM 得分向量的那几步 & 推导~\ref{der:L02-backprop}：GLM 的得分推导就是一个只有一层的反向传播 \\
+雅可比矩阵（8.1.5） & delta 方法里的导数矩阵 & 衡量输出对输入的敏感程度，也用于解释网络（显著性图，第 4 讲） \\
+Hessian（8.1.6） & 观测信息矩阵 & 网络里很少真去算；它的逆能给出 Laplace 近似下的不确定性，但大网络不实用 \\
+初始化的方差 & 独立随机变量之和的方差 & He 初始化就是让每层激活值的方差保持不变（推导~\ref{der:L02-init}） \\
+数据归一化 & 协变量标准化 & 改善 Hessian 的条件数，梯度下降快得多（图~\ref{fig:L02-cond}） \\
+批量归一化 & 对每个隐藏单元在小批量内算 $z$ 分数，再乘 $\gamma$ 加 $\beta$ & 训练时用小批量的均值方差，预测时用训练期间累积的移动平均 \\
+层归一化 & 对一个观测内部的所有单元算 $z$ 分数 & 与批量大小无关，Transformer 用的就是它（第 6–7 讲） \\
+\end{longtable}
+}
+
+\begin{derivationbox}[推导 1：Dobson 的得分推导就是一次反向传播]
+\label{der:L02-backprop}
+Dobson 第 4 章推导 GLM 得分向量时，把第 $i$ 个观测的对数似然 $\ell_i$ 看成 $\beta_j\to\eta_i\to\mu_i\to\ell_i$ 这条链的末端：
+\begin{equation}
+  \frac{\partial\ell_i}{\partial\beta_j}
+  =\underbrace{\frac{\partial\ell_i}{\partial\mu_i}}_{\frac{y_i-\mu_i}{\Var(Y_i)}}
+   \cdot\underbrace{\frac{\partial\mu_i}{\partial\eta_i}}_{\text{连接函数之逆的导数}}
+   \cdot\underbrace{\frac{\partial\eta_i}{\partial\beta_j}}_{x_{ij}} .
+\end{equation}
+把前两个因子合起来记作 $\delta_i=\partial\ell_i/\partial\eta_i$，就有 $\partial\ell_i/\partial\beta_j=\delta_i\,x_{ij}$：“线性预测处的误差信号 $\times$ 这条连线输入端的值”。
+
+Bishop 8.1.2 节对一般网络做的是同一件事，只是链更长。对单个观测的误差 $E_n$，定义每个单元预激活处的误差信号 $\delta_j\equiv\partial E_n/\partial a_j$，则
+\begin{align}
+  \frac{\partial E_n}{\partial w_{ji}}&=\delta_j\,z_i, \label{eq:L02-dw}\\
+  \delta_k&=y_k-t_k \quad(\text{输出单元，典则配对时；见第 1 讲推导~1}), \\
+  \delta_j&=h'(a_j)\sum_{k}w_{kj}\,\delta_k \quad(\text{隐藏单元}).
+\end{align}
+式~\eqref{eq:L02-dw} 就是 Bishop 的式 (8.10)，形式和 GLM 的 $\delta_i x_{ij}$ 一模一样。第三式是新东西：隐藏单元的误差信号由它\emph{下游}各单元的误差信号按连接权重加权求和，再乘上本单元激活函数的斜率。于是先前向算出所有 $a_j,z_j$，再从输出层往回逐层算 $\delta$，一遍下来所有偏导数都有了。Prince 图 7.1–7.5 把这两遍画得很清楚。
+\end{derivationbox}
+
+\begin{derivationbox}[推导 2：学习率的上限与条件数]
+\label{der:L02-rate}
+在最小点 $\vw^\star$ 附近，$E(\vw)\approx E(\vw^\star)+\tfrac12(\vw-\vw^\star)\T\mH(\vw-\vw^\star)$。梯度为 $\mH(\vw-\vw^\star)$，梯度下降一步：
+\begin{equation}
+  \vw^{(\tau+1)}-\vw^\star=(\mI-\eta\mH)\,(\vw^{(\tau)}-\vw^\star).
+\end{equation}
+沿 $\mH$ 的第 $i$ 个特征向量方向，偏离量每步乘以 $1-\eta\lambda_i$（Bishop 7.3 节）。要每个方向都收敛，必须 $|1-\eta\lambda_i|<1$，即 $\eta<2/\lambda_{\max}$。取 $\eta$ 接近这个上限时，最平缓的方向每步只缩小约 $1-2\lambda_{\min}/\lambda_{\max}$，所以条件数 $\lambda_{\max}/\lambda_{\min}$ 越大越慢。
+
+Newton 法用 $\mH^{-1}$ 代替 $\eta$，各方向一步到位，这就是二阶方法的好处，代价是要算并求逆 $\mH$。logistic 回归中 $\mH=\mX\T\mathbf{W}\mX$，协变量量纲悬殊或均值远离 0 时条件数很大。把协变量标准化（Bishop 7.4.1 的数据归一化）就能把条件数压下来，图~\ref{fig:L02-cond} 是同一份数据标准化前后的对比。
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L02-conditioning.pdf}
+\caption{两个协变量的 logistic 回归（模拟数据，$N=400$），截距固定在 MLE，只看两个斜率。灰线是负对数似然的等高线，黑色星号是 MLE。(a) 年龄以 10 岁为单位但未中心化，标志物均值约为 3 且与年龄相关，等高线又扁又斜（MLE 处 Hessian 的条件数约 115）。梯度下降的学习率取 0.19，已接近发散上限 $2/\lambda_{\max}\approx0.23$：它很快掉进狭长的谷底，之后只能沿谷底慢慢爬，60 步后离 MLE 仍很远；动量法在谷底两侧来回摆动，同样没到；Newton 法（即 IRLS）第一步迈得很远（超出画幅），4 步就到。(b) 两个协变量标准化后，等高线接近圆，梯度下降径直走向 MLE。}
+\label{fig:L02-cond}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L02-sgd-noise.pdf}
+\caption{同一个 logistic 回归（标准化后）。(a) 批量越小，路径越抖：$B=1$ 时停不下来，在 MLE 周围大范围游走；$B=16$ 时在 MLE 附近小范围抖动；全部数据时是光滑曲线。(b) 小批量梯度是 $B$ 个观测梯度贡献的样本均值，标准差按 $\sigma_g/\sqrt B$ 下降；$B$ 接近 $N$ 时比这条线更低，是无放回抽样的有限总体校正。}
+\label{fig:L02-sgd}
+\end{figure}
+
+\subsection{核心公式与结构}
+
+\paragraph{三种梯度下降。}记 $E(\vw)=\sum_{n=1}^{N}E_n(\vw)$（Bishop 按求和写；很多软件按平均写，只差一个常数 $N$，相当于学习率差 $N$ 倍）。
+\begin{itemize}
+  \item 批量梯度下降（7.2.2）：$\vw\leftarrow\vw-\eta\nabla E(\vw)$，每一步用全部数据。注意这里的“批量”指全部数据。
+  \item 随机梯度下降（7.2.3）：每一步随机取一个观测 $n$，$\vw\leftarrow\vw-\eta\nabla E_n(\vw)$。
+  \item 小批量梯度下降（7.2.4）：每一步取 $B$ 个观测（一般 32–512），用它们梯度的平均。现在说“SGD”“batch size”，几乎都指这一种。
+\end{itemize}
+统计上看，小批量平均梯度是平均梯度 $\nabla E/N$ 的无偏估计，$B\ll N$ 时方差约为单个观测梯度方差的 $1/B$（无放回抽样时再乘有限总体校正 $(N-B)/(N-1)$）。噪声不全是坏事：它让参数在平坦的区域里游走，不容易停在又窄又尖的最小点上，第 3 讲会说这和泛化有关。
+
+\paragraph{动量与 Adam。}动量法（7.3.1）维护一个“速度”$\vv\leftarrow\mu\vv-\eta\nabla E$，再令 $\vw\leftarrow\vw+\vv$。展开来看，$\vv=-\eta\sum_{k\ge0}\mu^k\nabla E^{(\tau-k)}$ 是历次梯度按 $\mu^k$ 衰减的指数加权\emph{和}，权重之和是 $1/(1-\mu)$（$\mu=0.9$ 时相当于步长放大 10 倍），乘上 $1-\mu$ 才是权重和为 1 的 EWMA。Adam（7.3.3）对梯度和梯度平方各维护一个 EWMA：
+\begin{equation}
+  \vmu_\tau=\beta_1\vmu_{\tau-1}+(1-\beta_1)\mathbf{g}_\tau,\qquad
+  \vv_\tau=\beta_2\vv_{\tau-1}+(1-\beta_2)\mathbf{g}_\tau^{\,2},
+\end{equation}
+其中 $\mathbf g_\tau^{\,2}$ 的平方和下面的除法都按分量计算。因为初值都是 0，前几步的平均值偏小，所以做偏倚校正 $\hat{\vmu}_\tau=\vmu_\tau/(1-\beta_1^\tau)$、$\hat{\vv}_\tau=\vv_\tau/(1-\beta_2^\tau)$，然后按 $\vw\leftarrow\vw-\eta\,\hat{\vmu}_\tau/(\sqrt{\hat{\vv}_\tau}+\epsilon)$ 更新。梯度一直很大的参数步长被压小，梯度很小的参数步长被放大，相当于给每个参数自动配了一个学习率。（Bishop 的记号与这里略有不同，意思一样。）
+
+\paragraph{为什么要“逆模式”。}算梯度有三条路（Bishop 8.1.4 和 8.2 节）：
+\begin{itemize}
+  \item 数值差分：每个参数扰动一下再算一次 $E$，$P$ 个参数要算 $P$ 次前向，总代价 $O(P^2)$；只用来检查反向传播写得对不对。
+  \item 前向模式自动微分：一次前向能算出所有输出对\emph{一个}输入的导数。
+  \item 逆模式自动微分（反向传播是它的特例）：一次反向能算出\emph{一个}输出对所有参数的导数。
+\end{itemize}
+训练时输出只有一个标量 $E$，参数有百万个，所以逆模式最划算：一次前向加一次反向，代价约为 $O(P)$。
+
+\paragraph{初始化。}权重不能全取 0：同一层的隐藏单元会算出一样的值、收到一样的梯度，永远一样（对称性无法打破）。所以权重用小的随机数初始化。随机数的方差取多大，要靠下面这个方差计算来定。
+
+\begin{derivationbox}[推导 3：He 初始化就是一个方差计算]
+\label{der:L02-init}
+设某层有 $D$ 个输入，$a_j=\sum_{i=1}^{D}w_{ji}z_i$，权重独立同分布、均值 0、方差 $\sigma_w^2$，且与 $z_i$ 独立。则
+\[
+  \Var(a_j)=\sum_{i=1}^{D}\Var(w_{ji}z_i)=D\,\sigma_w^2\,\E[z_i^2].
+\]
+上一层是 ReLU 时，$z_i=\max(0,a_i)$；若 $a_i$ 关于 0 对称，则 $\E[z_i^2]=\tfrac12\E[a_i^2]=\tfrac12\Var(a_i)$。于是
+\[
+  \Var(a^{(l)})=\tfrac12 D\,\sigma_w^2\,\Var(a^{(l-1)}).
+\]
+要让方差逐层不变，需 $\sigma_w^2=2/D$，这就是 He 初始化（Bishop 7.2.5，Prince 7.5 节）。取小了，激活值和梯度一层层乘上小于 1 的因子而消失；取大了则爆炸。图~\ref{fig:L02-init} 是 40 层网络里实际算出来的结果。
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/L02-init.pdf}
+\caption{40 层、每层 256 个 ReLU 单元的网络，输入为标准正态的模拟数据，权重按三种方差随机初始化（不训练），逐层计算激活值的均方根。$\sigma_w^2=2/D$ 时大小基本不变；方差小一半则每层缩小约 $1/\sqrt2$，40 层后小了约 $10^{6}$ 倍；方差大一半则逐层放大。}
+\label{fig:L02-init}
+\end{figure}
+
+\paragraph{批量归一化与层归一化。}即使初始化合适，训练过程中各层激活值的分布也会漂移。批量归一化（7.4.2）对每个隐藏单元 $j$，在当前小批量的 $B$ 个观测上做标准化：
+\begin{equation}
+  \hat a_{nj}=\frac{a_{nj}-\bar a_j}{\sqrt{s_j^2+\epsilon}},\qquad
+  \tilde a_{nj}=\gamma_j\,\hat a_{nj}+\beta_j ,
+\end{equation}
+$\bar a_j,s_j^2$ 是小批量内的均值和方差，$\gamma_j,\beta_j$ 是可学习的参数，让网络在需要时能把标准化“撤销”掉。层归一化（7.4.3）换一个方向：对\emph{同一个观测}的所有隐藏单元求均值方差，与批量里其他观测无关。用你熟悉的话说，批量归一化像对每个变量（列）做标准化，层归一化像对每个观测（行）做标准化。
+
+批量归一化还有一个统计上的坑，和多层模型里的中心化很像（Roback 第 8 章讲过组均值中心化与总均值中心化的区别）。训练时每个观测减去的是\emph{它所在小批量}的均值，预测时减去的是训练期间累积的\emph{总体}均值。如果小批量是随机抽的，两者差不多；如果一个小批量里装的都是同一个人的多张图像或多次随访（群内相关很高），小批量均值就接近这个人自己的均值，训练时的“组均值中心化”和预测时的“总均值中心化”就对不上，模型在新对象身上表现会变差。小批量很小时也有同样的问题。这时常改用层归一化或组归一化（group normalization），它们只在一个观测内部算统计量。
+
+\begin{pitfallbox}
+\begin{enumerate}
+  \item \textbf{中译本 7.4 节标题}：原文是 Normalization，中译本印成了“正则化”，节内的三个小节标题（数据归一化、批量归一化、层归一化）是对的。这一节讲的是标准化（归一化），和第 9 章的正则化（regularization，防过拟合）是两回事。
+  \item \textbf{符号方向}：Dobson 是\emph{最大化}对数似然，用“得分”往上爬；Bishop 是\emph{最小化}误差函数，沿负梯度往下走。两边差一个负号。
+  \item \textbf{“batch”的两个意思}：“批量梯度下降”的批量是全部数据，“batch size”的 batch 是小批量。
+  \item \textbf{收敛到哪里}：IRLS 收敛到唯一的 MLE，迭代到变化小于 $10^{-8}$ 为止。训练网络既找不到也不追求训练集上的全局最小，通常看验证集的表现决定何时停（第 3 讲早停）。
+  \item \textbf{局部极小值没那么可怕}：参数维数很高时，梯度为 0 的点大多是鞍点（有的方向向上弯、有的向下弯），而不是局部极小值。苹果书 3.1 节对此有直观的讲解。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{自测}
+
+\begin{exercisebox}{一步的代价}{L02-cost}
+对 $N$ 个观测、$P$ 个参数的 logistic 回归，分别估计梯度下降一步和 IRLS 一步的计算量（按 $N$、$P$ 的幂次）。$P=10$ 和 $P=10^6$ 时，哪种方法更合适？
+\end{exercisebox}
+
+\begin{exercisebox}{批量大小}{L02-batch}
+把小批量从 32 增加到 128，小批量梯度的标准差大约变为原来的多少？在同样的 epoch 数下，参数更新的步数变为原来的多少？
+\end{exercisebox}
+
+\begin{exercisebox}{预测时的批量归一化}{L02-bn}
+为什么训练好的网络在预测时，不能用“当前这批待预测病例”的均值和方差做批量归一化？
+\end{exercisebox}

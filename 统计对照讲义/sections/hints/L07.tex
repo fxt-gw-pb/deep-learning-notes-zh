@@ -1,0 +1,6 @@
+\subsection*{第 7 讲}
+\begin{description}
+  \item[练习 \ref{exercise:L07-ppl}] $e^{2.3}\approx10$；均匀乱猜时每个 token 的负对数似然是 $\ln 50\,000$，困惑度就是 $50\,000$。
+  \item[练习 \ref{exercise:L07-bert}] 它学的是“给定两边的其余 token，某个 token 的条件分布”（全条件分布），而逐词生成需要的是“只给定左边”的条件分布 $p(x_n\mid x_{<n})$。两者不同，用前者代替后者没有一个对应的联合分布作保证，这和伪似然不是真似然是同一回事。
+  \item[练习 \ref{exercise:L07-bt}] 似然会变：$\sigma(2\Delta)\neq\sigma(\Delta)$，logistic 函数的尺度是固定的，所以奖励差的\emph{尺度}由数据决定（就像 logistic 回归的系数大小有意义）；任意的只有每个提示下的加性常数。
+\end{description}

@@ -1,0 +1,6 @@
+\subsection*{第 1 讲}
+\begin{description}
+  \item[练习 \ref{exercise:L01-noh}] 就是 logistic 回归：两者最小化同一个负对数似然，这个函数是凸的、只有一个最小点，所以收敛后系数相同（数据完全可分时两者都发散）。
+  \item[练习 \ref{exercise:L01-lin}] 线性层的复合仍是线性的，整个网络等价于多项 logit 回归。参数更多但互相冗余、不可识别；若中间某层的宽度小于输入维数和类别数，就相当于给系数矩阵加了低秩约束（降秩回归）。
+  \item[练习 \ref{exercise:L01-pois}] 计数用 Poisson 分布，典则连接是对数，所以输出激活取 $\exp$，误差函数取 Poisson 负对数似然 $\sum_n(y_n-t_n\ln y_n)$。
+\end{description}

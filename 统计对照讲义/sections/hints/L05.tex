@@ -1,0 +1,6 @@
+\subsection*{第 5 讲}
+\begin{description}
+  \item[练习 \ref{exercise:L05-f1}] $\text{Dice}=2\text{TP}/(2\text{TP}+\text{FP}+\text{FN})$。灵敏度 $=\text{TP}/(\text{TP}+\text{FN})$，阳性预测值 $=\text{TP}/(\text{TP}+\text{FP})$，取两者倒数的平均再取倒数即得。式中没有 TN：背景像素再多也不影响它，这正是它对类别不平衡不敏感的原因。
+  \item[练习 \ref{exercise:L05-shape}] $256/2^4=16$，瓶颈是 $16\times16$、$64\times2^4=1024$ 个通道。解码器最后一次上采样后是 64 个通道，与编码器第一级的 64 个通道拼接，共 128 个。
+  \item[练习 \ref{exercise:L05-weight}] 最小化 $-9\pi\ln y-(1-\pi)\ln(1-y)$ 得 $\operatorname{logit}\hat y=\operatorname{logit}\pi+\ln 9$：预测的对数优势整体偏高 $\ln 9$。校正：$\operatorname{logit}\pi=\operatorname{logit}\hat y-\ln 9$，和病例对照研究里校正截距是一回事。
+\end{description}

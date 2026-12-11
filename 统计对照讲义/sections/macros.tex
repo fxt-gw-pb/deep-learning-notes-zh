@@ -1,0 +1,55 @@
+% 本讲义的记号与常用指针。只放内容层面的宏，版式在 settings.tex / pku-notes.sty。
+% einfart/projlib 已定义了部分短命令（如 \E），一律用 \defcmd 覆盖。
+\newcommand{\defcmd}[2]{\providecommand{#1}{}\renewcommand{#1}{#2}}
+\defcmd{\vx}{\mathbf{x}}
+\defcmd{\vy}{\mathbf{y}}
+\defcmd{\vz}{\mathbf{z}}
+\defcmd{\vw}{\mathbf{w}}
+\defcmd{\vt}{\mathbf{t}}
+\defcmd{\va}{\mathbf{a}}
+\defcmd{\vb}{\mathbf{b}}
+\defcmd{\vh}{\mathbf{h}}
+\defcmd{\vq}{\mathbf{q}}
+\defcmd{\vk}{\mathbf{k}}
+\defcmd{\vv}{\mathbf{v}}
+\defcmd{\vmu}{\boldsymbol{\mu}}
+\defcmd{\vtheta}{\boldsymbol{\theta}}
+\defcmd{\vbeta}{\boldsymbol{\beta}}
+\defcmd{\vepsilon}{\boldsymbol{\epsilon}}
+\defcmd{\vsigma}{\boldsymbol{\sigma}}
+\defcmd{\vphi}{\boldsymbol{\phi}}
+\defcmd{\mW}{\mathbf{W}}
+\defcmd{\mX}{\mathbf{X}}
+\defcmd{\mY}{\mathbf{Y}}
+\defcmd{\mQ}{\mathbf{Q}}
+\defcmd{\mK}{\mathbf{K}}
+\defcmd{\mV}{\mathbf{V}}
+\defcmd{\mA}{\mathbf{A}}
+\defcmd{\mH}{\mathbf{H}}
+\defcmd{\mI}{\mathbf{I}}
+\defcmd{\mSigma}{\boldsymbol{\Sigma}}
+\defcmd{\E}{\mathbb{E}}
+\defcmd{\Var}{\operatorname{Var}}
+\defcmd{\KL}{\operatorname{KL}}
+\defcmd{\ReLU}{\operatorname{ReLU}}
+\defcmd{\softmax}{\operatorname{softmax}}
+\defcmd{\Normal}{\mathcal{N}}
+\defcmd{\R}{\mathbb{R}}
+\defcmd{\T}{^{\mathsf T}}
+
+% 阅读指针：Bishop 节号（中译本印刷页码）；本地扫描版 PDF 页 = 印刷页 + 30
+\newcommand{\BS}[2]{Bishop~#1（中译本第~#2~页）}
+\newcommand{\BSs}[1]{Bishop~#1}
+\newcommand{\PR}[1]{Prince~#1}
+
+% 每讲固定的几个框
+\newenvironment{readbox}{\begin{notebox}[本讲读什么]}{\end{notebox}}
+\newenvironment{pitfallbox}{\begin{notebox}[读书时容易卡住的地方]}{\end{notebox}}
+\newenvironment{bridgebox}[1][统计对照]{\begin{resultbox}[#1]}{\end{resultbox}}
+
+% 示意图用的 Okabe-Ito 色（图里不用北大红）
+\definecolor{oiblue}{HTML}{0072B2}
+\definecolor{oisky}{HTML}{56B4E9}
+\definecolor{oiorange}{HTML}{E69F00}
+\definecolor{oiverm}{HTML}{D55E00}
+\definecolor{oigreen}{HTML}{009E73}

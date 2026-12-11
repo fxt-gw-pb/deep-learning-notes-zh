@@ -1,0 +1,221 @@
+\clearpage
+\section{从 GLM 到神经网络}
+\label{sec:L01}
+
+\begin{readbox}
+\textbf{入门（约 30 分钟）}：3Blue1Brown 深度学习系列第 1–2 集；苹果书第 3 章“深度学习基础”前半。
+
+\textbf{Bishop 精读}：第 6 章“深度神经网络”（中译本第 149–177 页）。
+\begin{itemize}
+  \item 6.1 固定基函数的局限性（第 150 页）：为什么不能只靠多项式或样条这类“事先定好”的基函数。
+  \item 6.2 多层网络（第 156 页）：两层网络的定义、通用近似（6.2.2）、隐藏单元激活函数（6.2.3）、权重空间的对称性（6.2.4）。
+  \item 6.3 深度网络（第 162 页）：表示学习、迁移学习、对比学习，先读个大意。
+  \item 6.4 误差函数（第 169 页）：回归、二分类、多分类各用什么误差函数。这一节对你几乎是复习。
+\end{itemize}
+\textbf{Bishop 速览}：第 1 章（第 1 页起，历史与例子，当故事读）；5.4 判别分类（第 137 页），尤其 5.4.6 规范连接函数（第 143 页）。第 4 章和 5.1–5.3 只翻记号。
+\textbf{选读}：6.5 混合密度网络（第 172 页）。
+
+\textbf{Prince 对照}：第 3 章看图 3.1–3.3（ReLU 单元怎样叠加成折线）、图 3.5（通用近似）、图 3.8（二维输入时的线性区域）；第 4 章看图 4.1–4.3（深层网络像“折叠”输入空间）；第 5 章看图 5.11（每种结局类型对应哪个分布），这张图就是一张 GLM 分布族对照表。
+\end{readbox}
+
+\subsection{先建立直觉}
+
+回忆 ESL 第 5 章的基展开：
+\begin{equation}
+  f(x)=\sum_{m=1}^{M}\beta_m h_m(x),
+  \label{eq:L01-basis}
+\end{equation}
+基函数 $h_m$（多项式项、样条的截断幂基）是你\emph{事先}定好的，数据只用来估计系数 $\beta_m$，所以这仍是线性模型，用最小二乘或 IRLS 就能拟合。
+
+神经网络只改了一处：\textbf{基函数本身也带参数，和系数一起由数据来估计}。一个隐藏层的网络写成
+\begin{equation}
+  y(\vx,\vw)=f\Bigl(\sum_{j=1}^{M}w^{(2)}_{j}\,h\bigl(\vw^{(1)\mathsf T}_{j}\vx+w^{(1)}_{j0}\bigr)+w^{(2)}_{0}\Bigr),
+  \label{eq:L01-twolayer}
+\end{equation}
+括号里的 $h(\vw_j\T\vx+w_{j0})$ 就是第 $j$ 个“基函数”，它的形状由 $\vw_j$ 和 $w_{j0}$ 决定；外层是一个普通的 GLM：对这些基函数做线性组合，再经过输出激活函数 $f$（相当于连接函数的逆）。所以第一句可以记成：
+
+\begin{center}
+\textbf{神经网络 = 基函数可学习的 GLM。}
+\end{center}
+
+为什么要让基函数可学习？Bishop 6.1 节讲得很清楚：输入维数 $D$ 一大，固定基函数的个数会随 $D$ 指数增长（维数灾难，图 6.3）；但真实数据往往只落在高维空间里的一个低维“流形”上（图 6.7–6.8），基函数只需要覆盖数据真正出现的地方。让数据决定基函数放在哪里，就是 6.1.4 节说的“数据依赖的基函数”。图~\ref{fig:L01-relu} 在一维里演示了这件事。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L01-relu-spline.pdf}
+\caption{一维输入、6 个 ReLU 隐藏单元的网络（模拟数据）。(a) 每条虚线是一个隐藏单元的贡献 $w^{(2)}_j\,(w^{(1)}_j x+w^{(1)}_{j0})_+$，它们相加（再加常数）就是黑色折线；有几条贡献很陡、彼此抵消，超出了画幅，图中只截取纵轴 $[-1.3,1.9]$ 的部分。(b) 固定 6 个等距节点的线性样条（共 8 个系数）抓不住 $x\approx0.6$ 处的尖峰。网络的第 6 个单元节点落在 $[-1,1]$ 之外，在数据范围内只起线性项的作用，所以数据范围内只有 5 个节点（蓝色三角，即 $-w^{(1)}_{j0}/w^{(1)}_j$），但其中 3 个挪到了尖峰附近，残差平方和约为样条的十分之一。}
+\label{fig:L01-relu}
+\end{figure}
+
+\subsection{统计对照}
+
+{\small
+\begin{longtable}{@{}p{3.5cm} p{3.6cm} p{7.4cm}@{}}
+\caption{第 1 讲的统计对照}\label{tab:L01-bridge}\\
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endfirsthead
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+单元（神经元）$z=h(\vw\T\vx+b)$ & 线性预测 $\eta$ 经过一个非线性变换 & 输出层的 $f$ 确实扮演连接函数之逆；隐藏层的 $h$ 只是为了引入非线性，常用 ReLU，和任何分布无关 \\
+权重 $\vw$、偏置 $b$ & 回归系数 $\vbeta$、截距 & 有隐藏层时权重\textbf{不可识别}（见下文），不能像 $\beta$ 那样逐个解释、求标准误 \\
+没有隐藏层的网络 & 线性回归、logistic 回归、多项 logit & 设计矩阵满秩、数据不完全分离时完全等价：同一个似然，凸问题，梯度下降与 \texttt{glm()} 收敛到同一个 MLE。完全分离时两者都发散；列亏秩时梯度下降给最小范数解，\texttt{glm()} 删掉共线的列；softmax 比多项 logit 多一组冗余权重，预测概率相同而系数不唯一 \\
+输出激活（恒等、sigmoid、softmax） & 典则连接的逆 & Bishop 5.4.6 的“规范连接函数”就是 Dobson 第 3 章的典则连接 \\
+误差函数 $E(\vw)$ & 负对数似然 $-\ell$ & 平方和误差 $\Leftrightarrow$ 正态（方差固定）；交叉熵 $\Leftrightarrow$ 伯努利或多项分布 \\
+二分类交叉熵 & 二项偏差的一半 & 个体（0/1）数据下饱和模型对数似然为 0，所以 $E=D/2$ \\
+隐藏层 & 自适应基函数；投影寻踪回归 & 一维时 ReLU 网络就是节点可学习的线性样条（推导~\ref{der:L01-spline}）；多维时每个单元是一个“岭函数” \\
+训练 & 数值求 MLE & 非凸，有大量等价的最优点，通常也不追求精确收敛（第 2、3 讲） \\
+最后一层之前的输出 $\vz$ & 派生特征、潜变量得分 & 最后一层就是对 $\vz$ 做的 GLM，迁移学习=换数据重新拟合这个 GLM \\
+softmax 输出 $y_k$ & 后验类概率 $P(\mathcal C_k\mid\vx)$ & 只在模型正确、样本够大时成立；大网络的概率常常校准不好 \\
+混合密度网络（6.5） & 协变量决定参数的 Gaussian 混合 & 混合权重、均值、方差都由网络从 $\vx$ 输出，用于多峰的条件分布 \\
+网络同时输出均值和方差 & 位置–尺度模型（对离散参数也建模的 GLM、GAMLSS） & 误差函数取正态负对数似然、方差也随 $\vx$ 变；Prince 图 5.5 是同方差与异方差的对比 \\
+隐藏单元的组合 & 交互项、多项式项 & 网络不需要事先写出交互项，隐藏层自动构造；代价是你也说不清它构造了哪些 \\
+\end{longtable}
+}
+
+下面把表中最重要的三条写严格。
+
+\begin{derivationbox}[推导 1：典则连接让梯度变成“残差 $\times$ 输入”]
+\label{der:L01-canonical}
+设单个观测的目标 $t$ 服从（标量）典则形式的指数族，$\ln p(t\mid\theta)=t\theta-b(\theta)+c(t)$，均值 $y=b'(\theta)$。用典则连接时 $\theta=a=\vw\T\vphi$（$\vphi$ 是输入或上一层的输出）。单个观测的误差取负对数似然 $E_n=-\ln p(t_n\mid\theta_n)$，总误差 $E=\sum_n E_n$，则
+\begin{equation}
+  \frac{\partial E_n}{\partial a_n}=-(t_n-b'(a_n))=y_n-t_n,
+  \qquad
+  \nabla_{\vw}E=\sum_{n=1}^{N}(y_n-t_n)\,\vphi_n .
+  \label{eq:L01-canonical-grad}
+\end{equation}
+这正是 Dobson 第 4 章得分函数 $U=\mX\T(\vy-\vmu)$ 取负号（尺度参数取 1；Dobson 记号里 $\vy$ 是观测、$\vmu$ 是预测，正好对应 Bishop 的 $t$ 和 $y$）。三种常用组合都满足：
+恒等输出 + 平方和误差（正态）；sigmoid 输出 + 二分类交叉熵（伯努利）；softmax 输出 + 多分类交叉熵（多项，是上式的向量形式）。
+Bishop 在 5.4.6 节和 6.4 节反复强调“输出激活要和误差函数配对”，原因就在这里：配对之后输出层的误差信号就是简单的 $\delta=y-t$，第 2 讲的反向传播从这个 $\delta$ 出发。
+\end{derivationbox}
+
+\begin{derivationbox}[推导 2：交叉熵就是二项偏差的一半]
+二分类时 $t_n\in\{0,1\}$，网络输出 $y_n=\sigma(a_n)$ 是 $P(t_n=1\mid\vx_n)$。伯努利对数似然为 $\ell=\sum_n\{t_n\ln y_n+(1-t_n)\ln(1-y_n)\}$，Bishop 的交叉熵误差函数就是 $E=-\ell$。
+饱和模型令 $y_n=t_n$，此时每一项都是 $0\ln0$ 或 $1\ln1$，即 $\ell_{\text{sat}}=0$，所以
+\begin{equation}
+  D=2(\ell_{\text{sat}}-\ell)=2E .
+\end{equation}
+回归时同理：$t_n\sim\Normal(y_n,\beta^{-1})$ 的负对数似然是 $\frac{\beta}{2}\sum_n(y_n-t_n)^2-\frac N2\ln\beta+\text{常数}$，对 $\vw$ 最小化它等价于最小化平方和误差；$\beta^{-1}$ 的 MLE 是平均残差平方（Bishop 4.1.3 节）。
+
+顺带一提，生存分析也能这样接上：把 Cox 模型偏似然里的 $\vbeta\T\vx$ 换成网络输出 $g(\vx,\vw)$，误差函数取负对数偏似然
+\[
+  E(\vw)=-\sum_{i:\,\delta_i=1}\Bigl[g(\vx_i,\vw)-\ln\!\sum_{j\in R(t_i)}\exp g(\vx_j,\vw)\Bigr],
+\]
+这就是 DeepSurv 一类深度生存模型。偏似然见《生存分析译注》第 3 章 IX（第 98 页）。
+\end{derivationbox}
+
+\begin{derivationbox}[推导 3：一维 ReLU 网络 = 节点可学习的线性样条]
+\label{der:L01-spline}
+一维输入、恒等输出时，式~\eqref{eq:L01-twolayer} 的第 $j$ 项为 $v_j\,(w_jx+b_j)_+$（$v_j$ 是第二层权重）。记 $\kappa_j=-b_j/w_j$：
+\begin{itemize}
+  \item $w_j>0$ 时，$(w_jx+b_j)_+=w_j\,(x-\kappa_j)_+$，正是 ESL 5.2 节的截断幂基（一次）；
+  \item $w_j<0$ 时，$(w_jx+b_j)_+=|w_j|\,(\kappa_j-x)_+=|w_j|\bigl[(x-\kappa_j)_+-(x-\kappa_j)\bigr]$，多出来的是一个线性项。
+\end{itemize}
+所以 $M$ 个 ReLU 单元（加输出层的常数）给出一条节点在 $\kappa_1,\dots,\kappa_M$ 的连续折线，也就是线性样条。但自由度差一个：节点固定时，$M$ 节点线性样条有 $M+2$ 个系数（常数、线性项、$M$ 个斜率跳变），网络每个单元却只贡献一个斜率跳变 $v_j|w_j|$，最左端的斜率被这些跳变锁定，只剩 $M+1$ 个。例如 $f(x)=x+(x)_+$（左斜率 1、右斜率 2）用一个 ReLU 单元表示不了。补救很简单：在有界区间上多用一个单元，把它的节点放到区间外，它在区间内就是一个线性项。所以 $M+1$ 个单元能表示任意 $M$ 节点线性样条，图~\ref{fig:L01-relu} 里正好出现了这种情形。
+
+除此之外的区别只在于：样条回归的节点事先给定，拟合是线性最小二乘；网络把节点 $\kappa_j$ 也当参数来估计，拟合变成非线性最小二乘（统计里叫\emph{自由节点样条}）。见 ESL 译注卷二 5.2 节（第 7 页）；Prince 图 3.2–3.3 画的是同一件事。
+
+多维输入时，$h(\vw_j\T\vx+b_j)$ 只沿方向 $\vw_j$ 变化、在与 $\vw_j$ 垂直的方向上是常数，这种函数叫岭函数。单隐藏层网络 = 若干岭函数之和，与 ESL 11.2 节的投影寻踪回归同构，只是投影寻踪的每个岭函数形状也是自由的，而网络固定用同一种 $h$。ESL 卷一 2.8.3 节（基函数与字典方法，第 41 页）也提到了这种看法。
+\end{derivationbox}
+
+\subsection{核心公式与结构}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2mm]},
+  inp/.style={circle,draw=black!70,minimum size=6.5mm,inner sep=0pt},
+  hid/.style={circle,draw=black!70,fill=black!6,minimum size=6.5mm,inner sep=0pt},
+  outn/.style={circle,draw=black!70,fill=black!14,minimum size=7mm,inner sep=0pt},
+  lab/.style={font=\footnotesize,text=black!70}]
+% 左：logistic 回归
+\begin{scope}
+  \node[inp] (x1) at (0,1.2) {$x_1$};
+  \node[inp] (x2) at (0,0.4) {$x_2$};
+  \node (xd) at (0,-0.25) {$\vdots$};
+  \node[inp] (x3) at (0,-0.9) {$x_D$};
+  \node[outn] (y) at (2.6,0.15) {$y$};
+  \foreach \i in {x1,x2,x3} \draw[->,black!60] (\i) -- (y);
+  \node[lab,align=center] at (1.3,-1.75) {$y=\sigma(\vw\T\vx+w_0)$\\logistic 回归 = 没有隐藏层的网络};
+  \node[lab] at (0,1.9) {输入};
+  \node[lab] at (2.6,1.0) {输出};
+\end{scope}
+% 右：两层网络
+\begin{scope}[xshift=6.3cm]
+  \node[inp] (a1) at (0,1.2) {$x_1$};
+  \node[inp] (a2) at (0,0.4) {$x_2$};
+  \node (ad) at (0,-0.25) {$\vdots$};
+  \node[inp] (a3) at (0,-0.9) {$x_D$};
+  \node[hid] (h1) at (2.2,1.5) {$z_1$};
+  \node[hid] (h2) at (2.2,0.6) {$z_2$};
+  \node (hd) at (2.2,-0.1) {$\vdots$};
+  \node[hid] (h3) at (2.2,-1.0) {$z_M$};
+  \node[outn] (yy) at (4.4,0.25) {$y$};
+  \foreach \i in {a1,a2,a3} \foreach \j in {h1,h2,h3} \draw[->,black!35] (\i) -- (\j);
+  \foreach \j in {h1,h2,h3} \draw[->,black!60] (\j) -- (yy);
+  \node[lab] at (0,1.9) {输入};
+  \node[lab,align=center] at (2.2,2.25) {隐藏层\\$z_j=h(\vw_j\T\vx+w_{j0})$};
+  \node[lab] at (4.4,1.0) {输出};
+  \node[lab,align=center] at (2.2,-1.85) {$y=\sigma\bigl(\sum_j v_j z_j+v_0\bigr)$\\对可学习特征 $z_j$ 再做一次 logistic 回归};
+\end{scope}
+\end{tikzpicture}
+\caption{左：logistic 回归画成网络只有一个输出单元。右：加一层隐藏单元后，输出层仍是 logistic 回归，只是它的“协变量”换成了由数据学出来的特征 $z_1,\dots,z_M$。}
+\label{fig:L01-glm-net}
+\end{figure}
+
+\paragraph{两层网络的四步计算。}按 Bishop 6.2 节的写法，输入 $\vx$ 到输出 $\vy$ 依次是：
+\begin{enumerate}
+  \item 第一层预激活：$a_j^{(1)}=\sum_{i=1}^{D}w^{(1)}_{ji}x_i+w^{(1)}_{j0}$，$j=1,\dots,M$。这是 $M$ 个线性预测。
+  \item 隐藏单元：$z_j=h(a^{(1)}_j)$。$h$ 常用 ReLU $\max(0,a)$，也有 $\tanh$、logistic sigmoid 等（Bishop 图 6.12，Prince 图 3.13）。
+  \item 第二层预激活：$a_k^{(2)}=\sum_{j=1}^{M}w^{(2)}_{kj}z_j+w^{(2)}_{k0}$。
+  \item 输出：$y_k=f(a^{(2)}_k)$，$f$ 按结局类型选：连续结局用恒等，二分类用 sigmoid，多分类用 softmax。
+\end{enumerate}
+把偏置看成一个恒为 1 的额外输入 $x_0$，就能写成矩阵形式 $\vz=h(\mW^{(1)}\vx)$，$\vy=f(\mW^{(2)}\vz)$。“深度”网络就是把第 1–2 步重复很多次：$\vz^{(l)}=h(\mW^{(l)}\vz^{(l-1)})$。
+
+\paragraph{为什么隐藏层必须用非线性激活。}如果 $h$ 是恒等函数，$\mW^{(2)}\mW^{(1)}\vx$ 仍是 $\vx$ 的线性函数，再多层也只等于一个线性模型（Bishop 6.2.3 节）。非线性 $h$ 才让网络能表示弯曲的函数。
+
+\paragraph{通用近似。}Bishop 6.2.2 节：只要隐藏单元足够多，一个隐藏层的网络就能以任意精度逼近紧集上的任意连续函数（Bishop 图 6.10，Prince 图 3.5）。统计上应当这样读：它和“样条节点足够多就能逼近任意光滑函数”是同一类结论，只保证\emph{存在}一组好的权重，不保证用有限的数据能估计出来，也不说需要多少隐藏单元。真正决定实际表现的是第 2–3 讲的优化和正则化。
+
+\paragraph{深度带来了什么。}宽度和深度都能增加表达能力，但方式不同。单层 ReLU 网络的线性区域个数随隐藏单元数大致按多项式增长；把网络叠深，每一层都在前一层的基础上“折叠”输入空间，同样多的参数能切出多得多的线性区域（Prince 4.5 节和图 4.3、图 4.7）。这是统计模型里少见的结构：线性模型、样条、可加模型都是“加起来”，深层网络是“复合起来”。
+
+\paragraph{参数不可识别。}Bishop 6.2.4 节指出，有 $M$ 个 $\tanh$ 隐藏单元时，交换任意两个隐藏单元（连同它们的进出权重）不改变网络函数，把某个单元的进出权重同时变号也不改变，因此每组权重都有 $M!\,2^M$ 个等价的“孪生”权重。图~\ref{fig:L01-sym} 在两个单元的小网络里画出了交换对称性造成的两个等价最小点。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.56\linewidth]{figures/L01-symmetry.pdf}
+\caption{模拟数据 $t=\tanh(0.5x)+\tanh(2.5x)+\varepsilon$，用 $y=\tanh(w_1x)+\tanh(w_2x)$ 拟合时均方误差随 $(w_1,w_2)$ 的变化（颜色越浅误差越小）。损失曲面关于对角线（虚线）对称。A、B 标在真实参数 $(0.5,2.5)$ 及其交换后的位置，样本最小点就在它们附近；两者给出完全相同的函数。}
+\label{fig:L01-sym}
+\end{figure}
+
+这件事对统计背景的读者很重要。GLM 里 $\hat\beta$ 是唯一的，可以算标准误、做 Wald 检验；神经网络的似然有大量等价的峰，单个权重没有意义，所以深度学习几乎从不报告权重的估计值和置信区间，关心的只是函数 $y(\vx,\vw)$ 本身，以及它在新数据上的预测表现。想解释网络，只能看输入—输出关系（偏依赖、SHAP 之类，即 ESL 卷二末 Molnar 专题里的方法），而不是看系数。
+
+\paragraph{表示学习与迁移学习。}Bishop 6.3 节的关键句是：深层网络的隐藏层学到了数据的\emph{表示}（representation）。最后一层之前的输出 $\vz$ 可以看成网络自己构造的协变量，最后一层只是在这些协变量上做 GLM。迁移学习（6.3.4 节，第 164 页）就是：在一个大数据集上训练好网络，把前面各层固定当“特征提取器”，在你的小数据集上只重新拟合最后一层或少数几层。用统计语言说，相当于借用别处学到的派生变量，再在本研究的数据上拟合一个低维的回归。
+
+\begin{pitfallbox}
+\begin{enumerate}
+  \item \textbf{“$y$”的意思变了}：Bishop 的 $y$ 是模型预测，观测值是 $t$。读公式时先把这一条刻在脑子里。
+  \item \textbf{“偏差”有两层意思}：中译本把截距参数译作“偏置”，把统计意义的 bias 译作“偏差”（如 4.3 节“偏差-方差权衡”）。本讲义按你已有讲义的习惯，后者写作“偏倚”。
+  \item \textbf{“误差函数”不是 erf}：Bishop 的 error function 指要最小化的目标函数 $E(\vw)$，不是正态分布的误差函数。
+  \item \textbf{“线性”指什么}：GLM 对参数是线性的（线性预测），网络对参数是非线性的，所以没有 IRLS 那样的闭式迭代，只能用梯度下降。
+  \item \textbf{“层数”的数法}：Bishop 数的是\emph{可学习权重的层数}，图~\ref{fig:L01-glm-net} 右边叫“两层网络”；有的书数“隐藏层的个数”，叫它“单隐藏层网络”。说的是同一个东西。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{自测}
+
+\begin{exercisebox}{没有隐藏层的网络}{L01-noh}
+一个没有隐藏层、输出激活用 sigmoid、误差函数用交叉熵的网络，和你熟悉的哪个模型等价？用梯度下降训练到收敛，得到的权重会和 R 里 \texttt{glm(..., family = binomial)} 的系数一样吗？
+\end{exercisebox}
+
+\begin{exercisebox}{去掉非线性}{L01-lin}
+把一个三层网络的隐藏层激活函数都换成恒等函数，输出层仍用 softmax。这个网络等价于什么模型？它的参数个数和那个模型相比是多了还是一样？多出来的参数意味着什么？
+\end{exercisebox}
+
+\begin{exercisebox}{计数结局}{L01-pois}
+结局是每位患者一年内的急诊次数（计数）。仿照推导~1，网络的输出激活函数和误差函数应当怎样选，才能让输出层的梯度仍是 $(y-t)\vphi$？
+\end{exercisebox}

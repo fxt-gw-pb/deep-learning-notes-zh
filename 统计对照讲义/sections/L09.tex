@@ -1,0 +1,160 @@
+\clearpage
+\section{扩散模型（GAN、标准化流选读）}
+\label{sec:L09}
+
+\begin{readbox}
+\textbf{入门（约 1 小时）}：苹果书第 9 章“扩散模型”。
+
+\textbf{Bishop 先复习}：14.3.3 朗之万动力学（中译本第 386–387 页），只看式 (14.61)（第 387 页）：只要知道 $\nabla_{\vx}\ln p(\vx)$，就能从 $p(\vx)$ 抽样。
+
+\textbf{Bishop 精读}：第 20 章“扩散模型”（第 493–516 页）。
+\begin{itemize}
+  \item 20.1 前向编码器（第 494–497 页）：式 (20.1)–(20.8) 是全章的基础，式 (20.15)–(20.17) 是一个 Gaussian 共轭后验。
+  \item 20.2 反向解码器（第 497–505 页）：20.2.2–20.2.3 ELBO（和第 8 讲的 VAE 对照着读），20.2.4 预测噪声（式 (20.34)–(20.40)，最后的损失只是一个平方误差），20.2.5 生成新样本（算法 20.2）。
+  \item 20.3 得分匹配（第 505–509 页）：20.3.1–20.3.2 去噪得分匹配（式 (20.42)–(20.53)）；20.3.4 随机微分方程浏览。
+  \item 20.4 有引导的扩散（第 509–513 页）：式 (20.58)–(20.60)。
+\end{itemize}
+\textbf{选读}：第 17 章生成对抗网络（第 453–464 页，重点 17.1）；第 18 章标准化流（第 465–478 页，看章引言（第 465–467 页）和 18.1 耦合流即可）。Bishop 16.4.4 节（第 448 页）对四类生成模型的比较，读完本讲再回头看一遍。
+
+\textbf{Prince 对照}：第 18 章扩散模型（图 18.1–18.5 的一维例子特别好懂）；选读第 15 章 GAN、第 16 章标准化流。
+\end{readbox}
+
+\subsection{先建立直觉}
+
+把一张图像一点一点加噪声，几百步之后它就变成了纯噪声：这一步不需要学习，谁都会做（图~\ref{fig:L09-fwd}）。扩散模型要学的是反过来：从纯噪声出发，一步一步去噪，最后得到一张像样的图像。
+
+每一小步去噪，统计上都是一个回归问题：给定带噪的 $\vz_t$，预测原来的干净数据（或者预测加进去的噪声）。平方误差下，最好的预测是条件均值 $\E[\vx\mid\vz_t]$；而统计里的 Tweedie 公式说，这个条件均值和带噪数据分布的\emph{得分} $\nabla\ln q(\vz_t)$ 只差一个已知的线性变换（推导~\ref{der:L09-tweedie}，图~\ref{fig:L09-tw}）。所以扩散模型的训练可以概括为一句话：在各个噪声水平上，用平方误差训练一个去噪回归。它没有 GAN 那样不稳定的对抗训练，也不需要标准化流那样的可逆结构，这是它成功的主要原因。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L09-forward.pdf}
+\caption{一维前向扩散（数据分布是已知的两成分 Gaussian 混合，峰在 $-1.5$ 和 $1.2$；$T=200$ 步，$\beta_t$ 从 $10^{-4}$ 线性增加到 0.05）。(a) 12 条从数据出发的加噪轨迹。(b) 各步的边际分布 $q(\vz_t)$（解析计算）：峰逐渐变矮、靠拢，最后与 $\Normal(0,1)$ 几乎重合。}
+\label{fig:L09-fwd}
+\end{figure}
+
+\subsection{统计对照}
+
+{\small
+\begin{longtable}{@{}p{3.2cm} p{4.0cm} p{7.3cm}@{}}
+\caption{第 9 讲的统计对照}\label{tab:L09-bridge}\\
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endfirsthead
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+前向过程（式 (20.3)） & Gaussian AR(1) 过程，系数 $\sqrt{1-\beta_t}$；平稳分布是 $\Normal(\mathbf 0,\mI)$ & “方差保持”：若 $\vz_{t-1}$ 的方差为 1，$\vz_t$ 的方差仍为 1 \\
+扩散核 $q(\vz_t\mid\vx)$（式 (20.6)） & AR(1) 的 $t$ 步转移分布 & 可以一步直接抽到任意 $t$，训练时不必一步步模拟 \\
+$q(\vz_{t-1}\mid\vz_t,\vx)$（式 (20.15)–(20.17)） & 正态–正态共轭的后验：两个信息来源按精度加权平均 & 有 $\vx$ 作条件时是精确的 Gaussian；去掉 $\vx$ 后就不是了，这正是要学的部分 \\
+反向过程、解码器 & 一串条件分布，均值由网络给出 & 每一步都假设是 Gaussian；步子小（$\beta_t$ 小）时这个假设才近似成立 \\
+ELBO（20.2.2–20.2.3） & 第 8 讲 VAE 的 ELBO & 编码器（前向过程）固定、没有参数，只训练解码器 \\
+预测噪声的损失（式 (20.40)） & 平方误差回归：由 $\vz_t$ 预测噪声 $\vepsilon$ & 各噪声水平的项等权相加，是对 ELBO 权重的一种简化 \\
+得分 $\nabla_{\vx}\ln p(\vx)$ & 名字相同，但统计里的得分是对\emph{参数}求导（见使用说明的同名异义表） & 对数据求导，与归一化常数无关，所以不用算配分函数 \\
+去噪得分匹配（式 (20.51)–(20.53)） & Tweedie 公式：$\E[\vx\mid\vz]$ 由带噪数据的得分决定 & 推导~\ref{der:L09-tweedie} \\
+朗之万采样（式 (14.61)） & 只用梯度的 MCMC，和 MALA、HMC 一家 & 不做 Metropolis 接受检验，步长要足够小 \\
+分类器引导（式 (20.58)–(20.59)） & Bayes 定理写成得分的形式：条件得分 = 无条件得分 + 分类器对数似然的梯度 & 每个噪声水平上相当于从 $p(\vx)\,p(c\mid\vx)^\lambda$ 抽样，$\lambda>1$ 像给似然升幂（power prior）；样本更“典型”，多样性变小（图~\ref{fig:L09-rev}(b)） \\
+无分类器引导（式 (20.60)） & 条件得分与无条件得分的加权组合 & 代数上与分类器引导相同，“分类器”隐含在 $p(\vx\mid c)/p(\vx)$ 里；$\lambda>1$ 时两者都只近似地从 $p(\vx)\,p(c\mid\vx)^\lambda$ 抽样（见正文） \\
+GAN 的判别器（选读） & 区分真实与合成样本的二分类器（网络版的 logistic 回归） & 最优判别器是后验概率 $d^*=p_{\text{data}}/(p_{\text{data}}+p_G)$，它的优势 $d^*/(1-d^*)$ 就是密度比 $p_{\text{data}}/p_G$；倾向性评分的优势与协变量密度比的关系是同一回事 \\
+标准化流（选读） & 随机变量变换的 Jacobian 公式；Box–Cox 似然里的 Jacobian 项 & 变换必须可逆、Jacobian 行列式要好算，这限制了网络结构 \\
+\end{longtable}
+}
+
+\subsection{核心公式与结构}
+
+\paragraph{记号提醒。}Bishop 第 20 章的 $\alpha_t=\prod_{\tau\le t}(1-\beta_\tau)$ 是\emph{累乘}（式 (20.7)）；大多数论文（例如 DDPM 原文）把它写成 $\bar\alpha_t$，而把 $\alpha_t$ 留给 $1-\beta_t$。读论文时先确认这一点。
+
+\paragraph{前向过程。}每一步把上一步缩小一点、再加一点噪声（式 (20.3)）：
+\[
+  \vz_t=\sqrt{1-\beta_t}\,\vz_{t-1}+\sqrt{\beta_t}\,\vepsilon_t,\qquad \vepsilon_t\sim\Normal(\mathbf 0,\mI).
+\]
+这是系数随时间变化（时变）的 Gaussian AR(1)。迭代下去（式 (20.6)–(20.8)）：
+\[
+  \vz_t=\sqrt{\alpha_t}\,\vx+\sqrt{1-\alpha_t}\,\vepsilon,\qquad q(\vz_t\mid\vx)=\Normal\bigl(\sqrt{\alpha_t}\,\vx,\ (1-\alpha_t)\mI\bigr).
+\]
+$\alpha_T\approx0$ 时 $\vz_T$ 与 $\vx$ 几乎无关，就是标准正态。
+
+\paragraph{反向过程与训练。}给定 $\vx$ 时，$q(\vz_{t-1}\mid\vz_t,\vx)$ 是一个 Gaussian（式 (20.15)–(20.17)）：先验 $q(\vz_{t-1}\mid\vx)$ 和“似然” $q(\vz_t\mid\vz_{t-1})$ 都是 Gaussian，后验均值是两者按精度的加权平均，这就是正态–正态共轭。生成时没有 $\vx$，就让网络 $\mathbf g(\vz_t,\vw,t)$ 预测加进去的噪声 $\vepsilon$；由式 (20.34)，知道了噪声就知道了 $\vx$，代进这个后验均值即可（式 (20.36)）。Bishop 20.2.2–20.2.4 节把 ELBO 化简成（式 (20.40)，要最大化的目标）：
+\begin{equation}
+  \mathcal L(\vw)=-\sum_{t=1}^{T}\bigl\|\mathbf g\bigl(\sqrt{\alpha_t}\,\vx+\sqrt{1-\alpha_t}\,\vepsilon_t,\ \vw,\ t\bigr)-\vepsilon_t\bigr\|^2 .
+  \label{eq:L09-loss}
+\end{equation}
+去掉负号，就是要最小化的平方误差损失。训练只需反复做：抽一个数据 $\vx$、一个时刻 $t$、一个噪声 $\vepsilon$，算出 $\vz_t$，让网络从 $\vz_t$ 猜 $\vepsilon$，按平方误差更新。网络结构通常是第 5 讲的 U-Net（多加一个表示 $t$ 的输入）。
+
+\begin{derivationbox}[推导：Tweedie 公式，去噪与得分是一回事]
+\label{der:L09-tweedie}
+设 $\vz=\vx+\sigma\vepsilon$，$\vepsilon\sim\Normal(\mathbf 0,\mI)$，带噪数据的边际密度 $q(\vz)=\int\Normal(\vz\mid\vx,\sigma^2\mI)\,p(\vx)\,\mathrm d\vx$。对 $\vz$ 求导：
+\[
+  \nabla_{\vz}q(\vz)=\int\frac{\vx-\vz}{\sigma^2}\,\Normal(\vz\mid\vx,\sigma^2\mI)\,p(\vx)\,\mathrm d\vx
+  =\frac{q(\vz)}{\sigma^2}\bigl(\E[\vx\mid\vz]-\vz\bigr).
+\]
+两边除以 $q(\vz)$，得到 Tweedie 公式（Robbins 在 1956 年的经验 Bayes 论文里就用过它）：
+\[
+  \E[\vx\mid\vz]=\vz+\sigma^2\,\nabla_{\vz}\ln q(\vz).
+\]
+扩散模型里 $\vz_t=\sqrt{\alpha_t}\vx+\sqrt{1-\alpha_t}\vepsilon$，同样的推导给出
+\[
+  \nabla_{\vz_t}\ln q(\vz_t)=-\frac{\E[\vepsilon\mid\vz_t]}{\sqrt{1-\alpha_t}},
+\]
+与 Bishop 式 (20.53) 对应。读法：
+\begin{itemize}
+  \item 平方误差下最好的噪声预测是 $\E[\vepsilon\mid\vz_t]$，所以训练好的网络 $\mathbf g$ 乘上 $-1/\sqrt{1-\alpha_t}$ 就是得分。“预测噪声”“预测干净数据”“估计得分”三种说法完全等价。
+  \item 得分不依赖 $q$ 的归一化常数，所以不需要知道高维图像分布的配分函数。
+  \item 一维时可以直接验证：用样条回归从模拟的 $(\vz_t,\vx)$ 对里学 $\E[\vx\mid\vz_t]$，结果与按 Tweedie 公式由真实得分算出的曲线几乎重合（图~\ref{fig:L09-tw}）。
+\end{itemize}
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L09-tweedie.pdf}
+\caption{去噪回归与得分（数据分布同图~\ref{fig:L09-fwd}，第 61 步，$\alpha_t=0.63$）。(a) 灰点是 800 个模拟的（带噪观测，原始数据）对；橙线是用 4000 个这样的对做的样条回归，蓝色虚线是用真实得分按 Tweedie 公式算出的 $\E[x\mid z_t]$，二者几乎重合。回归函数在两个峰之间陡升：带噪观测落在中间时，模型要“判断”它来自哪个峰。(b) 真实得分与由回归函数反推的得分。得分在密度的峰处为 0，两侧指向峰。}
+\label{fig:L09-tw}
+\end{figure}
+
+\paragraph{生成。}从 $\vz_T\sim\Normal(\mathbf 0,\mI)$ 出发，每一步用网络算出均值，再加一点噪声（式 (20.41)）：$\vz_{t-1}=\vmu(\vz_t,\vw,t)+\sqrt{\beta_t}\,\vepsilon$。图~\ref{fig:L09-rev}(a) 用精确的条件均值（相当于网络学到了完美的去噪器）跑了这个过程，生成的样本与数据分布吻合，两个峰的比例也对。实际中网络的误差会逐步累积，步数越少越明显，这是扩散模型生成慢的原因，后来的许多改进都在减少步数。
+
+\paragraph{引导。}要生成指定类别 $c$ 的样本，需要条件得分。由 Bayes 定理（式 (20.58)）：
+\[
+  \nabla_{\vx}\ln p(\vx\mid c)=\nabla_{\vx}\ln p(\vx)+\nabla_{\vx}\ln p(c\mid\vx),
+\]
+归一化常数 $p(c)$ 对 $\vx$ 求导后消失了。分类器引导在第二项前乘一个 $\lambda$（式 (20.59)），等于从 $p(\vx)\,p(c\mid\vx)^\lambda$ 中抽样：$\lambda>1$ 时样本被推向分类器最有把握的区域，更“像”这一类，但多样性下降（图~\ref{fig:L09-rev}(b)）。这和 Bayes 分析里给似然升幂（power prior）的效果相同。无分类器引导（式 (20.60)）用同一个网络同时学条件与无条件得分，再取 $\lambda\nabla\ln p(\vx\mid c)+(1-\lambda)\nabla\ln p(\vx)$。把它改写成 $\nabla\ln p(\vx)+\lambda\{\nabla\ln p(\vx\mid c)-\nabla\ln p(\vx)\}=\nabla\ln p(\vx)+\lambda\nabla\ln p(c\mid\vx)$ 就看出，两种引导在代数上完全相同，区别只在“分类器”是单独训练的，还是隐含在条件与无条件两个模型的比值里。还有一点要注意：引导是在每个噪声水平上分别把 $q(\vz_t)$ 乘以 $q(c\mid\vz_t)^\lambda$，而这样一串分布并不正好是把 $p(\vx)\,p(c\mid\vx)^\lambda$ 逐步加噪得到的，所以 $\lambda\neq1$ 时最终的样本也只是近似地来自图~\ref{fig:L09-rev}(b) 那样的升幂分布。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L09-reverse.pdf}
+\caption{(a) 用精确的后验均值做 200 步反向采样（Bishop 式 (20.16) 与式 (20.41)），得到的 20000 个样本与数据分布（黑线）吻合，右峰比例 0.594（真值 0.6）。(b) 引导想要达到的目标分布 $p(x)\,p(c\mid x)^\lambda$（解析计算，不是扩散采样的结果）：分类器 $p(c\mid x)=\sigma\bigl(2(x-1.2)\bigr)$ 表示“$x$ 偏大”这一类。$\lambda=0$ 是无条件分布；$\lambda=1$ 是真正的条件分布；$\lambda=4$ 把分布进一步推向分类器最确定的地方，变窄、右移。}
+\label{fig:L09-rev}
+\end{figure}
+
+\paragraph{选读：GAN 与标准化流。}Bishop 16.4.4 节把深度生成模型分成四类，本讲和第 8 讲已经讲了 VAE 和扩散模型，另外两类：
+\begin{itemize}
+  \item \textbf{GAN}（第 17 章）：生成器把噪声 $\vz$ 变成样本，判别器是一个区分“真实”与“合成”的二分类器，用交叉熵训练（式 (17.5)–(17.6)）；生成器的目标是骗过判别器。判别器固定生成器时的最优解是 $d^*(\vx)=p_{\text{data}}(\vx)/\{p_{\text{data}}(\vx)+p_G(\vx)\}$（见章末习题），它的优势 $d^*/(1-d^*)$ 就是密度比 $p_{\text{data}}/p_G$，即“用分类器估计两个分布的密度比”，这在统计里也很常见（倾向性评分就是一例）。GAN 没有似然，训练不稳定，容易模式崩溃（17.1.2 节）。
+  \item \textbf{标准化流}（第 18 章）：用可逆网络把简单分布变成复杂分布，似然由变量变换公式精确给出（式 (18.1)）：$p_x(\vx)=p_z(\mathbf g(\vx))\,|\det\mathbf J(\vx)|$，其中 $\mathbf g$ 是从 $\vx$ 到 $\vz$ 的逆映射，$\mathbf J=\partial\mathbf g/\partial\vx$。这就是你在概率论里学的随机变量变换，Box–Cox 变换的似然里也有同样的 Jacobian 项。代价是网络必须可逆、Jacobian 行列式要好算。
+\end{itemize}
+
+\begin{pitfallbox}
+\begin{enumerate}
+  \item \textbf{$\alpha_t$ 的记号}：Bishop 的 $\alpha_t$ 是累乘，相当于论文里的 $\bar\alpha_t$。
+  \item \textbf{两种“得分”}：统计里是 $\nabla_{\vtheta}\ln p(\vx\mid\vtheta)$，对参数求导，期望为 0；这里是 $\nabla_{\vx}\ln p(\vx)$，对数据求导，是数据空间里的一个向量场。
+  \item \textbf{反向一步是 Gaussian 只是近似}：反向过程每一步假设是 Gaussian，只在步子很小时才近似成立；步数大幅减少时需要别的处理，不能直接把 $T$ 改小。
+  \item \textbf{生成样本可能“背下”训练数据}：模型拟合得太好时，生成的样本可能几乎复制某个训练样本。训练数据涉及隐私时（如病历、个人照片），这是实实在在的风险；合成数据也不等于自动去标识化。
+  \item \textbf{引导强度不是越大越好}：$\lambda$ 大时样本更“标准”，但不再来自条件分布 $p(\vx\mid c)$；拿引导生成的样本做统计推断（例如估计某类的特征分布）会有偏。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{自测}
+
+\begin{exercisebox}{方差保持}{L09-vp}
+设 $\vz_{t-1}$ 各分量的方差为 1，均值为 0。证明按式 (20.3) 得到的 $\vz_t$ 方差仍为 1。如果改成 $\vz_t=\vz_{t-1}+\sqrt{\beta_t}\,\vepsilon_t$，$T$ 步之后方差是多少？
+\end{exercisebox}
+
+\begin{exercisebox}{Tweedie 的一个特例}{L09-tw}
+若 $x\sim\Normal(0,\tau^2)$，$z=x+\sigma\varepsilon$。直接写出 $q(z)$、得分 $\frac{\mathrm d}{\mathrm dz}\ln q(z)$，用 Tweedie 公式算 $\E[x\mid z]$，并与正态–正态共轭的后验均值比较。
+\end{exercisebox}
+
+\begin{exercisebox}{引导与升幂}{L09-guide}
+说明从 $p(\vx)\,p(c\mid\vx)^\lambda$ 中抽样对应的得分是 $\nabla\ln p(\vx)+\lambda\nabla\ln p(c\mid\vx)$。$\lambda=0$ 和 $\lambda=1$ 分别对应什么分布？
+\end{exercisebox}

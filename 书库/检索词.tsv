@@ -1,0 +1,768 @@
+B	1.0	深度学习 DL 人工智能 AI 通用人工智能 AGI 机器学习 ML 神经网络 neural-network 手工特征 LLM 与AI的区别
+B	1.1.1	医疗诊断 黑色素瘤 melanoma 皮肤癌 训练集 training-set 权重 weight 监督学习 supervised 分类 classification 回归 regression 迁移学习 transfer-learning 微调 fine-tune 预训练 pretrain
+B	1.1.2	蛋白质结构预测 AlphaFold 氨基酸序列 三维折叠 protein-folding X射线晶体学 低温电镜 cryo-EM 监督学习 生物信息学 新药研发
+B	1.1.3	图像合成 无监督学习 unsupervised 生成式模型 generative-model 生成式AI generative-AI 人脸生成 提示词 prompt 文生图 text-to-image
+B	1.1.4	大语言模型 LLM 自回归 autoregressive 预测下一个词 next-token-prediction 自监督学习 self-supervised GPT-4 对话模型 停止符 stop-token 无标注文本
+B	1.2.1	合成数据 synthetic-data 正弦曲线 sin(2pi*x) 输入变量 目标变量 target 泛化能力 generalization 高斯噪声 随机噪声 观测误差
+B	1.2.2	线性模型 linear-model 多项式拟合 polynomial 曲线拟合 阶数 order 参数线性 为什么多项式算线性模型 概率论 决策论 预测值y与目标t
+B	1.2.3	误差函数 error-function 平方和误差 sum-of-squares RSS 残差平方和 最小二乘 OLS 损失函数 loss 闭式解 解析解 为什么要乘二分之一
+B	1.2.4	模型复杂度 过拟合 overfitting 欠拟合 underfitting 均方根误差 RMSE RMS 自由度 系数爆炸 样本量与参数量比 过参数化 双下降预告
+B	1.2.5	正则化 regularization 岭回归 ridge 收缩方法 shrinkage 权重衰减 weight-decay L2惩罚 惩罚项 penalty 截距不惩罚 w0 为什么不惩罚截距
+B	1.2.6	模型选择 model-selection 超参数 hyperparameter 调节参数 验证集 validation-set 保留集 hold-out 开发集 dev-set 测试集 交叉验证 cross-validation CV 留一法 LOOCV
+B	1.3	机器学习简史 人工神经网络 ANN 生物神经元 突触 synapse 权重 预激活 pre-activation 激活函数 activation-function 激活值 神经计算 为什么要有非线性激活
+B	1.3.1	单层网络 感知机 perceptron Rosenblatt 阶跃函数 step-function 阈值 线性可分 Minsky-Papert 异或局限 多层感知机 MLP 第一次AI寒冬
+B	1.3.2	反向传播 backpropagation BP 梯度下降 SGD 可微激活函数 隐藏单元 hidden-unit 前馈神经网络 FNN 归纳偏置 inductive-bias 先验知识 手工特征提取 核方法 SVM
+B	1.3.3	深度网络 深度学习 参数规模 算力增长 GPU 并行计算 petaflop/s-days 摩尔定律 表示学习 representation-learning 基础模型 foundation-model 残差连接 ResNet 自动微分 autograd
+B	2.0	不确定性 认知不确定性 epistemic 系统不确定性 偶然不确定性 aleatoric 内在噪声 数据噪声 频率派 frequentist 贝叶斯派 Bayesian 弯曲硬币 两种不确定性的区别
+B	2.1.1	医学筛查 癌症检查 诊断试验 患病率 prevalence 假阳性 false-positive 假阴性 false-negative 灵敏度 sensitivity 特异度 specificity 阳性预测值 PPV
+B	2.1.2	概率法则 加和法则 sum-rule 乘积法则 product-rule 联合概率 joint 边缘概率 marginal 条件概率 conditional 边缘化 marginalization 全概率公式 归一化
+B	2.1.3	贝叶斯定理 Bayes-theorem 贝叶斯公式 逆条件概率 归一化常数 证据 evidence 联合分布与边缘直方图 后验分母怎么算
+B	2.1.4	癌症筛查计算 阳性预测值 PPV 假阳性悖论 基础概率谬误 base-rate-fallacy 患病率低为什么阳性也不一定患病 条件概率数值示例 Bayes-application 筛查准确度
+B	2.1.5	先验概率 prior 后验概率 posterior 信念更新 belief-update 为什么检测准确但后验概率仍低 患病率影响 先验与证据结合 贝叶斯解释
+B	2.1.6	独立变量 independence 统计独立 independent 联合分布分解 边缘乘积 独立性条件 条件分布不变 无信息检验 不相关与独立
+B	2.2	概率密度 probability-density PDF 连续随机变量 累积分布函数 CDF 联合概率密度 非负性 积分为1 连续加和与乘积法则 测度论
+B	2.2.1	反常分布 improper-prior 均匀分布 uniform 指数分布 exponential 拉普拉斯分布 Laplace 双指数 狄拉克delta函数 Dirac-delta 经验分布 empirical-distribution 尖峰脉冲
+B	2.2.2	期望 expectation 数学期望 条件期望 conditional-expectation 蒙特卡洛近似 有限样本平均 方差 variance 协方差 covariance 协方差矩阵 外积 展开公式
+B	2.3	高斯分布 Gaussian 正态分布 normal-distribution 均值 mean 方差 variance 标准差 standard-deviation 精度 precision 方差倒数 beta 归一化积分
+B	2.3.1	一阶矩 二阶矩 first-moment second-moment expectation variance 高斯分布众数 mode 峰值 期望与二阶矩公式 均值方差推导
+B	2.3.2	密度估计 density-estimation 不适定问题 ill-posed 独立同分布 iid 似然函数 likelihood 最大似然 MLE 对数似然 为什么取对数 数值下溢 样本均值 样本方差
+B	2.3.3	最大似然的偏差 估计量偏倚 bias 样本方差为什么除以N减1 无偏估计 unbiased 贝塞尔校正 自由度损失 N-1 过拟合根源
+B	2.3.4	线性回归概率视角 高斯噪声 条件高斯分布 平方和误差与MLE等价 为什么最小二乘等价最大似然 负对数似然 NLL 预测分布 predictive-distribution 点估计与分布预测
+B	2.4	密度变换 变量变换 change-of-variables 雅可比 Jacobian 标准化流 normalizing-flow 众数偏移 mode-shift 为什么密度最大值随变换改变 MAP不具重参数化不变性 sigmoid变换 逆变换采样
+B	2.4.1	多元密度变换 雅可比矩阵 Jacobian-matrix 行列式绝对值 det-J 体积缩放 体积比 多维变量替换 非线性空间扭曲 二维高斯变换
+B	2.5.1	信息论 information-theory 熵 entropy 信息熵 香农熵 Shannon 惊讶度 surprisal 自信息 比特 bit 纳特 nat 无噪编码定理 最短编码长度 哈夫曼编码
+B	2.5.2	统计物理 玻尔兹曼熵 多重数 multiplicity 微观状态 宏观状态 斯特林公式 Stirling 拉格朗日乘子 离散最大熵 均匀分布熵最大 混乱度 无序度
+B	2.5.3	微分熵 differential-entropy 连续变量熵 量化区间 离散熵与连续熵差什么 为什么微分熵可以是负的 发散项logDelta 多元微分熵
+B	2.5.4	最大熵原理 maximum-entropy 变分法 约束优化 拉格朗日乘子 给定均值方差为什么高斯分布熵最大 高斯微分熵公式 微分熵为负的条件
+B	2.5.5	KL散度 Kullback-Leibler 相对熵 relative-entropy 交叉熵 cross-entropy 凸函数 convex 凹函数 詹森不等式 Jensen 为什么KL散度非负 KL不对称 最小化KL等价于MLE
+B	2.5.6	条件熵 conditional-entropy 联合熵 joint-entropy 链式法则 chain-rule 给定X后Y的剩余不确定性 熵的分解 H(Y|X) 联合分布熵
+B	2.5.7	互信息 mutual-information MI 联合分布与边缘乘积的KL散度 独立性度量 信息增益 不确定性减少量 先验与后验信息差
+B	2.6	贝叶斯概率 频率学派 贝叶斯学派 信念程度 degree-of-belief Cox定理 考克斯公理 序贯贝叶斯更新 后验变先验 抛硬币全正面MLE过拟合
+B	2.6.1	模型参数 后验分布 posterior 似然函数 likelihood 先验分布 prior 边缘似然 证据 evidence 归一化常数 似然不是参数的概率分布 频率派与贝叶斯派区别
+B	2.6.2	最大后验估计 MAP 正则化贝叶斯解释 高斯先验 岭回归先验 L2正则化与MAP等价 权重衰减为什么对应高斯先验 负对数后验
+B	2.6.3	贝叶斯机器学习 全贝叶斯预测 预测分布 参数边缘化 参数积分 贝叶斯模型平均 BMA 奥卡姆剃刀 自动惩罚复杂度 为什么深度学习不用全贝叶斯 高维积分难算
+B	3.1.1	伯努利分布 Bernoulli 二元变量 0-1分布 两点分布 抛硬币 对数似然 充分统计量 样本比例 均值方差
+B	3.1.2	二项分布 binomial 组合数 二项系数 binomial-coefficient 独立伯努利之和 成功次数分布 均值Nmu 方差Nmu(1-mu) 独立和的均值方差
+B	3.1.3	多项分布 multinomial 类别分布 categorical 1-of-K 独热编码 one-hot 哑变量 多分类概率 拉格朗日乘子约束MLE 充分统计量 频率估计
+B	3.2	多元高斯分布 multivariate-normal MVN 多维正态 协方差矩阵 covariance-matrix 行列式 determinant 中心极限定理 CLT 独立随机变量之和趋近正态
+B	3.2.1	高斯几何 马氏距离 Mahalanobis 欧氏距离 实对称矩阵 特征值 特征向量 正交分解 旋转平移解耦 等值面椭球 正定矩阵 半正定 奇异高斯 雅可比行列式
+B	3.2.2	多元高斯矩 moments 一阶矩 二阶矩 外积期望 E[xx^T] 协方差矩阵定义 covariance-matrix 变量替换对称消去 特征向量展开 为什么cov等于Sigma
+B	3.2.3	高斯分布局限 参数量二次增长 对角协方差 diagonal 各向同性 isotropic 球形协方差 单峰分布 unimodal 无法拟合多峰 潜变量 latent-variable 隐变量动机
+B	3.2.4	条件高斯分布 分块矩阵 精度矩阵 precision-matrix 逆协方差 完全平方 配方法 completing-the-square 舒尔补 Schur-complement 分块矩阵求逆 条件均值线性 条件协方差常数
+B	3.2.5	边缘高斯分布 marginal-distribution 边缘化 marginalization 积分消元 边际分布 配方法消去xb completing-the-square 舒尔补 Schur-complement 边缘均值与协方差 为什么边缘用协方差更简单条件用精度更简单
+B	3.2.6	线性高斯模型 linear-Gaussian 贝叶斯定理 高斯先验高斯似然 高斯后验 高斯卷积 联合精度矩阵 后验均值与精度 卡尔曼与扩散基础
+B	3.2.7	多元高斯MLE 对数似然 矩阵求导 充分统计量 样本均值 样本协方差矩阵 无偏协方差修正 除以N还是N-1
+B	3.2.8	序贯估计 sequential-estimation 在线学习 online-learning 增量更新 批处理 batch 大数据流式均值更新 误差信号 步长1/N
+B	3.2.9	高斯混合 GMM mixture-of-Gaussians 混合分布 老忠实喷泉 Old-Faithful 多峰拟合 混合系数 隐变量 责任 responsibility 后验分量概率 对数内求和 无闭式解 EM算法预告
+B	3.3	周期变量 periodic-variable 方向数据 circular-data 角度统计 风向 昼夜节律 为什么不能直接对角度求平均 零点依赖 极坐标
+B	3.3.1	冯米塞斯分布 von-Mises 圆形正态 circular-normal 单位圆均值 聚焦参数 concentration 修正贝塞尔函数 Bessel I0 环绕分布 角度MLE 数值反演
+B	3.4	指数族分布 exponential-family 自然参数 natural-parameter 典则参数 canonical 伯努利多项高斯化标准形 sigmoid函数 softmax函数 归一化指数 尺度参数 GLM联系
+B	3.4.1	充分统计量 sufficient-statistic 对数配分函数 累积量生成函数 归一化因子求导得矩 一阶矩与协方差 压缩数据集 渐近一致性
+B	3.5.1	非参数密度估计 nonparametric 直方图 histogram 分箱宽度 bin-width 平滑参数 欠平滑与过平滑 不连续性 维数灾难 curse-of-dimensionality 指数爆炸
+B	3.5.2	核密度估计 KDE Parzen窗 Parzen-window 固定体积V 高斯核 带宽 bandwidth 平滑参数h 核函数非负归一 无需训练但推理慢
+B	3.5.3	K近邻 KNN 最近邻 nearest-neighbor 固定点数K 自适应体积 局部密度 反常分布 积分发散 KNN分类器 贝叶斯后验 多数投票 Voronoi边界 2倍贝叶斯误差界 KD树
+B	4.1.1	linear regression basis function feature extraction bias 截距项 偏置参数 单层网络 特征工程 多项式基 高斯基 sigmoid tanh等价 为什么基函数还叫线性模型
+B	4.1.2	likelihood function Gaussian noise SSE RSS sum-of-squares 负对数似然 极大似然 最小二乘 高斯误差 残差平方和 为什么平方误差等于高斯最大似然 连续结局
+B	4.1.3	MLE normal equation design matrix pseudo-inverse Moore-Penrose OLS 极大似然估计 设计矩阵 广义逆 正规方程 截距公式 残差方差 闭式解
+B	4.1.4	orthogonal projection geometry collinearity multicollinearity SVD hat matrix 帽子矩阵 正交投影 列空间 多重共线性 奇异值分解 矩阵奇异 数值不稳定
+B	4.1.5	sequential learning online learning SGD stochastic gradient descent LMS 最小均方 在线学习 增量更新 随机梯度下降 学习率 流式数据 大数据批量慢
+B	4.1.6	regularization ridge regression L2 penalty weight decay parameter shrinkage 岭回归 权重衰减 二次惩罚 参数收缩 过拟合控制 截距要不要惩罚
+B	4.1.7	multiple outputs multivariate regression decoupling isotropic Gaussian 协方差矩阵 多结局回归 多目标回归 多元回归 为什么多输出解耦 共享伪逆
+B	4.2	decision theory inference vs decision loss function conditional expectation median mode Minkowski 统计决策理论 回归函数 不可约噪声 变分法 平方损失为什么选均值 绝对值损失中位数
+B	4.3	bias-variance tradeoff decomposition 偏倚方差分解 偏倚方差权衡 偏差不是deviance 模型复杂度 过拟合 欠拟合 频率学派 期望损失分解 为什么正则化增大偏差降低方差
+B	5.1.1	binary classification linear discriminant hyperplane signed distance decision boundary 二分类 超平面 线性可分 法向量 决策面 点到超平面距离 增广向量
+B	5.1.2	multiclass classification one-versus-the-rest one-versus-one OvR OvO convex region 多分类 一对多 一对一 分类模糊区域 凸决策区域 多数投票
+B	5.1.3	one-hot encoding dummy variable indicator vector 1-of-K 独热编码 哑变量 指示向量 类标签编码 多分类目标向量 二进制编码
+B	5.1.4	least squares classification indicator regression outlier robustness 指示矩阵线性回归 最小二乘做分类的缺陷 为什么不用OLS做分类 离群值敏感 预测概率越界 和为1约束
+B	5.2.1	misclassification rate Bayes optimal classifier decision region 误分类率 错分率 贝叶斯最优决策 最大后验概率 决策边界交点 最小错误率
+B	5.2.2	expected loss loss matrix cost matrix utility function 期望损失 非对称代价 误诊代价 漏诊惩罚 最小风险决策 医疗筛查代价矩阵 效用函数
+B	5.2.3	reject option abstention uncertainty threshold 拒绝选项 拒识 不确定样本 转人工复核 活检阈值 疑难病例跳过决策
+B	5.2.4	generative vs discriminative model novelty detection outlier detection prior correction naive Bayes 生成模型 判别模型 判别函数 为什么要算后验概率 新奇检测 类别不平衡先验校正 多模态融合
+B	5.2.5	confusion matrix accuracy precision recall sensitivity specificity PPV FPR FDR 混淆矩阵 灵敏度 特异度 阳性预测值 假发现率 第一类错误 第二类错误 类别不平衡为什么不能只看准确率
+B	5.2.6	ROC AUC F1 score harmonic mean operating point 曲线下面积 受试者工作特征 调和平均 误译几何平均 阈值权衡 随机分类器对角线 区分度
+B	5.3.1	LDA QDA Gaussian discriminant analysis sigmoid logit softmax log-odds 线性判别分析 二次判别分析 共享协方差 对数优势 逻辑斯谛函数 反函数误译倒数 归一化指数
+B	5.3.2	generative MLE pooled covariance class prior 联合似然 类先验比例 样本均值 加权协方差矩阵 高斯生成模型闭式解 离群值不稳健
+B	5.3.3	discrete features binary input naive Bayes conditional independence 离散特征 朴素贝叶斯 伯努利特征 条件独立假设 维度指数爆炸 线性对数几率
+B	5.3.4	exponential family class-conditional density canonical parameter 指数族分布 共享尺度参数 为什么生成模型导出sigmoid和softmax 输入服从指数族 广义线性后验
+B	5.4.1	activation function link function GLM generalized linear model 激活函数 连接函数 互为反函数 广义线性模型 非线性变换 线性决策面 式5.70笔误
+B	5.4.2	fixed basis function feature space nonlinear decision boundary kernel trick 特征映射 固定基函数 特征空间线性可分 原空间非线性边界 类重叠无法消除
+B	5.4.3	logistic regression cross-entropy binary log-loss IRLS complete separation 逻辑回归 二分类交叉熵 伯努利负对数似然 二项偏差 迭代重加权最小二乘 凸优化 线性可分发散 完全分离
+B	5.4.4	multiclass logistic regression multinomial logit softmax derivative cross-entropy 多项logistic回归 多类交叉熵 归一化指数求导 单层分类网络 误差乘特征梯度 独热编码似然
+B	5.4.5	probit regression noisy threshold model latent variable CDF erf error function 噪声阈值模型 潜变量视角 累积分布函数 标准正态尾部衰减 离群值敏感 非常规erf定义
+B	5.4.6	canonical link function exponential family GLM score equation 典则连接函数 规范连接函数 为什么输出激活要和损失配对 残差乘输入梯度 得分方程 输出层误差信号
+B	6.1.1	curse of dimensionality polynomial explosion grid classifier 维数灾难 维度诅咒 高维多项式项数爆炸 网格分类器空单元 固定基函数失效 鸢尾花示例
+B	6.1.2	high-dimensional geometry hypersphere thin shell Gaussian typical set 高维几何 超球体体积集中在表面 高维高斯薄壳 典型集 高维反而更易线性可分 低维直觉失效
+B	6.1.3	manifold hypothesis data manifold intrinsic dimension effective dimension 数据流形 流形假设 本征维数 低维流形 自然图像像素相关性 随机噪声图像
+B	6.1.4	data-dependent basis RBF radial basis function SVM support vector machine inductive bias 径向基函数 支持向量机 特征工程 归纳偏置 大样本计算瓶颈 非概率输出
+B	6.2.1	MLP multilayer perceptron two-layer network hidden unit pre-activation weight matrix 前馈神经网络 多层感知机 两层网络 层数怎么数 隐藏单元 预激活 增广权重矩阵 偏置吸收
+B	6.2.2	universal approximation theorem expressive power Cybenko Hornik 万能逼近定理 通用近似定理 单隐藏层够用吗 为什么还要加深网络 存在性不等于可学性 自由节点样条
+B	6.2.3	activation function ReLU leaky-ReLU softplus sigmoid tanh vanishing gradient PCA bottleneck 隐藏层激活函数 为什么必须非线性激活 梯度消失 死亡ReLU 线性网络等价PCA 秩亏瓶颈
+B	6.2.4	weight space symmetry non-identifiability permutation sign-flip 权重空间对称性 参数不可识别 隐藏单元置换 符号翻转 为什么深度学习不报系数和标准误 等价局部极小值
+B	6.3.1	deep network hierarchical representation compositional inductive bias linear regions 深度网络 层次化表示 组合归纳偏置 为什么深度比宽度强 线性区域数指数增长 层数计数
+B	6.3.2	distributed representation combinatorial capacity disentangled features 分布式表示 组合编码 隐藏单元组合 指数表达能力 局部表示对比 人脸属性组合
+B	6.3.3	representation learning embedding space unsupervised pre-training autoencoder 表征学习 表示学习 嵌入空间 派生特征 无监督预训练 自编码器 线性可分特征空间
+B	6.3.4	transfer learning pre-training fine-tuning multitask learning meta-learning few-shot one-shot 迁移学习 预训练 微调 冻结特征提取器 多任务学习 元学习 学会学习 小样本学习
+B	6.3.5	contrastive learning InfoNCE NCE CLIP self-supervised instance discrimination cosine similarity 对比学习 噪声对比估计 自监督学习 正负样本对 为什么需要负样本 表示塌缩 余弦相似度 跨模态对齐
+B	6.3.6	DAG directed acyclic graph general feed-forward topology skip connection 通用前馈网络 有向无环图 祖先节点集合 非全连接拓扑 跨层连接 确定性前向传播
+B	6.3.7	tensor multi-dimensional array batch channel GPU parallel computing 张量 高维数组 彩色图像四维张量 批量维度 通道数 标量向量矩阵推广 GPU并行计算
+B	6.4.1	regression error function MSE Gaussian NLL non-convex multi-output 回归损失函数 均方误差 平方和误差 恒等输出激活 非凸优化局部最优 残差方差估计 统一输出梯度
+B	6.4.2	binary cross-entropy BCE multi-label classification sigmoid label noise 二分类交叉熵 多标签分类 多个独立二分类 伯努利负对数似然 标签翻转鲁棒性 为什么不用平方误差做分类
+B	6.4.3	multiclass cross-entropy softmax categorical NLL shift invariance 多分类交叉熵 多项分布负对数似然 互斥类别 logits平移不变性 正则化消退化 输出激活与损失配对
+B	6.5.1	inverse problem multimodal distribution robot kinematics conditional mean failure 逆问题 机械臂逆运动学 多峰分布 多模态回归 为什么最小二乘均值在多峰时失效 症状推疾病
+B	6.5.2	MDN mixture density network conditional GMM heteroscedastic mixture of experts 混合密度网络 条件高斯混合 异方差回归 位置尺度模型 GAMLSS 输出个数公式 混合专家区别
+B	6.5.3	responsibility posterior mixing weight MDN gradient EM connection 后验责任度 混合分量梯度 对数混合似然求导 与EM算法E步联系 标准差指数参数化
+B	6.5.4	predictive distribution conditional mean variance conditional mode 预测条件密度 多峰条件众数 全方差分解 组内方差加组间方差 最可能分量均值
+B	7.1	error-surface 误差曲面 损失曲面 损失地形 loss-landscape 驻点 stationary-point 鞍点 saddle-point 局部极小 local-minimum 全局最小 global-minimum 权重对称性 为什么不卡在局部最小
+B	7.1.1	local-quadratic-approximation 泰勒展开 Taylor-expansion Hessian 黑塞矩阵 观测信息矩阵 正定矩阵 positive-definite 特征值分解 特征向量 误差等高线 曲率 curvature 二阶导数矩阵
+B	7.2	gradient-descent 数值优化 迭代更新 一阶方法 为什么不用牛顿法 为什么不用IRLS 多起点重启 random-restart 验证集选模型 极大似然数值求解
+B	7.2.1	梯度信息 计算复杂度 为什么用梯度 不用梯度有多慢 O(W^3) O(W^2) 反向传播加速 对称黑塞独立元素个数
+B	7.2.2	batch-gradient-descent BGD 全批量梯度下降 最速下降 steepest-descent 梯度下降更新 学习率 learning-rate 步长 负梯度方向 批量和mini-batch区别
+B	7.2.3	stochastic-gradient-descent SGD 在线梯度下降 online-gradient-descent 逐样本更新 epoch 训练轮次 数据冗余 跳出局部极小 得分贡献 独立同分布可加性 Robbins-Monro
+B	7.2.4	mini-batch 小批量梯度下降 batch-size 批量大小 样本均值方差 除以根号B 收益递减 随机打乱 shuffle 为什么batch-size选2的幂 梯度估计噪声
+B	7.2.5	parameter-initialization 权重初始化 对称性破缺 symmetry-breaking 为什么不能全零初始化 He-init 何恺明初始化 Kaiming 乘2除以M 方差守恒 ReLU死神经元 偏置初始化 迁移学习初始化
+B	7.3	convergence 收敛速度 线性收敛 linear-convergence 条件数 condition-number 狭长山谷 学习率太大震荡 步长上限 2除以lambda_max 特征值比值 病态曲率
+B	7.3.1	momentum 动量法 惯性 指数加权移动平均 EWMA 压制震荡 有效学习率放大 Nesterov动量 NAG 预更新 为什么加动量 mu=0.9
+B	7.3.2	learning-rate-schedule 学习率衰减 decay 线性衰减 幂律衰减 指数衰减 退火 annealing 学习曲线调参 步长随迭代变小
+B	7.3.3	AdaGrad RMSProp Adam 自适应学习率 自适应矩估计 adaptive-moments 逐参数步长 一阶矩 二阶矩 偏倚校正 bias-correction 经验Fisher对角线 算法7.4符号错
+B	7.4	normalization 归一化 标准化 7.4为什么叫正则化 中译本标题误译 为什么要归一化 稳定训练 避免数值溢出 激活值缩放
+B	7.4.1	data-normalization 输入标准化 z-score 协变量标准化 量纲差异 医疗身高血小板 改善条件数 测试集用训练集均值方差 防止数据泄露
+B	7.4.2	batch-normalization BN BatchNorm 批归一化 批量标准化 梯度消失 梯度爆炸 vanishing-gradient exploding-gradient 内部协变量偏移 平滑损失曲面 推理移动平均 组均值中心化坑 gamma和beta
+B	7.4.3	layer-normalization LN LayerNorm 层标准化 单样本跨单元 行标准化 小批量太小 多GPU分布式 RNN Transformer 训练推理一致 式7.59笔误
+B	8.1	backpropagation 误差反向传播 BP 梯度计算 可加误差函数 逐样本梯度 为什么反向传播不是优化算法 得分向量求导
+B	8.1.1	single-layer-network 单层线性模型 平方和误差 局部计算 误差信号 GLM得分向量 规范连接函数 线性回归梯度 逻辑回归梯度
+B	8.1.2	前向传播 forward-propagation 预激活误差 delta递推 链式法则 chain-rule 任意前馈拓扑 权重矩阵转置 局部消息传递 算法8.1 逐层反推
+B	8.1.3	两层网络反向传播 two-layer-MLP tanh导数 双曲正切 1减z平方 线性输出层 平方误差反传 手推BP示例 偏置吸收为z0=1 第一层第二层权重梯度 梯度公式推导
+B	8.1.4	numerical-differentiation 有限差分 finite-difference 中心差分 central-difference 梯度检验 gradient-checking O(W^2) 舍入误差 截断误差 调试反传代码 误译另一种反向传播
+B	8.1.5	Jacobian 雅可比矩阵 输出对输入求导 局部灵敏度 模块化网络 误差传播 delta方法 softmax雅可比 sigmoid导数 显著性图基础
+B	8.1.6	Hessian 黑塞矩阵 二阶导数矩阵 观测信息矩阵 对角近似 外积近似 outer-product Levenberg-Marquardt Gauss-Newton 期望Fisher信息 Hessian向量积 HVP O(W^2)求逆O(W^3)
+B	8.2	automatic-differentiation AD autodiff 算法微分 符号微分 symbolic-differentiation 表达式膨胀 expression-swell 软ReLU softplus 控制流循环分支 四种求导方法对比
+B	8.2.1	forward-mode 前向模式自动微分 原始变量 primal 切变量 正切变量 tangent 求值轨迹 evaluation-trace 计算图 雅可比矩阵列 JVP 雅可比向量积 适合输出远多于输入
+B	8.2.2	reverse-mode 逆模式自动微分 伴随变量 adjoint 为什么用逆模式不用前向 VJP 存中间激活占内存 2到3倍前向开销 前向逆向混合算Hv PyTorch-autograd 式8.75勘误
+B	9.1	regularization 归纳偏置 inductive-bias 泛化误差 generalization 偏倚方差权衡 bias-variance 模型复杂度 过拟合 overfitting 欠拟合 惩罚似然
+B	9.1.1	inverse-problem 逆问题 不适定 ill-posed 先验知识 prior-knowledge 函数平滑性 迁移学习正则化 多任务学习 有限样本推断分布
+B	9.1.2	no-free-lunch NFL 无免费午餐定理 没有通用最优算法 隐式偏置 显式偏置 基于模型的机器学习 为什么不可能纯从数据学习
+B	9.1.3	symmetry invariance 对称性 不变性 平移不变 尺度不变 群公理 group 几何深度学习 数据增强 data-augmentation 切线传播 tangent-propagation 输入加噪等价正则化 医疗影像弹性变形
+B	9.1.4	equivariance 等变性 平移等变 旋转等变 图像分割等变性 算子交换 不变性是等变特例 卷积网络先验
+B	9.2	weight-decay 权重衰减 L2正则化 岭回归 ridge-regression 高斯先验 MAP 有效参数个数 effective-degrees-of-freedom 有效自由度 抑制不敏感权重 AdamW区别
+B	9.2.1	consistent-regularizer 一致性正则化 尺度不变性 线性变换不变 排除偏置项 不惩罚截距 每层独立lambda 非正常先验 improper-prior 分层高斯精度 式9.14缩放律勘误
+B	9.2.2	generalized-weight-decay Lq正则化 桥回归 bridge-regression L1正则化 lasso 稀疏解 sparsity 拉格朗日乘子 约束等高线角点 为什么深度网络少用lasso
+B	9.3	learning-curve 学习曲线 训练误差 验证误差 留出集 hold-out 迭代监控 隐式复杂度控制 验证集调参
+B	9.3.1	early-stopping 早停法 提前停止 验证集谷底停训 有效参数随迭代增长 早停等价岭回归 tau乘eta等价1除以lambda 隐式正则化 正则化路径
+B	9.3.2	double-descent 双下降 双重下降 插值阈值 interpolation-threshold 过参数化 overparameterization 参数多于样本为什么不过拟合 最小范数解 隐式偏置 加数据反而变差 ResNet18临界区
+B	9.4	parameter-sharing weight-sharing 硬权重共享 参数捆绑 parameter-tying 减少自由度 编码对称性 卷积核权重共享 约束反传求导
+B	9.4.1	soft-weight-sharing 软权重共享 高斯混合先验 GMM-prior 分层先验 权重聚类 组内分布宽度 半监督生成判别混合 软捆绑 softmax重参数化
+B	9.5	residual-connection 残差连接 残差块 ResNet 跳层连接 skip-connection 破碎梯度 shattered-gradient 为什么越深越难训 平滑误差曲面 并行浅层子网集成 恒等映射 维度投影W 神经ODE前身
+B	9.6	model-averaging 模型平均 委员会 committee 集成学习 ensemble 自助聚合 bootstrap bagging 方差削减 Jensen不等式 boosting 提升法 顺序加权基分类器
+B	9.6.1	dropout 随机失活 丢弃法 剪枝子网 掩码mask 指数级模型平均 保留概率rho 测试时权重乘rho inverted-dropout 蒙特卡洛dropout MC-dropout 防共同适应 线性dropout等价加权岭回归 区别纵向脱落
+B	10.1	CV computer-vision 图像识别 图像分类 目标检测 语义分割 图像超分 图像修复 inpainting super-resolution 深度估计 场景重建 视觉任务有哪些
+B	10.1.1	pixel voxel 像素 体素 RGB 灰度图 医学影像 MRI 三维网格 局部相关性 为什么全连接处理图像参数太多 归纳偏置
+B	10.2.1	receptive-field filter kernel 感受野 卷积核 滤波器 特征检测器 局部连接 卷积核和核平滑区别 为什么输入与核同向响应最大 ReLU
+B	10.2.2	translation-equivariance cross-correlation 平移等变 权值共享 稀疏连接 互相关 卷积和互相关区别 Toeplitz矩阵 边缘检测 批量归一化空间共享 特征图 feature-map
+B	10.2.3	padding valid-convolution same-convolution 零填充 补零 边缘填充 为什么卷积后变小 怎样保持尺寸不变 奇数卷积核原因 等大卷积 有效卷积
+B	10.2.4	strided-convolution stride 步长 步幅 跨步卷积 下采样 卷积输出尺寸怎么算 特征图大小公式 减半 向下取整
+B	10.2.5	channel multi-channel 1x1-convolution 通道数 输入通道 输出通道 卷积层参数量怎么算 逐点卷积 升维降维 通道线性组合 张量
+B	10.2.6	pooling max-pooling average-pooling 最大池化 平均池化 下采样 平移不变性 为什么CNN不是严格平移不变 局部汇总统计量 跨通道池化 混叠
+B	10.2.7	effective-receptive-field 有效感受野 感受野怎么随层数变大 通道数是不是深度 末端全连接层 参数集中在哪里 层次特征 深度卷积网络
+B	10.2.8	LeNet ImageNet AlexNet VGG VGG-16 Top-5错误率 1.38亿参数 小核堆叠为什么更好 3x3代替大核 经典CNN架构
+B	10.3.1	visual-cortex Hubel-Wiesel Gabor-filter neocognitron 视觉皮层 简单细胞 复杂细胞 祖母细胞 生物启发 新认知机 朝向选择性
+B	10.3.2	filter-visualization activation-maximization 特征可视化 激活最大化 卷积核长什么样 边缘纹理部件对象 为什么优化logit而不是softmax 输入正则化
+B	10.3.3	saliency-map Grad-CAM 类激活图 热力图 可解释性 局部敏感度 为什么看最后一层卷积 不是因果解释 空间定位
+B	10.3.4	adversarial-attack FGSM fast-gradient-sign 对抗样本 对抗攻击 快速梯度符号法 高维线性敏感度 肉眼不可见扰动 为什么微扰能骗过网络 迁移攻击 物理攻击
+B	10.3.5	DeepDream 合成图像 放大激活 反向传播到输入 预激活平方和 空间平滑 像素裁剪 艺术生成 特征增强 梯度上升
+B	10.4.1	object-detection bounding-box bbox 目标检测 边界框 定位回归 YOLO 网格划分 分类加回归联合损失 迁移学习 微调
+B	10.4.2	IoU intersection-over-union Jaccard系数 Dice系数 交并比 边界框评价指标 阈值0.5 为什么IoU不能直接做损失函数 重合度 定位评估
+B	10.4.3	sliding-window OverFeat 滑动窗口 全连接转卷积 共享重叠计算 任意尺寸输入 为什么重复前向太慢 卷积化加速 窗口扫描 冗余计算
+B	10.4.4	multi-scale aspect-ratio image-pyramid 跨尺度检测 多尺度 宽高比 图像金字塔 缩放副本 固定窗口怎么检不同大小目标 坐标反投影
+B	10.4.5	NMS non-max-suppression 非极大值抑制 非最大抑制 去除重复框 冗余检测框 概率阈值 IoU阈值 贪心筛选 重叠框过滤
+B	10.4.6	R-CNN Fast-R-CNN Faster-R-CNN RPN region-proposal 区域提议 候选框 两阶段检测 端到端检测 边框微调 目标提议网络
+B	10.5.1	semantic-segmentation 语义分割 逐像素分类 像素级多分类 复合似然 独立工作相关GEE 像素不是独立样本量 无池化全分辨率为什么算不动
+B	10.5.2	encoder-decoder upsampling max-unpooling 编码器 解码器 上采样 反池化 记住最大值位置 瓶颈层 空间分辨率丢失 医学图像分割
+B	10.5.3	FCN fully-convolutional-network transpose-convolution deconvolution 转置卷积 反卷积 为什么别叫反卷积 分数跨步卷积 可学习插值 棋盘格伪影 转置矩阵
+B	10.5.4	U-Net skip-connection concatenation 跳跃连接 通道拼接 U-Net拼接和残差相加区别 医学影像分割 保留边界细节 多尺度融合 1x1卷积输出
+B	10.6	neural-style-transfer Gram-matrix 神经风格迁移 风格矩阵 内容损失 风格损失 通道互相关 未中心化协方差 为什么对空间位置求和丢掉位置
+B	11.1.1	PGM probabilistic-graphical-model Bayesian-network MRF factor-graph 概率图模型 贝叶斯网络 马尔可夫随机场 无向图 因子图 有向图和GNN区别 蓝图红图
+B	11.1.2	DAG directed-acyclic-graph factorization parent-node 拓扑排序 有向无环图 联合分布分解 父节点 缺失边含义 乘积法则 为什么不能有环
+B	11.1.3	discrete-variables CPT parameter-tying 离散变量 条件概率表 参数爆炸 参数共享 捆绑参数 sigmoid参数化 逻辑回归条件分布
+B	11.1.4	linear-Gaussian multivariate-normal 线性高斯图模型 多元正态分布 协方差递推 稀疏精度矩阵 受限协方差 结构化协方差 PPCA 因子分析
+B	11.1.5	plate-notation binary-classifier Gaussian-prior 板块记号 盘记号 方框重复样本 高斯先验 二元分类器图模型 独立同分布样本怎么画 权重先验
+B	11.1.6	latent-variable observed-node MAP 潜变量 隐变量 阴影节点 空心圆 浮动变量 确定性参数 预测分布 为什么用MAP近似积分
+B	11.1.7	Bayesian-inference message-passing 贝叶斯定理 后验推断 推理和预测的区别 箭头反转 消息传递 树图精确推断 环图近似推断
+B	11.2	conditional-independence Dawid-notation 条件独立性 给定条件下独立 独立符号 联合分布因子化 简化模型与推断 什么叫条件独立 独立与条件独立区别
+B	11.2.1	tail-to-tail head-to-tail head-to-head collider 尾尾相接 头尾相接 头头相接 碰撞节点 碰撞子 混杂因素 中介变量 路径阻塞与疏通 因果DAG
+B	11.2.2	explaining-away collider-bias 相消解释 解释消除 碰撞偏倚 观测共同结果为什么诱发相关 汽车电池油表例子 后验概率下降 共果
+B	11.2.3	d-separation blocked-path Pearl 有向分离 d分离 怎么从图直接读条件独立 路径被阻塞条件 i.i.d.给定参数条件独立 浮动参数节点怎么处理 后代节点
+B	11.2.4	Naive-Bayes 朴素贝叶斯 类条件独立 边缘分布是混合模型 为什么边缘分布不分解 高维密度估计 混合数据类型 多源医疗数据融合 边界准确但概率过度自信
+B	11.2.5	generative-model discriminative-model inverse-problem 生成式模型 判别式模型 逆问题 因果生成方向 利用无标记数据 隐变量构造复杂分布 扩散与VAE
+B	11.2.6	Markov-blanket Markov-boundary co-parents 马尔可夫毯 马尔可夫边界 共父节点 最小隔离集 为什么只看父子节点不够 条件独立隔离
+B	11.2.7	graph-as-filter d-separation-theorem directed-factorization 作为过滤器的图 d分离定理 有向分解分布族 全连接图 全不连接图 充要等价性 独立性等价
+B	11.3	sequence-model autoregressive Markov-chain 序列模型 时间序列 自回归模型 马尔可夫链 一阶二阶M阶马尔可夫 AR模型 转移矩阵参数指数爆炸
+B	11.3.1	state-space-model HMM Kalman-filter LDS 状态空间模型 隐马尔可夫模型 卡尔曼滤波器 线性动态系统 潜变量马尔可夫 为什么观测变量不是有限阶马尔可夫
+B	12.1	attention 上下文词义消歧 一词多义 动态权重 contextual-embedding 蛋白质折叠 Bahdanau Vaswani 为什么需要注意力 核平滑 远距离依赖
+B	12.1.1	token 词元 数据矩阵 输入形状 行向量 变长序列 TransformerLayer 堆叠 两阶段 特征混合 行列操作
+B	12.1.2	attention-weight 权重系数 凸组合 单位分解 partition-of-unity 非负归一化 加权平均 平滑矩阵 为什么和为1 权重约束
+B	12.1.3	self-attention dot-product QKV 查询 键 值 信息检索 软注意力 硬注意力 Nadaraya-Watson 核平滑 softmax不是概率 相似度度量
+B	12.1.4	query key value Wq Wk Wv 线性投影 不对称注意力 为什么要三个矩阵 度量学习 乘法交互 隐含偏置 维度匹配
+B	12.1.5	scaled-dot-product 除以根号d 为什么要除以根号dk 缩放因子 方差归一化 防止梯度消失 softmax饱和 核带宽 单头注意力 Attention公式
+B	12.1.6	multi-head MHA 多头自注意力 并行子空间 拼接 线性投射 concat Wo 类似多通道卷积 多个核平滑 冗余与低秩
+B	12.1.7	Transformer-block 残差连接 层归一化 LayerNorm Pre-LN Post-LN 前归一化 后归一化 FFN 前馈网络 为什么要加MLP 表达能力
+B	12.1.8	complexity 二次复杂度 N平方 长序列瓶颈 计算量 内存开销 稀疏矩阵 参数共享 相比全连接 并行计算 序列长度限制
+B	12.1.9	positional-encoding PE 位置嵌入 置换等变性 顺序无关 正弦余弦 Fourier基 基展开 相对位置 为什么要加位置编码 相加还是拼接 习得位置编码
+B	12.2	NLP 文本表示 词表 字典 one-hot 独热编码 哑变量 dummy-variable 维度灾难 稀疏向量 词向量动机
+B	12.2.1	word-embedding word2vec CBOW skip-gram 连续词袋 跳字模型 分布式语义 类比运算 自监督 低秩表示 预训练词向量 端到端微调
+B	12.2.2	tokenization BPE 字节对编码 subword 子词切分 OOV 未登录词 词表大小 字符级 词级折中 拼写错误 代码分词
+B	12.2.3	bag-of-words BoW 朴素贝叶斯 naive-Bayes 条件独立 文本分类 情感分析 极大似然 零概率平滑 拉普拉斯平滑 忽略词序
+B	12.2.4	autoregressive 链式法则 条件概率分解 n-gram 二元模型 三元模型 Markov链 马尔可夫链 转移模型 HMM 隐马尔可夫 指数爆炸
+B	12.2.5	RNN 循环神经网络 隐状态 参数共享 平移等变 状态空间模型 AR模型 变长序列 编码器解码器 机器翻译 start-stop
+B	12.2.6	BPTT 随时间反向传播 梯度消失 梯度爆炸 信息瓶颈 bottleneck LSTM 长短期记忆 GRU 门控循环单元 无法并行 为什么被Transformer取代
+B	12.3	LLM 大语言模型 三类架构 编码器 解码器 编解码器 情感分析 图像描述 机器翻译 序列到序列 怎么选模型结构
+B	12.3.1	decoder-only GPT 自回归生成 因果注意力 causal-attention 遮掩注意力 masked-attention 上三角掩码 防止偷看未来 负无穷 padding KV-cache 缓存复用
+B	12.3.2	decoding 解码策略 greedy 贪婪搜索 beam-search 束搜索 长度归一化 top-K top-p nucleus-sampling 核采样 temperature 温度参数 暴露偏差
+B	12.3.3	encoder-only BERT 双向编码 掩码语言模型 MLM masked-LM CLS特殊token 预训练微调 迁移学习 80-10-10策略 文本分类 序列标注
+B	12.3.4	encoder-decoder seq2seq 交叉注意力 cross-attention 机器翻译 条件生成 编码器输出作KV 解码器作Q 原始Transformer架构
+B	12.3.5	scaling-law 缩放定律 foundation-model 基础模型 pre-training fine-tuning LoRA 低秩自适应 RLHF 人类反馈强化学习 prompt 提示工程 few-shot 小样本学习
+B	12.4	multimodal 跨模态 通用架构 模态无关 图像视频音频点云 弱归纳偏置 token化 统一表示
+B	12.4.1	ViT Vision-Transformer 图像切块 patch-embedding 展平 视觉位置编码 混合CNN-ViT 归纳偏置与数据量权衡 图像分类
+B	12.4.2	ImageGPT 栅格扫描 raster-scan PixelCNN PixelRNN 自回归图像生成 多峰分布 均值模糊 vector-quantization 向量量化 codebook 码本 K均值 直通梯度估计 STE
+B	12.4.3	audio 波形 梅尔频谱 mel-spectrogram 时频图 音频分类 AST 远距离时序依赖 频谱切块 重叠分块
+B	12.4.4	TTS text-to-speech 语音合成 音素 phoneme 均值模糊 Vall-E 声学提示 零样本声音克隆 条件语言建模 音频离散token
+B	12.4.5	vision-language 文生图 图生文 text-to-image LAION Parti CM3 CM3Leon 联合词表 图文交错 图像编辑 统一多模态生成
+B	13.1	graph-ML 节点预测 边预测 链路预测 link-prediction 图补全 graph-completion 社群发现 图分类 图回归 归纳式 直推式 半监督 图表示学习
+B	13.1.1	graph-theory 顶点 边 简单无向图 邻居节点 邻域集 节点特征矩阵 边特征 图记号 无自环
+B	13.1.2	adjacency-matrix 对称矩阵 邻接表示 邻近矩阵 为什么不能直接展平 节点编号任意性 阶乘爆炸 置换不变归纳偏置
+B	13.1.3	permutation-matrix 置换矩阵 置换不变性 permutation-invariance 置换等变性 permutation-equivariance 相似变换 PAPT 图级预测 节点级预测 对称约束
+B	13.2	MPNN 信息传递 层级等变 全局池化 变长图 可扩展性 参数共享 为什么需要等变层堆叠
+B	13.2.1	CNN-to-GNN 图像作为规则图 3x3滤波器 为什么普通卷积不等变 邻居权重共享 自环权重 w_self w_neigh 局部消息流
+B	13.2.2	GCN 图卷积网络 message-passing MPNN 聚合阶段 更新阶段 Aggregate Update 节点嵌入初始化 同步更新 算法框架
+B	13.2.3	aggregation 求和聚合 均值聚合 为什么均值比求和弱 对称度数归一化 Kipf-Welling 最大池化 感受野 k跳邻域 超级节点 Deep-Sets 深度集合 通用逼近
+B	13.2.4	update-operator 自连接 共享权重 节点度独热初始化 无特征节点初始化 零填充 线性投影初始化 矩阵形式递推 多层等变组合
+B	13.2.5	node-classification 读出层 readout softmax交叉熵 归纳学习 inductive 直推学习 transductive 半监督学习 会不会数据泄露 节点划分
+B	13.2.6	edge-classification link-prediction 边补全 链路预测 嵌入点积 sigmoid边概率 社交推荐 蛋白互作预测
+B	13.2.7	graph-classification graph-regression 全图读出 global-pooling 求和池化 均值最大池化 分子毒性 溶解度预测 归纳任务
+B	13.3.1	GAT graph-attention 图注意力 双线性注意力 共享MLP注意力 多头图注意力 邻域核平滑 完全图等价Transformer 边权重学习
+B	13.3.2	edge-embedding 边特征 边状态更新 隐藏边变量 边消息聚合 边级预测 化学键表示 分子键属性 双向边嵌入
+B	13.3.3	graph-embedding global-state 全局图状态 Graph-Networks Battaglia 边节点图三元更新 超级节点替代 长程全局信息
+B	13.3.4	over-smoothing 过度平滑 节点表示趋同 深层GNN退化 随机游走平稳分布 残差连接 Jumping-Knowledge 跨层拼接 最大池化读出
+B	13.3.5	regularization 权重衰减 跨层参数共享 DropNode DropEdge 节点丢弃 边丢弃 掩盖邻接矩阵 图正则化
+B	13.3.6	geometric-deep-learning 几何深度学习 EGNN En等变 E3等变 SE3等变 三维坐标 欧氏距离 平移旋转反射不变性 刚体变换 分子构象 药物发现 物理对称性
+B	14.1.1	Monte-Carlo 蒙特卡洛积分 expectation 期望估计 伪随机数 pseudo-random 无偏估计 样本均值 方差与维度无关 有效样本量 ESS 样本一词歧义
+B	14.1.2	逆变换抽样 inverse-CDF 累积分布反函数 Box-Muller 盒穆勒变换 Cholesky分解 楚列斯基分解 柯西分布 指数分布 雅可比行列式 多元高斯抽样 怎么生成正态随机数
+B	14.1.3	rejection-sampling 拒绝采样 舍选法 提议分布 proposal 比较函数 包络函数 归一化常数未知 接受率 伽马分布抽样 为什么高维拒绝采样会失效
+B	14.1.4	ARS adaptive-rejection-sampling 自适应拒绝采样 适应性拒绝采样 对数凹 log-concave 切线包络 分段指数分布 ARMS 维数灾难 接受率指数下降
+B	14.1.5	importance-sampling 重要性采样 IS 重要性权重 自归一化重要性采样 SNIS 归一化常数未知 权重退化 weight-degeneracy 有效样本量 为什么会无预警估错
+B	14.1.6	SIR sampling-importance-resampling 采样重要性重采样 重抽样 粒子滤波雏形 不需要求包络常数k 渐近无偏 加权经验分布 离散重采样
+B	14.2.1	Metropolis算法 MCMC 马尔可夫链蒙特卡洛 对称提议分布 接受拒绝准则 拒绝时保留旧状态 随机游走 random-walk 根号T扩散 稀释 thinning 相关样本
+B	14.2.2	Markov-chain 马尔可夫链 齐次 均匀转移核 平稳分布 不变分布 细致平衡 详细平衡 detailed-balance 可逆链 遍历性 ergodicity 复合转移核
+B	14.2.3	Metropolis-Hastings MH算法 非对称提议分布 Hastings校正项 细致平衡证明 步长方差权衡 强相关高斯 条件数 慢混合 为什么MH高维收敛慢
+B	14.2.4	Gibbs-sampling 吉布斯抽样 满条件分布 接受率恒为1 超松弛 over-relaxation 有序超松弛 分块吉布斯 blocking-Gibbs 马尔可夫毯 Markov-blanket 有向图采样
+B	14.2.5	ancestral-sampling 祖先采样 前向采样 有向图生成 逻辑采样 logic-sampling 似然加权采样 likelihood-weighting 自重要性采样 证据节点 后验采样
+B	14.3.1	EBM energy-based-model 基于能量的模型 能量函数 配分函数 partition-function Boltzmann分布 未归一化密度 归一化常数难算 HMC 哈密顿蒙特卡洛
+B	14.3.2	EBM极大似然 对数似然梯度 配分函数求导 正相负相 拉低数据能量 推高模型能量 模型分布期望 数据分布期望 为什么不用算配分函数
+B	14.3.3	Langevin-dynamics 朗之万采样 郎之万采样 SGLD 随机梯度朗之万 得分函数 score-function 对数据求导 对比散度 contrastive-divergence CD 扩散模型前置
+B	15.1	K-means K均值聚类 Lloyd算法 原型向量 硬聚类 hard-clustering 1-of-K编码 独热编码 类内平方和 局部极小 顺序K均值 在线更新 老忠实喷泉
+B	15.1.1	图像分割 image-segmentation 颜色量化 有损压缩 lossy-compression 向量量化 vector-quantization VQ 码本向量 codebook 压缩比 比特率
+B	15.2	GMM Gaussian-mixture 高斯混合模型 混合分布 离散潜变量 边缘化 1-of-K 混合系数 后验概率 责任 responsibility 软聚类 完整数据与不完整数据
+B	15.2.1	GMM对数似然 对数内求和 无闭式解 奇异性 singularity 方差坍缩 似然发散到无穷 病态解 可识别性 identifiability 标签切换 label-switching K阶乘等价解
+B	15.2.2	GMM最大似然 EM迭代 有效样本数Nk 加权均值 加权协方差 拉格朗日乘子 软分配 K均值初始化 局部最大值 双月数据 高维混合分量爆炸
+B	15.3	EM算法 expectation-maximization 最大期望 完整数据对数似然 Q函数 期望步 最大化步 MAP估计 最大后验 缺失数据 missing-data 截断缺失
+B	15.3.1	GMM的EM推导 完整数据似然 对数与求和交换 后验因式分解 d分离 责任即期望 隐马尔可夫模型 HMM 序列扩展 马尔可夫链潜变量
+B	15.3.2	K均值与EM关系 软聚类变硬聚类 各向同性共享方差 方差趋于零极限 硬分配极限 hard-assignment 为什么K均值是GMM特例 不估计协方差 欧氏距离平方和
+B	15.3.3	Bernoulli-mixture 混合伯努利分布 潜在类别分析 LCA latent-class-analysis 二元向量聚类 捕捉变量相关性 无奇异性 似然有上界 多分类离散混合 手写数字聚类
+B	15.4	ELBO evidence-lower-bound 证据下界 变分下界 variational-lower-bound 模型证据 KL散度分解 为什么叫证据下界 变分推断基础 泛函优化
+B	15.4.1	EM收敛性证明 单调不减 E步消去KL散度 M步最大化下界 切线接触 梯度相等 Q函数加熵 凹函数极大值 为什么EM一定增大似然
+B	15.4.2	i.i.d. 独立同分布 后验因式分解 数据点解耦 责任仅依赖当前样本 批量计算分解 条件独立 乘积法则 边缘分布分解
+B	15.4.3	MAP-EM 最大后验EM 参数先验 正则化项 消除GMM奇异性 贝叶斯正则化 防止方差坍缩 惩罚对数似然 posterior-mode
+B	15.4.4	GEM generalized-EM 广义EM 梯度M步 ECM 期望条件最大化 部分E步 Neal-Hinton 变分EM M步无闭式解怎么办
+B	15.4.5	sequential-EM 顺序EM 增量EM incremental-EM 在线EM 指数族充分统计量 逐样本更新 常数时间复杂度 收敛更快
+B	16.1.1	PCA 主成分分析 最大方差表述 样本协方差矩阵 特征值分解 拉格朗日乘子 第一主成分 主子空间 幂方法 K-L变换 降维
+B	16.1.2	PCA最小误差表述 最小重建误差 正交基展开 正交投影 残差正交 丢弃特征值之和 典型相关分析 CCA 广义特征值 为什么两种PCA等价
+B	16.1.3	PCA数据压缩 有损压缩 特征脸 特征数字 eigen-digits 特征值谱 碎石图 累积方差贡献 重构误差 主成分个数选择
+B	16.1.4	whitening 数据白化 sphering 球化 标准化 standardization 相关系数矩阵 去相关 零均值单位协方差 老忠实喷泉预处理 ZCA前身
+B	16.1.5	高维PCA 小样本高维 N小于D Gram矩阵 对偶PCA 奇异值分解 SVD 计算复杂度从D立方降到N立方 零特征值 高维基因图像降维
+B	16.2.1	PPCA probabilistic-PCA 概率主成分分析 线性高斯模型 生成式降维 潜空间到数据空间 各向同性噪声 朴素贝叶斯条件独立 连续潜变量
+B	16.2.2	PPCA边缘分布 边缘协方差 低秩加对角 旋转不变性 正交矩阵R Woodbury矩阵求逆引理 M立方求逆 后验分布 后验协方差与x无关
+B	16.2.3	PPCA最大似然 闭式解 Tipping-Bishop 鞍点 丢弃维度平均方差 后验均值收缩 岭回归类比 自由度参数个数 不可识别性 方差趋零恢复经典PCA
+B	16.2.4	factor-analysis 因子分析 FA 因子载荷 factor-loading 唯一性方差 uniquenesses 对角噪声协方差 旋转不可识别 坐标缩放协变 FA与PPCA区别
+B	16.2.5	ICA independent-component-analysis 独立成分分析 盲源分离 鸡尾酒会问题 非高斯先验 重尾分布 双曲余弦 sech 零相关不等价于独立 打破旋转对称
+B	16.2.6	Kalman-filter 卡尔曼滤波器 LDS 线性动态系统 状态空间模型 连续潜变量马尔可夫链 时序追踪 参数共享 与HMM图结构同构
+B	16.3	连续ELBO 连续潜变量证据下界 积分形式KL散度 独立同分布ELBO 摊销变分推断前置 为什么VAE用网络近似后验 E步不可解怎么办 variational-lower-bound 连续EM
+B	16.3.1	PPCA的EM算法 后验充分统计量 二阶矩期望 免算协方差矩阵 O(NDM)复杂度 在线PCA 缺失数据 MAR与MCAR混用 随机缺失
+B	16.3.2	PCA的EM算法 零噪声极限 Roweis算法 交替最小二乘 正交投影E步 重建子空间M步 弹簧胡克定律物理类比 在线学习
+B	16.3.3	因子分析EM算法 FA-EM Rubin-Thayer 无闭式解 M乘M求逆 对角阵快速求逆 载荷矩阵更新 唯一性方差更新
+B	16.4	非线性潜变量模型 深度生成模型 神经网络生成器 变量变换公式 雅可比行列式 可逆映射 维度必须相等 为什么普通神经网络算不出似然 标准化流引子
+B	16.4.1	nonlinear-manifold 非线性流形 流形假设 归纳偏置 低维潜空间加观测噪声 避免流形外零似然 祖先采样 连续无限高斯混合
+B	16.4.2	边缘似然积分 积分不可解析 蒙特卡洛似然近似 像素L2距离缺陷 平移半像素似然暴跌 为什么直接采样训练非线性潜变量模型失效 均方误差与感知不一致 采样效率低 Monte-Carlo
+B	16.4.3	离散数据生成 伯努利输出 sigmoid 独热分类输出 softmax 像素离散值 去量化 dequantization 均匀噪声 防止连续密度坍塌 奇异异常解
+B	16.4.4	生成模型四大类 GAN 生成对抗网络 VAE 变分自编码器 normalizing-flow 标准化流 diffusion 扩散模型 四种生成模型优缺点对比
+B	17.1	GAN 生成对抗网络 adversarial_training generator discriminator critic 零和博弈 zero-sum_game 隐式生成模型 implicit_generative_model 假样本 合成样本 生成器 判别器 为什么不用似然
+B	17.1.1	GAN损失函数 minimax 极小极大博弈 二分类交叉熵 BCE 交替训练 梯度反转 鞍点 条件GAN cGAN conditional_GAN 最优判别器 JS散度 Jensen-Shannon 密度比
+B	17.1.2	mode_collapse 模式崩溃 模式坍塌 梯度消失 vanishing_gradient 非饱和损失 non-saturating LSGAN 最小二乘GAN 实例噪声 instance_noise Wasserstein距离 推土机距离 EMD WGAN WGAN-GP 梯度惩罚 权重裁剪 GAN为什么难训练
+B	17.2	DCGAN 深度卷积GAN 转置卷积 transpose_convolution 反卷积 上采样 渐进增长 ProgressiveGAN ProGAN BigGAN 残差块 高分辨率图像生成 类别条件生成
+B	17.2.1	CycleGAN 循环一致性 cycle_consistency 图像翻译 image-to-image 无配对数据 unpaired 双射 L1范数 表示学习 潜空间插值 latent_interpolation 解耦表示 disentangled 语义向量运算
+B	18.0	normalizing_flow 标准化流 规范流 正则化流 变量变换公式 change_of_variables 雅可比行列式 Jacobian determinant 双射 bijective 精确对数似然 基础分布 base_distribution 为什么潜变量必须同维 流模型怎么算似然
+B	18.1	coupling_flow 耦合流 RealNVP 实值NVP 非体积保持 仿射耦合层 affine_coupling 哈达玛积 Hadamard 下三角矩阵 对数行列式 条件函数 conditioner 交替掩码 双月数据集 two_moons
+B	18.2	autoregressive_flow 自回归流 MAF 掩码自回归流 Masked_Autoregressive_Flow IAF 逆自回归流 Inverse_Autoregressive_Flow MADE 因果掩码 似然快采样慢 采样快似然慢 条件分解 顺序采样
+B	18.3.1	Neural_ODE 神经ODE 神经常微分方程 连续深度 残差网络极限 ResNet_limit 欧拉法 Euler_method 自适应步长求解器 ODE_solver 连续时间网络
+B	18.3.2	adjoint_sensitivity 伴随灵敏度法 伴随法 伴随状态 连续反向传播 常数内存 O(1)内存 黑箱ODE求解器 逆向积分 连续时间数据 神经ODE怎么反向传播
+B	18.3.3	CNF 连续标准化流 continuous_normalizing_flow 瞬时变量变换 雅可比迹 trace Hutchinson迹估计器 FFJORD 无偏估计 向量雅可比积 流匹配 flow_matching 为什么用迹代替行列式
+B	19.1.1	autoencoder 自编码器 线性自编码器 自联想网络 auto-associative 瓶颈层 bottleneck 平方重建误差 PCA等价 主成分分析 主子空间 SVD 为什么单层非线性AE还是PCA
+B	19.1.2	deep_autoencoder 深度自编码器 非线性PCA 非线性降维 数据流形 manifold 编码器 解码器 局部极小值 非凸优化 流形嵌入
+B	19.1.3	sparse_autoencoder 稀疏自编码器 L1正则化 激活稀疏 过完备 overcomplete 有效维度 为什么正则加在激活上 避免恒等映射
+B	19.1.4	DAE denoising_autoencoder 去噪自编码器 加噪重建 破坏输入 corruption 流形向量场 得分匹配 score_matching 高密度区域 降噪表征
+B	19.1.5	MAE masked_autoencoder 掩蔽自编码器 掩码自编码器 ViT 视觉Transformer patch遮蔽 高掩蔽率 75%遮蔽 自监督预训练 BERT对比 非对称编解码器
+B	19.2	VAE variational_autoencoder 变分自编码器 边际似然不可积 证据下界 ELBO 变分下界 EM算法 香蕉分布 多峰后验 贝叶斯定理 GLMM边际积分
+B	19.2.1	amortized_inference 摊销推断 摊销推理 编码器网络 识别网络 recognition_network 变分后验 对角高斯 变分间隙 联合优化 E步近似 为什么不用逐样本优化
+B	19.2.2	reparameterization_trick 重参数化技巧 采样梯度不可微 方差缩减 REINFORCE 得分函数估计器 后验崩塌 posterior_collapse beta-VAE KL退火 KL_annealing 条件VAE cVAE 为什么重建模糊
+B	20.1	diffusion_model 扩散模型 DDPM 去噪扩散概率模型 前向过程 forward_process 加噪过程 马尔可夫链 噪声调度 noise_schedule 方差表 beta_t 潜变量记号对比
+B	20.1.1	diffusion_kernel 扩散核 闭式采样 一步加噪 alpha_bar 累乘系数 总噪声 边际分布 高斯噪声极限 为什么不用跑整条链
+B	20.1.2	reverse_posterior 条件逆分布 真实后验 配方法 completing_the_square 贝叶斯翻转 为什么给定x后逆向是高斯 后验均值m_t 后验方差sigma_t
+B	20.2	reverse_process 反向过程 去噪解码器 小方差高斯近似 泰勒展开 为什么小beta_t时逆向近似高斯 U-Net 时间步嵌入 学习方差 采样步数多
+B	20.2.1	decoder_training 扩散似然 分层潜变量模型 hierarchical_latent 轨迹积分 边际似然不可算 同维潜变量 intractable_likelihood 解码器目标
+B	20.2.2	diffusion_ELBO 扩散证据下界 变分下界 重建项 reconstruction_term 固定编码器 为什么扩散不需要重参数化 蒙特卡洛高方差 成对采样方差大
+B	20.2.3	ELBO_rewriting 翻转条件分布 贝叶斯重写 一致项 consistency_term 解析高斯KL 平方均值误差 为什么能单步采样算KL
+B	20.2.4	noise_prediction 预测噪声 epsilon预测 重参数化目标 简化的DDPM损失 去掉权重系数 均方误差 随机采样时间步 内置数据增强 为什么预测总噪声而不是增量噪声
+B	20.2.5	DDPM_sampling 反向采样 迭代去噪 末步不加噪 DDIM 去噪扩散隐式模型 非马尔可夫 加速采样 离散扩散 分子生成
+B	20.3	score_matching 得分匹配 Stein_score 斯坦因得分 得分函数 数据梯度 对数密度梯度 归一化常数消去 统计Fisher得分区别 同名异义
+B	20.3.1	score_loss 得分损失 显式得分匹配 能量模型 EBM 保守向量场 两次反向传播 切片得分匹配 分部积分 Hyvarinen
+B	20.3.2	DSM denoising_score_matching 去噪得分匹配 经验分布 狄拉克delta Parzen窗 核密度估计 KDE 高斯核平滑 朗之万动力学 Langevin_dynamics 得分与噪声预测等价
+B	20.3.3	NCSN 多尺度噪声 噪声方差序列 低维流形病态 低密度区得分不准 孤立混合模态 退火朗之万动力学 annealed_Langevin 为什么单一方差不行
+B	20.3.4	score_SDE 随机微分方程 漂移项 drift 扩散项 diffusion 逆向SDE reverse_SDE Euler-Maruyama 概率流ODE probability_flow_ODE 连续扩散 联系标准化流
+B	20.4	conditional_diffusion 条件扩散 条件生成 引导 guidance 条件权重 多样性与保真度权衡 为什么直接输c容易被忽略
+B	20.4.1	classifier_guidance 有分类器引导 分类器梯度 引导尺度 guidance_scale 噪声分类器 贝叶斯得分拆解 类别条件生成
+B	20.4.2	CFG classifier-free_guidance 无分类器引导 条件置空 dropout类比 文本生图 prompt 交叉注意力 GLIDE 图像超分辨率 级联扩散 潜扩散 LDM Stable_Diffusion 图像修复 inpainting
+B	A.1	matrix_identities 矩阵恒等式 矩阵求逆 转置乘积 Woodbury恒等式 伍德伯里 Sherman-Morrison 线性无关 矩阵的秩 低秩更新求逆
+B	A.2	trace_determinant 迹 行列式 循环性质 cyclic_property 乘积行列式 逆矩阵行列式 矩阵行列式引理 matrix_determinant_lemma 秩一更新行列式
+B	A.3	matrix_derivatives 矩阵导数 矩阵微积分 分子布局 逆矩阵求导 对数行列式求导 迹求导 向量求导 雅可比约定
+B	A.4	eigenvectors 特征值 特征向量 特征方程 实对称矩阵 正交矩阵 谱分解 对角化 正定矩阵 半正定 条件数 condition_number
+B	B	calculus_of_variations 变分法 泛函 functional 泛函导数 functional_derivative 欧拉拉格朗日方程 Euler-Lagrange 最大熵 概率密度优化 函数空间极值
+B	C	Lagrange_multipliers 拉格朗日乘子 未定乘子 等式约束 不等式约束 KKT条件 Karush-Kuhn-Tucker 互补松弛 complementary_slackness 激活约束 符号约定
+P	1.1	supervised-learning 有监督学习 机器学习分类 三大范式 预测模型 输入输出映射 黑盒模型 人工智能 AI-ML-DL关系 统计预测 结局预测
+P	1.1.1	regression classification binary-classification multiclass multivariate-regression 单变量回归 多输出回归 连续结局 离散标签 类别概率 二分类和多分类区别
+P	1.1.2	tabular-data structured-data 协变量 特征向量 表格数据 变长输入 词表编码 音频采样 RGB图像 分子图 图结构数据 置换不变性
+P	1.1.3	machine-learning-model 函数族 function-family 参数空间 训练拟合 模型拟合 标记数据 labeled-data 样本对 监督者 曲线拟合 统计模型
+P	1.1.4	deep-neural-network DNN 深度学习模型 端到端映射 灵活函数族 高维输入 变长输出 回归分类统一框架
+P	1.1.5	structured-output semantic-segmentation monocular-depth speech-to-text ASR machine-translation text-to-image 语义分割 单目深度 语音转文字 机器翻译 文生图 一对多歧义 输出语法
+P	1.2	unsupervised-learning 无标签数据 非监督学习 数据分布 探索性分析 结构发现 密度建模 无监督与监督区别
+P	1.2.1	generative-model conditional-generation image-inpainting text-completion GPT3 图像生成 文本生成 图像补全 文本续写 条件采样 生成式AI 概率采样
+P	1.2.2	latent-variable intrinsic-dimension manifold 隐变量 潜空间 潜在空间 潜变量插值 内在维度 降维 因子分析 图像插值 生成机制
+P	1.2.3	latent-space-mapping DALL-E2 文生图 潜空间对齐 无监督辅助监督 跨模态映射 随机生成 多样性采样 降低样本量
+P	1.3	reinforcement-learning RL agent policy-network credit-assignment exploration-exploitation 智能体 策略网络 马尔可夫决策 延迟奖励 信用分配 探索与利用 博弈下棋 机器人控制
+P	1.4	AI-ethics bias-and-fairness explainable-AI XAI interpretability algorithmic-bias existential-risk 算法偏倚 公平性 黑盒可解释性 局部解释 权力垄断 能源碳排放 临床伦理
+P	1.5	book-overview roadmap 章节安排 全书结构 监督学习章节 卷积残差注意力 生成模型章节 GAN VAE normalizing-flow diffusion double-descent grokking lottery-ticket
+P	1.6	references textbooks Goodfellow Murphy Bishop-PRML Koller Rasmussen Deisenroth D2L 动手学深度学习 概率机器学习 图表示学习 强化学习导论 高斯过程
+P	1.7	how-to-read notation appendix-A exercises Python-code 阅读指南 记号约定 符号说明 注释作用 习题答案 官方代码 怎么读这本书
+P	2.1	supervised-learning-overview inference loss-function training-set test-set generalization 推理和推断区别 预测前向计算 参数phi 表格数据 最小化损失 argmin 泛化能力 模型部署
+P	2.2	linear-regression-example OLS 简单线性回归 一元线性回归 最小二乘 回归示例 监督学习入门示例 直线拟合 参数估计 损失训练测试流程
+P	2.2.1	1D-linear-regression intercept slope OLS 一元回归 截距项 斜率参数 函数族参数化 线性模型 统计回归记号对照
+P	2.2.2	least-squares-loss squared-error RSS MSE loss-surface cost-function 残差平方和 最小二乘损失 损失曲面 热力图 等高线 偏差和deviance区别 为什么平方
+P	2.2.3	gradient-descent iterative-optimization closed-form-solution normal-equation 梯度下降 随机初始化 沿负梯度下坡 闭式解 解析解 正规方程 为什么用迭代优化
+P	2.2.4	testing evaluation generalization underfitting overfitting 独立测试集 泛化误差 欠拟合 过拟合 模型容量 表达能力
+P	2.3	chapter-summary supervised-pipeline 第2章总结 监督学习四步 模型损失训练测试 线性模型局限 泛化测试 浅层与深度预告 损失函数与正则化路线图
+P	2.4	loss-vs-cost objective-function discriminative-model generative-model 损失函数与代价函数区别 目标函数 判别式与生成式 逆映射 先验知识 大数据优势
+P	2.5	exercises-ch2 gradient-derivation closed-form-OLS generative-linear-regression 最小二乘求导 正规方程推导 生成式回归反演 判别与生成预测是否相同
+P	3.1	shallow-neural-network ReLU rectified-linear-unit activation-function 10-parameter-network 整流线性单元 截断线性 激活函数定义 为什么用ReLU 单隐藏层网络 线性样条
+P	3.1.1	piecewise-linear hidden-unit joint knot active-inactive 折线函数 分段线性 关节 拐点 节点 活跃与非活跃 斜率自由度 线性样条对比 仿射函数
+P	3.1.2	network-diagram topology bias-node 计算图 网络结构图 省略偏置 画神经网络图 常数节点1 从左到右前向传播
+P	3.2	universal-approximation-theorem UAT network-capacity compact-subset 通用近似定理 万能逼近定理 紧子集 紧集 网络容量 隐藏单元数量 分段线性逼近
+P	3.3	multivariate-input-output multi-output multi-input vector-input vector-output 多变量输入输出 向量输入 向量输出 向量到向量映射 高维浅层网络 多维神经网络
+P	3.3.1	multi-output-network shared-hidden-units shared-joints multivariate-regression 共享隐藏单元 共享关节 共享拐点 多输出回归 多任务输出 向量回归 相同断点不同斜率
+P	3.3.2	multivariate-input hyperplane convex-polytope linear-regions orthants 超平面划分 凸多边形 凸多面体 象限 卦限 正交区域 岭函数 线性区域数爆炸 高维直觉
+P	3.4	general-shallow-network general-form non-linearity 浅层网络一般形式 为什么必须非线性激活 去掉激活会怎样 凸多面体划分 多维一般公式
+P	3.5	terminology MLP multilayer-perceptron feed-forward fully-connected pre-activation activation weight bias 多层感知机 前馈网络 全连接层 神经元 预激活值 激活值 权重 偏置截距
+P	3.6	chapter-summary shallow-recap 第3章总结 浅层网络总结 三步计算 线性激活线性 分段线性曲面 分段线性函数族 通用逼近总结 过渡到深度网络
+P	3.7	dying-ReLU leaky-ReLU PReLU CReLU SoftPlus GELU SiLU ELU SELU Swish HardSwish Zaslavsky affine-vs-linear 死亡ReLU 梯度饱和 仿射与线性区别 感知机历史 激活函数汇总
+P	3.8	positive-homogeneity scale-invariance non-identifiability Heaviside tanh rect sin parameter-count 非负齐次性 缩放不变性 参数不可识别 唯一最小值 阶跃函数 矩形函数 参数量公式 Zaslavsky计算
+P	4.1	composing-networks deep-composition folding-input-space 串联浅层网络 复合网络 折叠输入空间 区域数相乘 复制翻转 为什么叠层 深度直觉
+P	4.2	composed-to-deep two-hidden-layer rank-1 outer-product 合并连续线性层 秩一约束 外积矩阵 两隐藏层网络 特例与一般性
+P	4.3	deep-neural-network clipping-joints width depth hyperparameters capacity 逐层裁剪 新增关节 两种深度视角 网络宽度 网络深度 超参数定义 嵌套表达式
+P	4.4	matrix-notation general-deep-equation weight-matrix bias-vector subscript-convention 矩阵表示法 递推公式 嵌套复合函数 维度匹配 偏置偏差混译 下标从0开始
+P	4.5	shallow-vs-deep comparison width-vs-depth 浅层与深度比较 深度为什么优于浅层 宽度与深度对比 深度优势 表达效率 浅层网络局限 为什么用深层网络
+P	4.5.1	approximation-ability identity-mapping universal-approximation UAT continuous-function 逼近能力 恒等映射 深层通用逼近 连续函数逼近 深层包含浅层 包含浅层特例
+P	4.5.2	regions-per-parameter parameter-budget exponential-regions symmetry-dependence 每参数线性区域数 指数级区域 折叠对称性 参数预算 为什么区域多不一定好
+P	4.5.3	depth-efficiency exponential-separation exponential-units 深度效率 指数级隐藏单元 深浅表达分离 浅层指数爆炸 深度指数优势 为什么浅层不够用 同样精度需要多少单元
+P	4.5.4	large-structured-inputs image-pixels local-to-global CNN-motivation 全连接处理图像瓶颈 百万像素 局部到全局 平移共享 卷积网络铺垫
+P	4.5.5	training-and-generalization overparameterization optimization-landscape residual-motivation 过参数化 深层更易训练 泛化能力 过深难训练 残差连接铺垫
+P	4.6	chapter-summary deep-recap 第4章总结 深度网络总结 折叠与裁剪总结 折叠输入空间 逐层裁剪 超参数回顾 浅深五条对比 衔接损失函数与训练
+P	4.7	Montufar Zaslavsky Lu-width-depth Telgarsky Eldan-Shamir depth-efficiency width-efficiency Lebesgue-integrable 线性区域精确公式 深度版通用逼近 宽度效率 深度学习历史 2012四要素
+P	4.8	weight-rescaling positive-homogeneity hyperparameter-identification depth-vs-width-params identity-construction oscillating-function 跨层缩放不变性 参数量推导 浅深区域数对比 恒等网络构造 超参数识别
+P	5.1	MLE maximum-likelihood 极大似然估计 条件概率分布 输出分布 广义线性模型 GLM 误差函数 为什么把输出当分布 损失函数怎么来 概率建模
+P	5.1.1	parametric-distribution 参数分布 分布参数 条件分布 均值方差 正态分布 GLM随机成分 网络输出参数化 分布参数怎么算
+P	5.1.2	MLE maximum-likelihood-criterion 极大似然准则 独立同分布 iid 联合似然 连乘 样本独立假设 统计极大似然
+P	5.1.3	log-likelihood 对数似然 为什么要取对数 数值下溢 underflow 连乘变连加 单调递增 不改变最优解 极大值位置不变
+P	5.1.4	NLL negative-log-likelihood 负对数似然 为什么要加负号 最大化变最小化 误差函数 损失函数统一形式 偏差deviance
+P	5.1.5	inference 预测 点预测 众数 mode argmax 推理和统计推断的区别 为什么叫推理 预测分布取最大值
+P	5.2	loss-function-recipe 构造损失函数四步法 NLL 负对数似然 极大似然框架 如何选损失函数 不同结局怎么定损失 GLM对照
+P	5.3	univariate-regression 连续结局 高斯分布 Gaussian 回归损失 正态似然 线性回归误差 连续变量预测 均方误差由来
+P	5.3.1	least-squares MSE SSE 均方误差 平方和误差 最小二乘法 为什么最小二乘等价于极大似然 同方差正态假设 残差平方和
+P	5.3.2	regression-inference 回归预测 点估计 正态众数等于均值 条件期望 回归时推理怎么算 预测值 argmax mode 点预测 期望预测
+P	5.3.3	variance-estimation 方差估计 噪声方差 不确定性量化 同方差估计 误差方差 MLE方差有偏 残差方差
+P	5.3.4	heteroscedastic homoscedastic 异方差回归 同方差 方差齐性 不确定性估计 位置尺度模型 GAMLSS 方差怎么保证为正 双输出网络 预测区间
+P	5.4	binary-classification BCE binary-cross-entropy 伯努利分布 logistic回归 逻辑斯谛 二元交叉熵 二项偏差 对数几率 logit 连接函数之逆 阈值分类
+P	5.5	multiclass-classification categorical-distribution 多项分布 softmax 多元交叉熵 多分类损失 log-sum-exp 多项logistic回归 泊松分布 贝塔分布 伽马分布 冯米塞斯分布 计数比例方向结局
+P	5.6	multi-output multivariate-regression multi-label 多输出回归 多任务学习 条件独立假设 联合似然分解 损失相加 混合类型输出 独立误差假设
+P	5.7	cross-entropy KL-divergence KL散度 相对熵 经验分布 Dirac-delta 狄拉克函数 为什么交叉熵等价于负对数似然 交叉熵怎么来的 信息论视角
+P	5.8	summary 损失函数总结 NLL 交叉熵 最小二乘 概率视角 回归分类统一框架 本章回顾
+P	5.9	robust-regression MAE Laplace-loss quantile-regression pinball-loss 分位数回归 Focal-loss 类别不平衡 Plackett-Luce 排序学习 MDN 混合密度网络 hinge-loss 指数损失
+P	5.10	exercises 习题 冯米塞斯分布 混合高斯模型 GMM 多模态回归 泊松回归 计数数据 异方差多变量 量纲不同怎么处理
+P	6.1	GD gradient-descent 梯度下降 优化算法 步长 learning-rate 学习率 line-search 线搜索 最陡下降 迭代求MLE 为什么不用闭式解
+P	6.1.1	linear-regression-GD 凸函数 convexity 全局最小值 解析梯度 样本梯度求和 最小二乘梯度 热力图等高线 凸优化
+P	6.1.2	Gabor-model 非凸函数 non-convex 非线性最小二乘 双参数示例 损失曲面可视化 为什么神经网络非凸 Garbor拼写
+P	6.1.3	local-minima global-minimum saddle-point 局部极小值 全局极小值 鞍点 驻点 梯度为零一定是极小值吗 陷入局部最小 初始化敏感
+P	6.2	SGD stochastic-gradient-descent 随机梯度下降 梯度噪声 怎么逃离局部极小值 高维非凸优化 为什么要用随机梯度 摆脱起点依赖 局部最优点
+P	6.2.1	minibatch batch-size epoch 小批量 微批量 轮次 无放回抽样 full-batch 全批量 期望梯度无偏 变动损失曲面 为什么分batch
+P	6.2.2	SGD-properties 泛化性 learning-rate-schedule 学习率衰减 学习率调度 逃离鞍点 随机逼近 Robbins-Monro 为什么后期要降学习率
+P	6.3	momentum NAG Nesterov 动量法 加速梯度 EWMA 指数加权移动平均 抑制振荡 狭长山谷 惯性 预估点求梯度 为什么加动量
+P	6.4	Adam adaptive-moment-estimation 自适应矩估计 自适应学习率 偏倚校正 偏差修正 bias-correction 一阶矩 二阶矩 归一化梯度 逐参数步长 为什么Adam要除以1减beta的t次方
+P	6.5	hyperparameter hyperparameter-search 超参数调优 网格搜索 验证集 批次大小 学习率 动量系数 超参数和模型参数的区别
+P	6.6	summary 模型训练总结 优化器对比 GD SGD 动量 Adam 非凸优化回顾
+P	6.7	Hessian 黑塞矩阵 正定 特征值判凸性 bracketing 分组线搜索 Newton-method 牛顿法 IRLS AdaGrad RMSProp AdaDelta AMSGrad AdamW warmup 热身 批量大小和学习率比值
+P	6.8	exercises 习题 Hessian凸性证明 logistic回归凸性 ReLU导数 锯齿振荡原因 固定学习率能否逃离局部最小 epoch换算 动量无限加权和
+P	7.1	problem-setup 深度网络记号 隐藏层 权重矩阵 偏置向量 单样本损失 待求梯度 前向传递 反向传播目标
+P	7.2	backprop-intuition 反向传播直觉 前向传递 forward-pass 反向传递 backward-pass 为什么要存激活值 链式法则复用 误差反向流动
+P	7.3	toy-example 标量示例 链式法则 chain-rule 表达式膨胀 手推导数 中间变量缓存 两步反向传播 反向传播怎么手算
+P	7.4	backpropagation 误差逆传播 矩阵微积分 matrix-calculus 分母布局 权重转置 ReLU导数 指示函数 雅可比矩阵 对角矩阵 误差信号delta
+P	7.4.1	backprop-summary 反向传播算法汇总 递推公式 逐点乘法 Hadamard-product 显存占用 内存瓶颈 为什么反向传播吃显存 矩阵乘法复杂度
+P	7.4.2	autograd automatic-differentiation algorithmic-differentiation 自动微分 算法微分 PyTorch TensorFlow GPU并行 tensor 张量 批次维度 为什么不用手写反向传播
+P	7.4.3	computational-graph DAG 有向无环图 分支网络 残差跳跃连接 任意计算图 为什么要求无环 非顺序网络求导
+P	7.5	weight-initialization 参数初始化 梯度消失 vanishing-gradient 梯度爆炸 exploding-gradient 激活值溢出 为什么不能全零初始化 初始方差太大太小会怎样
+P	7.5.1	He-initialization Kaiming-initialization 何恺明初始化 正向传播方差 独立随机变量方差 ReLU截半 为什么He初始化是2除以D fan-in 预激活方差
+P	7.5.2	backward-initialization 反向传播方差 梯度方差 权重转置 fan-out 输出维度 2除以Dh' 反向He初始化
+P	7.5.3	combined-initialization 非方阵权重 平均维度 4除以Dh加Dh' 前反向折中 深层网络方差稳定 50层实验 对数尺度
+P	7.6	PyTorch-code 训练代码 nn.Sequential DataLoader StepLR MSELoss kaiming_uniform loss.backward optimizer.step zero_grad 完整训练循环
+P	7.7	summary 反向传播与初始化总结 梯度计算 梯度消失梯度爆炸 深度网络训练前提 本章回顾 backpropagation weight-initialization 训练稳定性
+P	7.8	Xavier Glorot LeCun SeLU ActNorm BatchNorm gradient-checkpointing 梯度检查点 micro-batching 可逆网络 省显存 分布式训练 数据并行 流水线并行 张量并行 前向模式与逆模式
+P	7.9	exercises 习题 矩阵求导证明 分母布局 sigmoid梯度消失 Heaviside不可微 leaky-ReLU反向传播 梯度检查点计算 反向模式与前向模式对比 ReLU二阶矩证明
+P	8.1	generalization 泛化误差 过度自信 overconfidence 校准 calibration 测试损失反升 负对数似然 MNIST-1D softmax 记忆训练集 分类错误率
+P	8.2	拟正弦 合成数据 简化神经网络 分段线性 固定权重 一维非线性回归 玩具模型 piecewise-linear toy-model 误差来源
+P	8.2.1	noise bias variance 偏倚 不可约误差 irreducible-error 欠拟合 underfitting 采样波动 误差三来源 为什么有测试误差
+P	8.2.2	bias-variance-decomposition 偏倚方差分解 均方误差 MSE 期望测试误差 条件均值 最小二乘 偏差方差分解 偏见 数学推导
+P	8.3.1	reduce-variance 降方差 增大样本量 样本量影响 学习曲线 数据量 为什么多数据更好 抽样变异性 有限样本 方差减小
+P	8.3.2	reduce-bias 降偏倚 模型容量 capacity 隐藏单元数 分段数 欠拟合 表达能力 灵活性 增加参数量
+P	8.3.3	double-descent 双下降 双重下降 过参数化 overparameterization 临界区域 插值阈值 归纳偏置 inductive-bias 维数灾难 平滑插值 参数多为什么不过拟合
+P	8.4	hyperparameter 验证集 validation-set 超参数搜索 模型选择 神经结构搜索 NAS 留出法 hold-out 为什么用验证集 离散超参数
+P	8.5	泛化能力 误差分解 偏倚方差权衡 双下降 总结 复习 模型评估 性能评估 测试集 验证集
+P	8.6	cross-validation k折交叉验证 VC维 Rademacher复杂度 epoch-wise双下降 数据漂移 covariate-shift 协变量偏移 概念漂移 贝叶斯优化 Hyperband 高维几何 超球体
+P	8.7	超球体体积 典型集 typical-set 高维正态分布 异方差 闭式解 正交性 Stirling公式 高维球体 习题
+P	9.1	explicit-regularization 惩罚项 惩罚似然 损失曲面 正则化系数 lambda 泛化差距 偏移最优解 Gabor损失
+P	9.1.1	MAP 最大后验估计 先验分布 prior 贝叶斯解释 负对数先验 惩罚似然 为什么正则化等于先验 概率解释
+P	9.1.2	L2-regularization 岭回归 ridge weight-decay 权重衰减 Tikhonov Frobenius范数 平滑函数 过参数化插值 为什么不罚偏置
+P	9.2.1	implicit-regularization 梯度下降 离散化 连续梯度流 梯度范数惩罚 步长影响 大步长泛化好 修正损失 为什么大学习率更好
+P	9.2.2	SGD 随机梯度下降 批次梯度方差 小批次泛化好 batch-size 隐式偏置 修正损失 学习率与批量大小 为什么SGD比GD泛化好
+P	9.3.1	early-stopping 早停 早停法 有效复杂度 截断训练 验证集停止 近似L2 防止过拟合 为什么提前停止有效
+P	9.3.2	ensemble bagging 自助聚合 模型平均 bootstrap 随机初始化 预测平均 降方差 多数投票 为什么集成有效
+P	9.3.3	dropout 随机失活 蒙特卡罗dropout MC-dropout 权重缩放 推理缩放 消除拐点 乘性伯努利噪声 脱落 为什么测试要乘概率
+P	9.3.4	label-smoothing 标签平滑 输入加噪 权重加噪 对抗训练 adversarial-training 平坦极小值 校准 防止过度自信 伪标签扰动
+P	9.3.5	Bayesian-inference 贝叶斯推断 后验预测分布 边缘化 不确定性估计 预测区间 变分近似 点估计过度自信 贝叶斯神经网络
+P	9.3.6	transfer-learning multi-task-learning 预训练 微调 fine-tuning 冻结骨干 辅助任务 表示学习 小样本迁移 迁移学习
+P	9.3.7	self-supervised-learning 掩码补全 对比学习 contrastive 生成式自监督 无标签预训练 SimCLR BERT式预训练 免标注学习
+P	9.3.8	data-augmentation 数据增强 保标签变换 几何变换 翻转旋转 色彩扰动 扩充训练集 引入不变性 图像增广
+P	9.4	正则化分类 平滑函数 增加数据量 多模型组合 平坦极小值 flat-minima 架构偏置 总结 泛化原则
+P	9.5	AdamW 权重衰减与L2区别 L1 lasso L0 剪枝 pruning 弹性网络 elastic-net 谱范数 反向误差分析 SWA 快照集成 flooding SimCLR
+P	9.6	高斯先验等价L2 输入加噪等价权重衰减 标签平滑损失 权重衰减推导 Lp范数 L0与L1几何 正则化习题 习题
+P	10.1	invariance equivariance 平移不变性 平移等变性 协变 几何变换 图像分类 语义分割 归纳偏置 函数复合
+P	10.2.1	1D-convolution 卷积核 kernel 滤波器 filter 互相关 cross-correlation 权重共享 局部连接 移动平均 核平滑
+P	10.2.2	padding 零填充 zero-padding valid-convolution 有效卷积 same填充 边界反射 循环填充 为什么填充 输出长度
+P	10.2.3	stride 步幅 跨步卷积 kernel-size dilation-rate 空洞卷积 扩张卷积 atrous 穿插零 扩大视野 膨胀率定义
+P	10.2.4	Toeplitz 稀疏权重矩阵 全连接特例 参数共享 带状矩阵 卷积层公式 偏置共享 卷积与全连接区别
+P	10.2.5	channel feature-map 特征图 多通道输入 输出通道 卷积参数量怎么算 跨通道求和 3D权重张量
+P	10.2.6	receptive-field 感受野怎么算 多层堆叠 视野扩大 局部到全局 层次化表示 带宽类比 有效感受野 跨步感受野
+P	10.2.7	MNIST-1D CNN对比MLP 参数效率 平移等变偏置 归纳偏置 为什么卷积比全连接泛化好 有效填充 一维卷积示例 参数量对比
+P	10.3	2D-convolution RGB图像 二维卷积公式 多通道参数量 滑动窗口 特征图张量 图像卷积 权重个数怎么算 互相关
+P	10.4.1	downsampling pooling max-pooling average-pooling 最大池化 平均池化 子采样 跨步卷积 局部平移不变性 分辨率减半
+P	10.4.2	upsampling transposed-convolution deconvolution 转置卷积 反卷积 最大反池化 max-unpooling 双线性插值 复制放大 棋盘伪影
+P	10.4.3	1x1-convolution 逐点卷积 pointwise 降维升维 通道重组 瓶颈层 改变通道数 逐像素全连接 跨通道线性组合
+P	10.5.1	image-classification ImageNet AlexNet VGG top-5错误率 深度与性能 卷积加池化 经典CNN架构 图像分类
+P	10.5.2	object-detection YOLO bounding-box 边界框 单阶段检测 置信度 非极大抑制 NMS 网格预测 目标定位
+P	10.5.3	semantic-segmentation encoder-decoder 编码器解码器 沙漏网络 逐像素分类 反卷积层 全卷积 FCN 医学分割前身 复合似然
+P	10.6	CNN总结 空间减半通道加倍 平移等变 深层难训 退化问题 残差连接动机 卷积网络小结 权重共享总结
+P	10.7	LeNet NiN GoogLeNet Inception depthwise-separable 深度可分离卷积 分组卷积 3D卷积 群卷积 模糊池化 PixelShuffle 空间dropout cutout R-CNN U-Net 网络解剖
+P	10.8	等变性证明 感受野计算 参数量计算 权重矩阵绘制 He初始化 膨胀卷积习题 卷积习题 AlexNet参数 VGG参数
+P	11.1	sequential-network degradation shattered-gradients autocorrelation 破碎梯度 退化问题 越深越差 训练误差升高 链式法则 雅可比连乘 损失曲面崎岖 分母布局
+P	11.2	residual-connection skip-connection shortcut residual-block unrolled-network ensemble 跳层连接 捷径连接 恒等映射 展开网络 多路径集成 加性增量 boosting 向前分步加性 欧拉法 为什么加残差
+P	11.2.1	pre-activation post-activation operation-order ReLU-first 预激活 操作顺序 先ReLU还是后ReLU 非负增量 只能加正数 首层线性变换
+P	11.2.2	deeper-network trainable-depth variance-propagation gradient-magnitude 深度翻倍 为什么还不能无限深 方差传播 梯度幅度 前向方差
+P	11.3	exploding-gradients forward-variance He-initialization variance-doubling 梯度爆炸 方差翻倍 指数增长 除以根号2 为什么残差会爆炸 浮点溢出 独立相加方差
+P	11.4	BatchNorm BN batch-normalization standardization z-score 批标准化 协变量标准化 为什么要归一化 缩放平移 可学习参数 测试时均值方差 尺度不变 损失面平滑 噪声正则化 权重衰减失效
+P	11.5	residual-architecture vision-backbone 残差架构 视觉骨干 图像分类 医学分割 姿态估计 经典网络
+P	11.5.1	ResNet ResNet-200 bottleneck-block 1x1-convolution 瓶颈残差块 瓶颈块 通道降维 ImageNet top-5错误率 步长下采样 预激活块
+P	11.5.2	DenseNet dense-block concatenation feature-reuse 稠密连接 通道拼接 特征复用 拼接替代相加 过渡层下采样 参数效率
+P	11.5.3	U-Net stacked-hourglass encoder-decoder semantic-segmentation medical-imaging 医学图像分割 编码器解码器 跨尺度拼接 保留空间细节 有效卷积 裁剪 转置卷积 热图 姿态估计 3D分割
+P	11.6	loss-landscape wide-ResNet short-paths ensemble-view 损失曲面可视化 为什么残差有效 宽而浅 更平滑 极小值平坦 短路径主导 泛化更好
+P	11.7	summary residual-networks BatchNorm DenseNet U-Net 残差网络总结 批量归一化总结 退化与方差爆炸
+P	11.8	ResNet-v1 ResNet-v2 Highway-Network ResNeXt stochastic-depth LayerNorm GroupNorm InstanceNorm GhostBN FixUp SkipInit internal-covariate-shift 层归一化 组归一化 实例归一化 内部协变量偏移 随机深度 残差正则化
+P	11.9	exercises computational-graph BN-backprop path-counting parameter-count 残差习题 路径数量 二项式系数 BN反向传播 计算图求导 L2与BN 瓶颈参数量 任意尺寸训练
+P	12.1	NLP text-data variable-length coreference long-range-dependency 自然语言处理 变长序列 指代消解 远距离依赖 全连接不行 参数共享
+P	12.2	dot-product-self-attention routing value-vector weighted-sum 点积自注意力 路由机制 核平滑 Nadaraya-Watson 平滑矩阵 非负归一权重 词向量加权
+P	12.2.1	value-projection shared-weights sparse-matrix complexity 值向量 参数共享 块稀疏矩阵 序列长度线性 二次依赖 共享投影
+P	12.2.2	query key QKV attention-weights hypernetwork softmax-competition 查询向量 键向量 超网络 信息检索 相似度点积 非线性来源
+P	12.2.3	self-attention-summary data-dependent-weights variable-length 自注意力总结 数据相关权重 无激活函数 为什么是非线性 任意长度序列
+P	12.2.4	matrix-form column-wise-softmax triple-product 矩阵形式 按列排列 按列softmax 为什么和Bishop转置 三重积 并行计算
+P	12.3	self-attention-extensions positional-encoding scaled-attention multi-head 自注意力扩展 位置编码 缩放点积 多头注意力
+P	12.3.1	positional-encoding sinusoidal-encoding absolute-PE relative-PE permutation-equivariant 位置嵌入 正弦余弦编码 绝对位置 相对位置 置换等变 为什么加位置编码 词序丢失 基展开
+P	12.3.2	scaled-dot-product-attention softmax-saturation vanishing-gradient 缩放点积 除以根号d 为什么除以根号d 点积方差 带宽 梯度消失 防止饱和
+P	12.3.3	multi-head-attention MHA parallel-heads concatenation projection 多头自注意力 为什么要多头 降维D/H 纵向拼接 输出投影 多种核度量 抗初始化不良
+P	12.4	transformer-layer transformer-block post-LN LayerNorm MLP residual-connection 变换器层 层归一化 后归一化 残差块 逐词前馈网络 词间交互与词内加工
+P	12.5	NLP-pipeline tokenization embedding encoder-decoder 自然语言处理流程 分词 词嵌入 编解码分类
+P	12.5.1	tokenization subword BPE byte-pair-encoding vocabulary OOV 分词器 词元化 子词分词 字节对编码 贪婪合并 未登录词 词表大小 标点与词形
+P	12.5.2	word-embedding one-hot lookup-table embedding-matrix 词嵌入矩阵 独热编码 哑变量 低秩映射 查表 端到端学习
+P	12.5.3	encoder decoder encoder-decoder seq2seq 编码器模型 解码器模型 编解码器 序列到序列 三种架构
+P	12.6	BERT bidirectional-encoder transfer-learning 双向编码器 迁移学习 参数规模 维度勘误 预训练微调
+P	12.6.1	masked-language-modeling MLM self-supervised pre-training mask-token 掩码语言模型 掩蔽预测 自监督预训练 双向上下文 伪似然 全条件分布 MICE 数据效率低
+P	12.6.2	fine-tuning cls-token sentiment-analysis NER SQuAD span-prediction 下游微调 分类词元 文本分类 命名实体识别 问答抽取 文本跨度 二元与多类交叉熵
+P	12.7	GPT-3 decoder-only language-model generative-model autoregressive 解码器语言模型 自回归生成 下一词预测 仅解码器
+P	12.7.1	autoregressive-model chain-rule joint-probability next-token-prediction 自回归语言模型 概率链式法则 联合分布分解 对数似然 多项logistic回归
+P	12.7.2	masked-self-attention causal-mask look-ahead-mask parallel-training 因果掩码 掩蔽自注意力 负无穷置零 防止偷看未来 并行训练 左侧上下文 交叉熵损失
+P	12.7.3	text-generation decoding beam-search top-k-sampling KV-cache 文本生成 自回归采样 束搜索 贪心解码 复用历史计算 长尾词元
+P	12.7.4	few-shot-learning in-context-learning LLM scaling-up 少样本学习 小样本学习 上下文学习 大语言模型 无需微调 涌现能力
+P	12.8	machine-translation seq2seq cross-attention encoder-decoder-attention 机器翻译 序列到序列 交叉注意力 查询来自解码器 键值来自编码器 核平滑跨序列
+P	12.9	long-sequence sparse-attention quadratic-complexity dilated-attention global-token 长序列 为什么O(N^2) 二次复杂度瓶颈 稀疏注意力 交互矩阵 局部窗口 膨胀卷积 全局词元
+P	12.10	vision-transformer image-transformer inductive-bias translation-equivariance 图像Transformer 视觉变换器 平移等变 归纳偏置 大数据预训练
+P	12.10.1	ImageGPT pixel-autoregressive color-quantization image-completion 像素级自回归 颜色量化 图像生成 图像补全 栅格扫描 分辨率瓶颈
+P	12.10.2	ViT Vision-Transformer patch-embedding cls-token supervised-pretraining 视觉变换器 图像切块 图块嵌入 16x16块 监督预训练 医学影像分类 弱归纳偏置
+P	12.10.3	multi-scale-ViT Swin-Transformer shifted-window DaViT dual-attention 多尺度视觉变换器 移位窗口 通道注意力 分层下采样 窗口自注意力
+P	12.11	summary transformer self-attention unsupervised generative 变换器总结 二次复杂度 无监督预训练 自回归生成 衔接图网络
+P	12.12	RNN LSTM GRU SentencePiece teacher-forcing nucleus-sampling top-p Linformer BigBird Performer kernel-attention warmup Pre-LN CLIP 循环神经网络 教师强制 核采样 核化线性注意力 学习率预热 正交子空间
+P	12.13	exercises permutation-equivariance softmax-gradient multi-head-efficiency kernel-trick 变换器习题 置换等变证明 softmax导数饱和 增量缓存 DaViT计算量 线性注意力
+P	13.1	graph-data undirected directed heterogeneous-graph knowledge-graph geometric-graph hierarchical-graph 无向图 有向图 异构图 知识图谱 几何图 点云 层次图 分子图 蛋白质互作图 稀疏图
+P	13.2	graph-representation adjacency-matrix node-embedding edge-embedding 图的表示 邻接矩阵 节点嵌入 边嵌入 稀疏邻接表 对称矩阵
+P	13.2.1	adjacency-matrix-powers walks paths connectivity one-hot-lookup 邻接矩阵幂次 游走计数 简单路径 步径 图连通性 一跳邻居 二跳路径
+P	13.2.2	node-permutation permutation-matrix index-reordering 节点置换 置换矩阵 节点顺序无关 重排邻接矩阵 PAP^T
+P	13.3	graph-level node-level link-prediction edge-prediction mean-pooling readout 图级任务 图分类 节点分类 边预测 链接预测 均值池化 读出层 点积sigmoid 二分类logistic
+P	13.4	GCN spatial-GCN spectral-GCN relational-inductive-bias 图卷积网络 空间图卷积 谱图卷积 关系归纳偏置 层次表示
+P	13.4.1	permutation-equivariance permutation-invariance pooling-invariance 置换等变性 置换不变性 排列等变 节点重排不变 图分类不变性
+P	13.4.2	parameter-sharing variable-degree message-passing isotropic-weights 跨节点参数共享 变度数邻居 消息传递 与图像卷积区别 同向权重
+P	13.4.3	GCN-layer neighbor-aggregation self-loop A+I matrix-form 图卷积层 邻居求和聚合 自环 右乘邻接矩阵 为什么右乘A
+P	13.5	graph-classification molecular-toxicity batching-graphs block-diagonal-adjacency 分子毒性分类 独热原子编码 变长图批处理 连通分量拼接 块对角邻接矩阵
+P	13.6	inductive transductive semi-supervised-learning single-large-graph 归纳学习 直推式学习 转导学习 演绎误译 半监督学习 单张大图 打破独立同分布
+P	13.7	node-classification k-hop-neighborhood receptive-field graph-expansion neighbor-sampling graph-partitioning 节点分类 k跳邻域 感受野 接受域 图扩展爆炸 大图怎么分批 邻域采样 图划分 聚类分批
+P	13.8	GCN-layer-variants aggregation update neighborhood-combination 图卷积层变体 聚合算子 更新算子 邻域聚合 节点更新
+P	13.8.1	diagonal-enhancement self-weight separate-linear-transform self-loop 对角线增强 可学习自环 独立自身权重 拼接自身与邻居 邻居与自身区分
+P	13.8.2	residual-connection concatenation-skip GNN-residual skip-connection 图残差连接 拼接跳跃连接 保留前层嵌入 跳跃连接 缓解过平滑
+P	13.8.3	mean-aggregation degree-matrix inverse-degree 平均聚合 均值聚合 度矩阵 逆度矩阵 结构信息与特征信息
+P	13.8.4	Kipf-normalization symmetric-normalization degree-reweighting 对称归一化 Kipf归一化 度矩阵平方根逆 抑制高度数节点 谱卷积简化
+P	13.8.5	max-pooling-aggregation permutation-invariant elementwise-max GraphSAGE-pool 最大池化聚合 逐元素最大值 排列不变聚合 显著特征提取 邻居最大值
+P	13.8.6	GAT graph-attention-network attention-aggregation Softmask multi-head-GAT 图注意力网络 注意力聚合 掩码非邻居 数据相关邻域权重 GAT与自注意力对比
+P	13.9	edge-graph line-graph dual-graph edge-embedding alternating-update 边图 线图 伴随图 对偶图 边特征怎么处理 节点与边交替更新
+P	13.10	summary GNN GCN transductive edge-graph 图神经网络总结 空间卷积 直推式采样 边图
+P	13.11	spectral-GCN graph-Laplacian ChebNet MPNN GraphSAGE GIN Weisfeiler-Lehman GraphSAINT Cluster-GCN DropEdge DiffPool over-smoothing 谱图卷积 图拉普拉斯 谱聚类 PageRank 平稳分布 过度平滑 为什么不能太深 图同构
+P	13.12	exercises adjacency-matrix walk-counting equivariance-proof degree-matrix edge-graph 图神经网络习题 游走数 置换等变证明 GraphSAGE矩阵形式 边图邻接矩阵
+P	14.1	unsupervised generative-model probabilistic-generative latent-variable 潜变量 隐含变量 密度估计 NLL 负对数似然 极大似然 MLE 离群检测 异常检测 生成模型怎么分类
+P	14.2	sampling-quality coverage mode-coverage disentangled-latent tractable-likelihood 生成模型优缺点 四种模型对比 哪个能算似然 潜空间平滑 解耦表征 样本多样性 怎么选生成模型
+P	14.3	IS FID Inception-Score Frechet-Inception-Distance manifold precision recall 测试集似然 KL散度 多元正态近似 怎么评估生成质量 图像生成评价指标 精确率和召回率 为什么不用训练似然
+P	14.4	unsupervised-summary generative-overview 无监督学习总结 生成模型总览 概率生成模型 隐变量映射 四大生成模型 抽样与密度估计
+P	14.5	GAN VAE normalizing-flow diffusion autoregressive energy-based EBM 生成模型文献 能量模型 自回归模型 Inception-V3 评价指标缺点
+P	15.1	GAN generator discriminator latent-noise 生成对抗网络 对抗生成网络 造假与打假 交替训练 隐式生成模型 为什么不定义概率分布 一维平移例子
+P	15.1.1	minimax-game binary-cross-entropy BCE logistic-sigmoid logit 二元交叉熵 极小极大博弈 零和博弈 判别器损失 生成器目标函数 对数似然
+P	15.1.2	Nash-equilibrium alternating-optimization minimax 纳什均衡 交替梯度下降 拆成两个损失 怎么训练GAN 为什么乘负一 判别器输出0.5
+P	15.1.3	DCGAN deep-convolutional-GAN transposed-convolution deconvolution fractionally-strided-convolution 转置卷积 反卷积 上采样 tanh 双曲正切 图像生成网络架构
+P	15.1.4	mode-collapse mode-dropping training-instability BatchNorm LeakyReLU Adam 模式坍缩 模式坍塌 样本单一 多样性丢失 为什么GAN难训练
+P	15.2.1	JS-divergence Jensen-Shannon optimal-discriminator KL-divergence density-ratio 最优判别器 密度比估计 质量与覆盖率 为什么会模式丢失 GAN损失等价什么散度
+P	15.2.2	vanishing-gradient disjoint-support low-dimensional-manifold saturation 梯度消失 支集不相交 低维流形 判别器太强怎么办 判别器饱和 为什么不能把判别器训太好
+P	15.2.3	Wasserstein-distance Earth-Mover-distance EMD optimal-transport 推土机距离 搬土距离 最优传输 分布不相交怎么算距离 为什么换Wasserstein距离
+P	15.2.4	optimal-transport linear-programming LP dual-problem transport-plan 线性规划 对偶问题 传输矩阵 边缘分布约束 离散最优传输 联合分布约束
+P	15.2.5	Kantorovich-Rubinstein Lipschitz-constraint 1-Lipschitz continuous-Wasserstein 连续最优传输 利普希茨连续 梯度不大于1 对偶形式怎么推导
+P	15.2.6	WGAN WGAN-GP critic weight-clipping gradient-penalty 权重裁剪 梯度惩罚 实值判别器 为什么去掉sigmoid 怎么保证1-Lipschitz
+P	15.3	Progressive-GAN ProGAN minibatch-discrimination truncation-trick latent-interpolation 渐进增长 分辨率递增 批次判别 截断技巧 质量与多样性权衡 隐空间插值
+P	15.4.1	cGAN conditional-GAN controllable-generation class-conditional 条件生成 按标签生成 控制生成属性 属性向量拼接 条件对抗网络
+P	15.4.2	ACGAN auxiliary-classifier-GAN multi-class softmax 辅助分类器 判别器同时分类 按类别生成图像 条件生成对比
+P	15.4.3	InfoGAN mutual-information disentanglement unsupervised-attributes 无监督解耦 互信息 自动发现属性 连续与离散隐码 风格控制
+P	15.5.1	Pix2Pix image-to-image-translation paired-data U-Net PatchGAN L1-loss content-loss 成对图像翻译 局部判别器 图像着色 模态转换 内容损失
+P	15.5.2	adversarial-loss SRGAN super-resolution perceptual-loss VGG-loss 超分辨率 感知损失 语义一致 图像清晰度 监督模型加对抗损失
+P	15.5.3	CycleGAN unpaired-image-translation cycle-consistency style-transfer 未配对图像翻译 循环一致性损失 无配对模态转换 双向生成器 风格迁移
+P	15.6	StyleGAN mapping-network AdaIN adaptive-instance-normalization style-mixing 多尺度风格控制 风格与噪声分离 自适应实例归一化 隐空间W 解耦人脸属性
+P	15.7	GAN-summary adversarial-overview minimax-review 生成对抗网络总结 WGAN对比 图像翻译总结 StyleGAN回顾 条件生成小结 训练不稳定回顾 判别器与生成器小结
+P	15.8	LSGAN f-GAN spectral-normalization GAN-inversion StarGAN VEEGAN SAGAN EditGAN 最小二乘GAN f散度 谱归一化 标签平滑 反转GAN 图像编辑 防止模式崩溃
+P	15.9	GAN-exercises JS-derivation LP-matrix KL-vs-Wasserstein Gaussian-Wasserstein truncation-probability GAN习题 推导JS散度 构造约束矩阵 高斯Wasserstein距离 截断忽略比例
+P	16.1	normalizing-flow invertible-mapping base-distribution change-of-variables 归一化流 可逆变换 基础分布 密度变换 怎么用神经网络变分布
+P	16.1.1	change-of-variables-formula Jacobian-determinant probability-density 变量变换公式 拉伸与压缩 导数倒数 概率质量守恒 为什么除以导数绝对值
+P	16.1.2	generative-direction normalizing-direction forward-inverse bijection 生成方向 标准化方向 正向与反向映射 双射 为什么网络必须可逆
+P	16.1.3	MLE negative-log-likelihood NLL iid 极大似然估计 负对数似然 标准化流怎么训练 精确似然优化
+P	16.2	multivariate-change-of-variables Jacobian-matrix volume-change determinant 多元变量变换 雅可比矩阵 行列式绝对值 体积变化 精确密度计算
+P	16.2.1	composite-flow chain-rule log-determinant standard-normal 多层可逆网络 链式法则 对数雅可比行列式之和 标准化流为什么叫流 反向映射组合
+P	16.2.2	expressiveness invertibility tractable-Jacobian bijective-layer 可逆层四大要求 表达能力 高效求逆 高效算行列式 为什么一般网络不能做流
+P	16.3.1	linear-flow LU-decomposition orthogonal-matrix triangular-matrix back-substitution 线性流 矩阵求逆复杂度 三角阵行列式 回代法 为什么线性流不够 线性变换保正态
+P	16.3.2	elementwise-flow diagonal-Jacobian piecewise-linear monotonic-spline LeakyReLU 逐元素流 对角雅可比 单调函数 分段线性 样条变换 不能混合维度
+P	16.3.3	coupling-flow affine-coupling RealNVP lower-triangular-Jacobian channel-permutation 耦合流 仿射耦合 下三角雅可比 1x1卷积置换 条件网络不必可逆
+P	16.3.4	autoregressive-flow MAF masked-autoregressive-flow universal-approximator transformer conditioner 掩码自回归流 万能逼近器 转换器与调节器 为什么反向不能并行 似然快采样慢
+P	16.3.5	IAF inverse-autoregressive-flow teacher-student distillation 逆自回归流 反向自回归流 采样快训练慢 MAF和IAF区别 蒸馏加速采样
+P	16.3.6	residual-flow RevNet iRevNet memory-saving additive-coupling 残差流 可逆残差网 省显存 不存前向激活 保体积变换
+P	16.3.7	iResNet contraction-mapping Banach-fixed-point Lipschitz Hutchinson-trace power-series 收缩映射 不动点迭代 迹估计器 泰勒展开 谱范数约束 怎么近似对数行列式
+P	16.4	multi-scale-flow RealNVP-multiscale dimensionality-splitting factor-out 多尺度流 同维限制 逐层分离隐变量 降低计算量 图像流架构
+P	16.5.1	density-estimation exact-likelihood anomaly-detection OOD typical-set 密度建模 精确对数似然 异常检测 离群点检测 为什么高概率也可能是异常值
+P	16.5.2	GLOW generative-flow dequantization temperature-sampling latent-interpolation 去量化 离散像素加噪声 为什么像素要加噪声 截断降温采样 图像插值
+P	16.5.3	reverse-KL density-distillation variational-posterior student-teacher 反向KL散度 近似其他密度 师生蒸馏 替代VAE高斯后验 为什么用反向KL
+P	16.6	flow-summary O1-memory Jacobian-tradeoff invertibility-summary 标准化流总结 归一化流小结 恒定显存 可逆层对比 精确似然与采样权衡 正反方向回顾
+P	16.7	Neural-ODE continuous-normalizing-flow planar-flow radial-flow RealNVP NICE Flow++ ActNorm 连续标准化流 神经常微分方程 平面流与径向流 普遍性证明 离散流 耦合函数变体
+P	16.8	flow-exercises Jacobian-practice sigmoid-density LReLU-inverse KL-scaling 标准化流习题 变量变换推导 仿射正态变换 雅可比结构 分段线性求导
+P	17.1	latent-variable-model marginalization mixture-of-Gaussians GMM MoG 潜变量模型 隐含变量 边缘化积分 高斯混合模型 多峰分布 离散隐变量
+P	17.2	nonlinear-latent-variable-model infinite-mixture ancestral-sampling decoder 非线性潜变量模型 无限高斯混合 球形高斯噪声 祖先采样 生成过程 连续隐变量
+P	17.3	intractable-marginal-likelihood MLE high-dimensional-integral latent-integral 边缘似然不可积 为什么不能直接极大似然 隐变量积分难算 非线性模型训练困难 没有闭式解 无法解析求积
+P	17.3.1	ELBO evidence-lower-bound variational-lower-bound surrogate-objective 证据下界 似然下界 变分下界 为什么要构造下界 替代目标函数 辅助参数theta
+P	17.3.2	Jensen-inequality concave-function convex-function log-expectation 琴生不等式 凹函数与凸函数 对数期望不等式 期望的对数大于对数的期望
+P	17.3.3	ELBO-derivation auxiliary-distribution variational-distribution Bayes-evidence 推导证据下界 引入辅助分布 为什么乘除q(z) 贝叶斯证据 Jensen推导ELBO 边缘似然下界怎么推
+P	17.4	ELBO-curves coordinate-ascent lower-bound-optimization variational-gap 下界几何直觉 固定theta调phi 抬高下界 为什么最大化ELBO能增大似然 彩色曲线图17.6 交替提升下界
+P	17.4.1	tight-bound true-posterior KL-gap Bayes-rule 下界紧性 真实后验分布 下界和似然差什么 什么时候下界等于似然 为什么KL非负
+P	17.4.2	reconstruction-loss prior-matching regularization-term ELBO三种写法 重建误差项 先验匹配项 似然加正则 为什么ELBO拆成两项
+P	17.5	variational-inference amortized-inference encoder diagonal-Gaussian 变分近似 摊销推断 摊销推理 编码器网络 为什么真实后验算不出 高斯近似后验
+P	17.6	VAE encoder decoder Monte-Carlo-estimate closed-form-KL 变分自编码器 蒙特卡罗单样本 高斯KL闭式公式 为什么叫变分自编码器 编码器解码器联合优化
+P	17.7	reparameterization-trick pathwise-gradient backpropagation-through-sampling 重参数化技巧 为什么采样不能反向传播 剥离随机节点 梯度怎么传回编码器 方差更低
+P	17.8.1	importance-sampling marginal-likelihood-estimation proposal-distribution curse-of-dimensionality 重要性采样 怎么算VAE测试集似然 维数灾难 为什么不能直接从先验采样估似然
+P	17.8.2	VAE-generation blurry-samples aggregated-posterior hierarchical-prior 为什么VAE生成图像模糊 聚合后验 分层先验 球形高斯噪声缺陷 与扩散模型联系
+P	17.8.3	resynthesis latent-arithmetic Slerp spherical-linear-interpolation image-editing 重合成 隐空间属性编辑 球面线性插值 为什么不用普通线性插值 微笑向量
+P	17.8.4	disentanglement beta-VAE total-correlation TC-VAE mutual-information 解耦表征 隐空间解耦 总相关性 独立因子 调节KL权重beta 医学亚型表征
+P	17.9	VAE-summary hierarchical-VAE diffusion-preview latent-summary 变分自编码器总结 层次先验 过渡到扩散模型 编码器变分近似回顾 为什么需要更复杂先验 非线性潜变量小结
+P	17.10	autoencoder PCA PPCA factor-analysis conditional-VAE VQ-VAE posterior-collapse EM-algorithm IWAE 自编码器 概率PCA 因子分析 后验崩溃 后验坍塌 离散隐空间 阶梯VAE EM算法关系 为什么重建模糊
+P	17.11	VAE-exercises REINFORCE score-function-estimator GMM-EM Slerp-typical-set VAE习题 得分函数估计器 推导GMM的EM算法 为什么用球面插值 凹凸函数证明
+P	18.0	diffusion-model DDPM 去噪扩散概率模型 生成式模型对比 GAN 标准化流 VAE 固定编码器 为什么扩散模型比GAN好训 潜变量同维 图像生成
+P	18.1	encoder decoder 前向过程 反向过程 去噪 denoising 白噪声 white-noise 随机映射 生成样本 扩散模型原理 逐步加噪
+P	18.2	forward-process noise-schedule 噪声调度 噪声计划 beta_t 马尔可夫链 Markov-chain 加噪过程 为什么要乘根号1减beta 方差保持 标准正态极限
+P	18.2.1	diffusion-kernel 扩散核 闭式采样 closed-form alpha_t 一步加噪 跳过中间步 高斯可加性 为什么不用逐步加噪 累积噪声
+P	18.2.2	marginal-distribution 边缘分布 边际分布 边缘化积分 核密度模糊 为什么边缘分布算不出来 数据分布未知 密度演化热力图 隐变量边际
+P	18.2.3	reverse-conditional 逆向条件分布 贝叶斯定理 多峰分布 multimodal 为什么真实反向分布不是正态 步长足够小才能用正态近似 反向去噪难点 高斯近似条件
+P	18.2.4	conditional-diffusion posterior-q 条件扩散后验 已知原图x 共轭正态更新 状态空间平滑 高斯乘积恒等式 变量变换 配方法 闭式均值方差
+P	18.3	reverse-process decoder 去噪网络 反向马尔可夫链 正态近似 固定方差 ancestral-sampling 祖先采样 如何生成新样本 为什么步数T要很大
+P	18.4	maximum-likelihood MLE 边缘似然积分 不可解积分 intractable 联合分布分解 扩散模型怎么训练 分层VAE视角 对数似然最大化
+P	18.4.1	ELBO evidence-lower-bound 变分下界 Jensen-inequality 詹森不等式 为什么编码器固定没有参数 与VAE的区别 紧致下界 似然下界
+P	18.4.2	ELBO-decomposition 简化ELBO 贝叶斯反转 累乘抵消 telescoping 逐时间步KL散度 为什么不用成对采样 降低蒙特卡罗方差 路径积分拆解
+P	18.4.3	reconstruction-term 重构项 高斯KL散度闭式解 均值平方差 为什么KL散度变成最小二乘 无关常数项 蒙特卡罗近似 两正态分布距离
+P	18.4.4	diffusion-loss 扩散损失函数 最小化负ELBO 漏负号勘误 目标均值 预测前一步隐变量 均方误差训练 逆向均值拟合 去噪监督目标
+P	18.4.5	training-procedure 一维示例 训练流程 采样轨迹 估计边缘密度 祖先采样验证 多峰分布恢复 训练效果可视化 拟合密度对比
+P	18.5	reparameterization 重参数化 目标重参数化 网络重参数化 为什么不直接预测均值 提升生成质量 预测噪声动机 损失改写
+P	18.5.1	target-reparameterization 目标值参数化 消去原图x 噪声表示原图 扩散核反解 化简系数 为什么目标变成z_t减噪声 代数化简
+P	18.5.2	noise-prediction epsilon-prediction 预测总噪声 不是增量噪声 简化损失 simple-loss 为什么扔掉时间步权重 等权MSE Ho2020 忽略缩放因子
+P	18.6	implementation 训练与采样对比 隐式数据增强 采样速度慢 串行调用网络 工程实现细节 算法流程 推理计算瓶颈
+P	18.6.1	U-Net 图像扩散模型 time-embedding 正弦时间编码 特征偏移缩放 残差块 自注意力 训练算法18.1 采样算法18.2 共享单网络
+P	18.6.2	DDIM denoising-diffusion-implicit-models 加速采样 accelerated-sampling 确定性采样 非马尔可夫 跳步推理 50步生成 为什么采样这么慢
+P	18.6.3	conditional-generation classifier-guidance 分类器引导 classifier-free-guidance CFG 无分类器引导 类别条件 随机丢弃条件 截断权衡 多样性与真实感
+P	18.6.4	cascaded-diffusion 级联扩散 超分辨率 super-resolution text-to-image 文生图 Imagen 可学方差 噪声计划调整 大语言模型文本编码
+P	18.8	Stable-Diffusion 潜扩散 latent-diffusion ControlNet score-matching 分数匹配 得分匹配 SDE ODE 概率流ODE 医学影像去噪重建 DrawBench
+P	19.0	reinforcement-learning RL 序贯决策 sequential-decision 智能体 agent 环境 稀疏奖励 sparse-reward 时间信用分配 credit-assignment 探索利用权衡 exploration-exploitation
+P	19.1	MDP 马尔可夫决策过程 回报 return 策略 policy 观察映射动作 最大化期望回报 强化学习基本要素 序贯交互
+P	19.1.1	Markov-process 马尔可夫链 Markov-chain 状态转移概率 transition-probability 无记忆性 轨迹 trajectory 随机演化 冰面企鹅示例
+P	19.1.2	MRP Markov-reward-process 马尔可夫奖励过程 折扣因子 discount-factor gamma 累积折现回报 远期奖励贴现 回报与奖励区别
+P	19.1.3	MDP Markov-decision-process 动作 action 控制转移概率 奖励依赖动作 状态动作奖励轨迹 动态治疗方案框架 决策干预
+P	19.1.4	POMDP partially-observable 部分可观测 状态不可见 观测概率 信息歧义 为什么单帧图像不够 隐状态观测 局部视野
+P	19.1.5	policy stochastic-policy deterministic-policy 随机策略 确定性策略 静态策略 非静态策略 强化学习交互闭环 智能体环境循环
+P	19.2	expected-return 预期回报 价值函数 value-function 状态价值 动作价值 评价策略好坏 数学化目标 状态动作对赋值
+P	19.2.1	state-value action-value V函数 Q函数 长期期望回报 时间信用分配 策略评估值 靠近奖励状态价值高 期望折现回报
+P	19.2.2	optimal-policy 最优策略 最优价值函数 V星 Q星 贪婪动作 argmax MDP必存在确定性静态最优策略 价值策略交替
+P	19.2.3	Bellman-equation 贝尔曼方程 贝尔曼递推 价值自洽性 期望展开 相邻时刻关系 连锁更新效应 状态动作价值互推 一步前瞻
+P	19.3	tabular-RL 表格型强化学习 model-based 基于模型 model-free 无模型 价值估计 策略估计 MC与TD区别 查表法
+P	19.3.1	dynamic-programming DP 动态规划 策略评估 policy-evaluation 策略改进 policy-improvement 策略迭代 值迭代 bootstrapping自举不是自助法 异步DP
+P	19.3.2	Monte-Carlo-RL 蒙特卡罗强化学习 回合经验平均 on-policy 同策略 off-policy 异策略 epsilon-greedy 探索性开始 重要性采样 行为策略目标策略
+P	19.3.3	TD-learning 时序差分 时间差分 SARSA Q-learning Q学习 TD-error TD误差 在线单步更新 收缩映射 收敛性保证
+P	19.4	fitted-Q-learning 拟合Q学习 函数近似 function-approximation 连续高维状态 最小二乘TD损失 为什么拟合Q学习不保证收敛 移动目标 维度灾难
+P	19.4.1	DQN Deep-Q-Network 深度Q网络 Atari 四帧拼接 奖励裁剪 experience-replay 经验回放 target-network 目标网络 冻结参数phi- 打破样本相关
+P	19.4.2	Double-Q-learning Double-DQN 双Q学习 双深度Q网络 最大化偏倚 overestimation-bias 为什么max会高估Q值 解耦动作选择与估值 式19.21勘误
+P	19.5	policy-gradient 策略梯度 直接优化策略 为什么要用随机策略 离散奖励平滑求导 应对POMDP 探索自然融入 连续动作优势 参数化策略
+P	19.5.1	likelihood-ratio-trick 似然比技巧 score-function 得分函数 轨迹对数概率 为什么不需要环境转移概率 因果回报 future-return 去掉过去奖励 梯度上升
+P	19.5.2	REINFORCE 蒙特卡罗策略梯度 softmax策略 折扣回报加权 gamma的t次方 完整回合结束后才能更新 高方差策略梯度 离散动作采样
+P	19.5.3	baseline 基线 variance-reduction 降方差 control-variate 控制变量法 为什么减基线无偏 得分期望为零 最优基线 均值回报基线
+P	19.5.4	state-dependent-baseline 状态依赖基线 advantage-estimation 优势估计 优势函数 价值网络拟合回报 最小二乘基线 消除状态固有差异 状态价值作基线
+P	19.6	Actor-Critic 演员评论家 行动者批评家 TD策略梯度 1步TD残差 一步优势 在线每步更新 共享双头网络 偏倚方差折中
+P	19.7	offline-RL batch-RL 离线强化学习 批量强化学习 历史轨迹 不与环境交互 模仿学习误译勘误 Decision-Transformer 决策变换器 return-to-go 剩余累积回报
+P	19.9	deadly-triad 致命三元组 PPO TRPO 自然策略梯度 GAE 广义优势估计 A3C SAC 软演员评论家 保守Q学习 CQL RLHF 人类反馈强化学习 AlphaGo
+P	20.0	why-deep-learning-works 深度学习理论 为什么有效 优化谜题 泛化谜题 实证领先理论 开放问题 理论滞后 过参数化深度追问
+P	20.1	case-against-DL 质疑深度学习 经典理论矛盾 MNIST-1D 反直觉现象 为什么本不该有效 完美分类与泛化悖论 深度网络谜题
+P	20.1.1	non-convex-optimization 非凸优化 NP-hard NP难 局部最小值 鞍点 saddle-point 为什么梯度下降没卡死 AlexNet GPT-3 训练不陷入局部极小
+P	20.1.2	generalization 泛化能力 维数灾难 线性区域数 自由度严重过剩 经典统计偏倚方差失效 指数丢失勘误 样本远少于参数 为什么不过拟合
+P	20.1.3	unreasonable-effectiveness 不合理的有效性 拟合与泛化两大主线 章节路线图 深度学习为什么本不该成功 优化与泛化拆解 问题总览 深度学习谜题
+P	20.2	fitting-performance 影响拟合性能的因素 排除法实验 控制变量 为什么训练误差能降到零 非线性损失面 局部极小与鞍点矛盾 拟合容易的原因
+P	20.2.1	random-labels 随机标签 高斯噪声图像 Zhang2017 记忆训练集 排除数据结构原因 不是因为真实函数简单 拟合随机数据 记忆能力测试
+P	20.2.2	regularization 显式正则化 隐式正则化 Dropout 拟合随机数据不需要正则化 步长效应 排除正则化让损失变凸 学习率与拟合难度
+P	20.2.3	full-batch-GD 全批次梯度下降 非随机优化 确定性训练 排除SGD噪声为拟合必需条件 仍可零误差拟合 大批量训练 无随机性拟合
+P	20.2.4	overparameterization 过度参数化 过参数化 退化解 大海捞一堆针 理论收敛宽度下界 宽网络极小值趋近全局最优 静止点皆全局极小 理论脱离实际
+P	20.2.5	activation-function 激活函数 ReLU Leaky-ReLU sigmoid tanh 尾部饱和 梯度消失 为什么ReLU更好训 非饱和激活
+P	20.2.6	initialization He初始化 Xavier初始化 初始方差 梯度爆炸 梯度消失 浅层网络对初始化不敏感 权重移动距离 数值稳定性
+P	20.2.7	network-depth 网络深度 梯度破碎 gradient-shattering lottery-ticket-hypothesis 彩票假设 中奖彩票 winning-ticket 剪枝重训 有效子网络
+P	20.3	loss-landscape 损失函数性质 损失曲面几何 经验特性 优化地形 拟合因素总结 几何视角理解优化 高维损失面结构
+P	20.3.1	global-minima 多个全局最小值 隐藏单元置换对称 ReLU正齐次缩放对称 BatchNorm冗余 参数不可识别 等价解族 过参数化退化解
+P	20.3.2	optimization-path 线性插值切片 单调下降 monotonic 低维子空间 intrinsic-dimension 内在维度 随机超平面训练 宽网络参数移动小
+P	20.3.3	mode-connectivity 模式连通性 最小值连通 能量势垒 barrier 低损失连通流形 曲线路径 线性模式连通性 同起点发散
+P	20.3.4	curvature 损失面曲率 随机高斯场 Hessian特征值 负曲率比例 临界点多为鞍点 Goldilocks-zone 宜居带 正曲率区域
+P	20.4	generalization-factors 决定泛化的因素 退化极小值中选哪一个 补充正则化讨论 为什么过参数化能泛化 泛化机理 前两节误译勘误 测试集泛化
+P	20.4.1	training-algorithm SGD与Adam泛化 小批量 small-batch 大学习率 batch-size-to-LR-ratio 批量学习率比值 隐式正则化轨迹 泛化界
+P	20.4.2	flat-minima 平坦最小值 尖锐最小值 sharp-minima MDL 最小描述长度 权重平均 SWA 集成平坦化 ReLU重参数化漏洞 跨数据集失效
+P	20.4.3	architecture inductive-bias 归纳偏置 归纳偏差 CNN平移等变 Transformer置换不变 GNN图结构 架构匹配数据 参数共享
+P	20.4.4	weight-norm 权重L2范数 Lipschitz常数 宜居带泛化 grokking 顿悟现象 延迟泛化 训练归零后测试突升 权重衰减拉回宜居带
+P	20.4.5	double-descent 双下降 双重下降 过参数化平滑插值 插值阈值 权重范数峰值 经典偏倚方差曲线延伸 宽网络初始化方差反比
+P	20.4.6	out-of-distribution OOD 离开数据流形 分布漂移 随机种子变异性 adversarial-examples 对抗样本 对抗攻击 非鲁棒特征 小范数预测特征
+P	20.5	model-compression 模型压缩 过参数化是否必要 小模型能否达到同样泛化 剪枝与蒸馏检验 欠参数化性能瓶颈 优化还是容量限制 参数量需求
+P	20.5.1	pruning 剪枝 权重裁剪 幅度剪枝 通道剪枝 结构化剪枝 迭代彩票剪枝 剪枝后仍过参数化 模型越大越能剪勘误
+P	20.5.2	knowledge-distillation 知识蒸馏 教师网络 学生网络 pre-softmax-logits 软标签 注意力转移 蒸馏后仍过参数化 压缩模型
+P	20.5.3	Lipschitz-smoothness 平滑插值 Bubeck-Sellke 维数D倍参数 过参数化必要性 泛化与容量权衡 欠参数化尚无SOTA 为什么需要这么多参数
+P	20.6	depth-necessity 网络必须很深吗 万能逼近定理 浅而宽网络 Wide-ResNet ResNet有效短路径 深度的三种解释 浅层替代尝试 深度与性能相关
+P	20.6.1	expressive-power 表达复杂度 线性区域数 病态函数 指数级隐藏单元优势 理论函数与真实数据差距 深度表达效率 浅网需要指数级宽度
+P	20.6.2	trainability 浅网可训练性 深度网络蒸馏到浅网 固定参数预算 浅网难以复现深网性能 浅网优化困难 深度帮助训练 浅而宽网络局限
+P	20.6.3	deep-inductive-bias 深度归纳偏置 深度图像先验 deep-image-prior 未训练CNN 随机核只训BN 顺序局部处理 卷积归纳偏置 架构先验
+P	21.0	AI-ethics 人工智能伦理 医疗AI风险 COMPAS 再犯偏倚 FAccT 伦理原则非约束性 被动响应 数学的毁灭性武器
+P	21.1	value-alignment 价值对齐 价值一致性 outer-alignment 外部一致性 inner-alignment 内部一致性 reward-hacking 奖励黑客 principal-agent 委托代理 信息不对称
+P	21.1.1	algorithmic-bias 算法偏倚 公平性 fairness 临床亚组不公平 交叉性 删敏感属性无效 fairness-through-unawareness 公平性不可能定理 分离度量 偏倚缓解四阶段
+P	21.1.2	artificial-moral-agent AMA 人工道德代理 机器伦理 医疗护理机器人 自动驾驶伦理 自上而下规则 自下而上学习 四级道德代理
+P	21.1.3	transparency opacity 透明度 不透明度 黑箱 功能透明度 结构透明度 运行透明度 GPT-3与GPT-4对比 透明不等于可解释
+P	21.1.4	explainability XAI 可解释人工智能 GDPR解释权 局部解释 LIME 局部加权logistic回归 代理模型 黑箱归因
+P	21.2	intentional-misuse 故意滥用 恶意用途 系统正常运行也可能造成伤害 伦理风险 双重用途 安全威胁 恶意使用场景
+P	21.2.1	facial-recognition 面部识别 面部分析 能力夸大 伪科学推断 失败率 误用风险 概念验证失败 情绪与性取向伪预测
+P	21.2.2	militarization 军事化 致命自主武器 LAWS 政治干预 虚假信息 深度伪造 社交媒体点赞画像操纵 选民操纵
+P	21.2.3	fraud 自动化欺诈 钓鱼邮件 恶意软件 开源透明度双刃剑 ELIZA效应 拟人化误导 聊天机器人操纵 情感操控
+P	21.2.4	data-privacy 数据隐私 医疗健康记录 去匿名化 重识别 re-identification 准标识符 差分隐私 differential-privacy 同态加密 安全多方计算
+P	21.3	societal-impacts 社会影响 副作用 专业责任 广泛部署后果 系统性外部性 伦理与社会议题 行业治理
+P	21.3.1	intellectual-property IP 知识产权 版权 copyright 训练数据记忆 逐字吐出 生成内容版权归属 风格微调争议 合理使用
+P	21.3.2	automation-bias 自动化偏倚 盲信算法输出 过度依赖 deskilling 技能退化 道德技能退化 临床决策退化 护理去人化
+P	21.3.3	environmental-impact 环境影响 碳排放 carbon-footprint 能源消耗 大模型训练能耗 专有模型不透明 绿色AI 算力碳足迹
+P	21.3.4	employment 就业冲击 自动化替代劳动力 技术性失业 短期转型 社会分配政策 麦肯锡预测 岗位重构 新职业创造
+P	21.3.5	concentration-of-power 权力集中 算力垄断 科技巨头壁垒 AI民主化 democratizing-AI 开源开放科学 公平分配 学术与工业界差距
+P	21.4	case-study 案例研究 同性恋雷达AI 采样偏倚 伪相关 隐私爬取 夸大科学传播 社区利益原则 伦理综合剖析
+P	21.5	value-free-ideal 科学价值中立理想 算法不是纯客观 认识论价值 inductive-risk 归纳风险 假阳性假阴性权衡 阈值选择即价值判断 统计决策理论
+P	21.6	collective-action 集体行动问题 社会困境 研究者责任 个人选择 不可推卸责任 合作困境 负责任科研 伦理治理
+P	21.6.1	science-communication 科学沟通 虚假信息传播 避免夸大能力 避免拟人化 伪科学面相学复兴 颅相学 负责任报道 媒体炒作
+P	21.6.2	diversity homophily 多样性 同好性 同质化 standpoint-epistemology 立场认识论 设计正义 边缘社区参与式研究 默认视角偏倚
+P	21.7	future-directions 批判性反思 AI造福社会争议 techno-chauvinism 技术沙文主义 技术本质是政治的 跨学科伦理文献 四个伦理主题 技术不能解决所有社会问题
+P	A	notation 符号表示 体例约定 粗体向量矩阵 罗马变量 希腊参数 方括号函数 批次索引 辅助分布q 大O复杂度 赋值符号
+P	B.1	function-mapping 单射 injective 满射 surjective 双射 bijective 微分同胚 diffeomorphism 可逆可微映射 标准化流前置 一一对应
+P	B.1.1	Lipschitz-constant 利普希茨常数 压缩映射 contraction-mapping Banach不动点定理 巴拿赫定理 复合相加性质 谱范数最大奇异值 最大变化率
+P	B.1.2	convexity 凸函数 凹函数 convex concave 凸集 梯度下降全局最优保证 弦在上方 唯一极小值
+P	B.1.3	special-functions 指数函数 自然对数 伽马函数 Gamma-function 阶乘推广 Dirac-delta 狄拉克delta函数 经验分布表示 凹凸勘误
+P	B.1.4	Stirling-formula 斯特林公式 阶乘近似 伽马函数近似 渐近近似 大数阶乘 阶乘连续近似 信息论推导工具 统计物理常用
+P	B.2	binomial-coefficient 二项式系数 组合数 n选k 无序子集 阶乘公式 不放回抽样 排列组合 离散概率基础
+P	B.2.1	autocorrelation 自相关函数 时间滞后 time-lag 偏移相关性 函数平滑度度量 信号相关性 归一化自相关 函数可预测性
+P	B.3	vector matrix tensor 向量 矩阵 张量 列向量约定 PyTorch张量术语歧义 高维数组 机器学习数组记号
+P	B.3.1	transpose 矩阵转置 行向量 列向量 乘积转置反转 主对角线反射 行列互换 转置运算规则 AB转置等于B转置A转置
+P	B.3.2	norm Lp-norm 欧几里得范数 L2范数 无穷范数 Frobenius-norm 弗罗贝尼乌斯范数 向量长度 矩阵范数
+P	B.3.3	matrix-multiplication 矩阵乘法 矩阵乘积 维度匹配 内积求和 线性变换复合 行乘列求和 矩阵元素下标公式 不可交换
+P	B.3.4	dot-product inner-product 点积 内积 余弦相似度 夹角余弦 欧氏范数投影 向量相似度 标量积 正交判定
+P	B.3.5	matrix-inverse 逆矩阵 奇异矩阵 singular 乘积求逆反转 O(D^3)复杂度 特殊矩阵快速求逆 不可逆条件 逆矩阵定义
+P	B.3.6	subspace column-space 列空间 null-space 零空间 线性张成 矩阵秩 纵向矩阵行列写反勘误 输出可达子空间
+P	B.3.7	eigenspectrum 特征谱 特征值 eigenvalue 椭圆主轴 谱范数 spectral-norm 矩阵缩放 奇异值区分 单位圆变椭圆
+P	B.3.8	determinant trace 行列式 迹 特征值乘积 特征值之和 体积缩放 循环置换不变性 奇异阵行列式为零 矩阵缩放总结
+P	B.4	special-matrices 特殊矩阵 快速求逆 快速算行列式 降低O(D^3)复杂度 标准化流雅可比前置 高效矩阵运算 矩阵结构加速 结构化方阵
+P	B.4.1	diagonal-matrix 对角矩阵 单位矩阵 主对角线 逐元素倒数求逆 行列式对角连乘 线性复杂度求逆 各向异性缩放 非零对角元
+P	B.4.2	triangular-matrix 下三角矩阵 上三角矩阵 O(D^2)前代回代求逆 行列式对角连乘 自回归流雅可比 耦合层三角矩阵 高效行列式计算
+P	B.4.3	orthogonal-matrix 正交矩阵 旋转反射 保持范数 特征值模为1 行列式正负1 转置即逆 保距变换 刚体旋转
+P	B.4.4	permutation-matrix 置换矩阵 重排向量 正交阵特例 行列式正负1 置换等变性 每行每列仅一个1 重排通道 排列矩阵
+P	B.4.5	linear-algebra affine-function 线性函数 仿射函数 偏置常数项 机器学习术语惯例 为什么加偏置还叫线性 加权求和 线性组合
+P	B.4.6	linear-system 线性方程组 矩阵表示 权重矩阵加偏置向量 紧凑记号 线性层写法 全连接矩阵形式 向量化表示 仿射变换矩阵
+P	B.5	matrix-calculus 矩阵微积分 向量求导 雅可比矩阵 Jacobian 分母布局 denominator-layout Ax求导得A转置 与Bishop转置差异 反向传播求导
+P	C.1	random-variable probability-distribution 随机变量 概率分布 离散概率 概率密度 PDF 积分归一 密度可大于1 离散求和连续积分
+P	C.1.1	joint-probability 联合概率 联合密度 联合分布 积分等于1 多变量向量联合分布 二维热力图 联合出现倾向 多维随机向量
+P	C.1.2	marginalization 边缘化 边缘分布 边际分布 积分消元 求和法则 消去无关变量 从联合分布恢复边缘 概率加和法则
+P	C.1.3	conditional-probability likelihood 条件概率 切片归一化 似然函数 似然作为参数函数不要求积分为1 给定条件下概率 联合除以边缘
+P	C.1.4	Bayes-theorem 贝叶斯定理 先验 prior 后验 posterior 似然 证据 evidence 贝叶斯更新 逆条件概率
+P	C.1.5	independence 独立性 统计独立 联合分布分解 边缘乘积 条件分布与条件变量无关 独立变量 联合等于边缘相乘 无信息关联
+P	C.2	expectation 期望 数学期望 多变量期望 蒙特卡罗近似 Monte-Carlo 样本均值估计期望 函数平均值 积分求期望
+P	C.2.1	expectation-rules 期望运算规则 线性性 常数期望 独立乘积期望 多变量矩阵推广 识别乱码勘误 期望可加性 独立期望可拆
+P	C.2.2	mean variance standard-deviation covariance 均值 方差 标准差 协方差 协方差矩阵 零协方差不等于独立 圆上均匀反例
+P	C.2.3	variance-identity 方差恒等式 二阶矩减均值平方 方差展开式 期望规则推导 中心矩展开 方差简便计算公式 Var等于EX2减EX平方
+P	C.2.4	standardization whitening 标准化 Z分数 零均值单位方差 逆标准化 多变量白化 协方差矩阵平方根逆 位置尺度变换
+P	C.3	normal-distribution Gaussian-distribution 常见分布概览 伯努利 多项 泊松 冯米塞斯 高斯混合 正态分布核心地位
+P	C.3.1	univariate-normal 单变量正态分布 标准正态 钟形曲线 均值中心 标准差宽度 归一化常数 指数二次型 一维高斯密度
+P	C.3.2	multivariate-normal MVN 多元正态分布 球形协方差 对角协方差 完全协方差 等密度椭圆 对角协方差即独立 协方差结构分类
+P	C.3.3	product-of-Gaussians 两个正态分布的乘积 精度相加 精度加权均值 配方法 扩散模型推导必备 共轭正态合并 高斯相乘仍是高斯
+P	C.3.4	change-of-variable-Gaussian 正态线性变量变换 线性高斯反转 条件均值线性 扩散模型式18.13 同源 误印Norm_x勘误 线性高斯后验 逆向变量配方
+P	C.4	sampling inverse-CDF 逆变换抽样 累积分布函数反函数 均匀随机数转目标分布 怎么从分布抽样 逆CDF采样 通用抽样方法 单变量采样
+P	C.4.1	normal-sampling 正态分布抽样 标准正态 位置尺度变换 重参数化形式 多变量正态抽样 怎么生成多元高斯样本 协方差矩阵平方根变换
+P	C.4.2	ancestral-sampling 祖先抽样 前向采样 链式分解条件分布 逐层生成 扩散与VAE采样基础 有向图采样 根变量依次条件抽样
+P	C.5	distribution-distance 概率分布距离 监督学习与无监督学习统一视角 分布匹配 散度度量 比较两个分布差异 生成模型目标函数 距离指标概览
+P	C.5.1	KL-divergence Kullback-Leibler 相对熵 KL散度 非负性证明 不对称 支撑集为零发散到无穷 为什么KL非负 分布散度
+P	C.5.2	JS-divergence Jensen-Shannon JS散度 对称散度 平均分布 KL均值 GAN理论基础 解决KL不对称 分布对称距离
+P	C.5.3	Frechet-distance Fréchet距离 最优传输 耦合分布 FID前置 分布间距离 Wasserstein联系 联合耦合最小期望平方距
+P	C.5.4	Gaussian-distance 正态分布间KL散度闭式解 正态Fréchet距离 Wasserstein距离 FID公式 矩阵迹与平方根 高斯KL漏转置勘误 两个多元正态距离

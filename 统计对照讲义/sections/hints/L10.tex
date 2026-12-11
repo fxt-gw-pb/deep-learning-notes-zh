@@ -1,0 +1,6 @@
+\subsection*{第 10 讲}
+\begin{description}
+  \item[练习 \ref{exercise:L10-stab}] 因子是 $1-\eta\lambda$：$\lambda=50$ 时为 $1-2.5=-1.5$，绝对值大于 1，来回振荡并发散；$\lambda=2.5$ 时为 $0.875$，收敛。
+  \item[练习 \ref{exercise:L10-occam}] 一维时 $|\mH|$ 就是曲率，差为 $\tfrac12\ln(50/2.5)=\tfrac12\ln20\approx1.50$，平坦的那个大。
+  \item[练习 \ref{exercise:L10-perm}] 新图的度数矩阵是 $\mathbf P\mathbf D\mathbf P\T$，所以 $(\mathbf P\mathbf D\mathbf P\T)^{-1}(\mathbf P\mA\mathbf P\T+\mI)\mathbf P\mX=\mathbf P\mathbf D^{-1}(\mA+\mI)\mX$（用 $\mathbf P\T\mathbf P=\mI$、$\mI=\mathbf P\mathbf P\T$）。右乘 $\mW$ 不影响行的顺序，ReLU 逐元素作用，也不影响。
+\end{description}

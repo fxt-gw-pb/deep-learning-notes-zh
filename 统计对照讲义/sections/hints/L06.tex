@@ -1,0 +1,6 @@
+\subsection*{第 6 讲}
+\begin{description}
+  \item[练习 \ref{exercise:L06-smoother}] 有效自由度（有效参数个数）。温度 $\to0$ 时每个查询只看与自己最像的键，这里就是它自己，$\mA\to\mI$，迹为 $N$（完全插值）；温度 $\to\infty$ 时权重全为 $1/N$，输出是总均值，迹为 1。
+  \item[练习 \ref{exercise:L06-perm}] $\mQ,\mK,\mV$ 都变成左乘 $\mathbf P$，$\mathbf P\mQ\mK\T\mathbf P\T$ 的逐行 softmax 等于 $\mathbf P\,\operatorname{Softmax}[\mQ\mK\T]\,\mathbf P\T$，再乘 $\mathbf P\mV$ 得 $\mathbf P\mY$（用到 $\mathbf P\T\mathbf P=\mI$）。两句话的词相同，只是顺序不同，输出只是重排，汇总后完全一样：模型分不出来。
+  \item[练习 \ref{exercise:L06-params}] 查询、键、值各 $512\times(8\times64)=262\,144$，输出矩阵 $\mW^{(o)}$ 也是 $512\times512$，共 $4\times262\,144=1\,048\,576$ 个，与 $N$ 无关；$N$ 只影响计算量。
+\end{description}

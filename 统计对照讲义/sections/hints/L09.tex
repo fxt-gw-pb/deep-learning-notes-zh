@@ -1,0 +1,6 @@
+\subsection*{第 9 讲}
+\begin{description}
+  \item[练习 \ref{exercise:L09-vp}] $\operatorname{var}(\vz_t)=(1-\beta_t)\cdot1+\beta_t\cdot1=1$（两项独立）。不缩小时方差逐步累加：$T$ 步后为 $\operatorname{var}(\vx)+\sum_t\beta_t$，会一直变大，文献里称为“方差爆炸”型扩散，与本讲的“方差保持”型相对（书外）。
+  \item[练习 \ref{exercise:L09-tw}] $q(z)=\Normal(0,\tau^2+\sigma^2)$，得分 $-z/(\tau^2+\sigma^2)$。Tweedie：$\E[x\mid z]=z-\sigma^2z/(\tau^2+\sigma^2)=\frac{\tau^2}{\tau^2+\sigma^2}z$，与共轭后验均值（向先验均值 0 收缩，收缩因子 $\tau^2/(\tau^2+\sigma^2)$）完全相同。
+  \item[练习 \ref{exercise:L09-guide}] 取对数后求导，归一化常数与 $\vx$ 无关，求导后消失。$\lambda=0$ 是无条件分布 $p(\vx)$；$\lambda=1$ 时 $p(\vx)p(c\mid\vx)\propto p(\vx\mid c)$，即真正的条件分布。
+\end{description}

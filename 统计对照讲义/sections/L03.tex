@@ -1,0 +1,167 @@
+\clearpage
+\section{正则化、双下降与残差连接}
+\label{sec:L03}
+
+\begin{readbox}
+\textbf{入门（约 30 分钟）}：苹果书第 2 章“实践方法论”（模型偏差、优化问题、过拟合、交叉验证）。
+
+\textbf{Bishop 复习}：4.3 偏差-方差权衡（中译本第 108 页），即 ESL 7.3 的偏倚–方差分解，十分钟翻完。
+
+\textbf{Bishop 精读}：第 9 章“正则化”（第 219–246 页）。
+\begin{itemize}
+  \item 9.1 归纳偏置（第 220 页）：9.1.2 无免费午餐定理；9.1.3 对称性和不变性、9.1.4 等变性（第 222–224 页）是第 4 讲卷积网络的铺垫，要读懂。
+  \item 9.2 权重衰减（第 225 页）：9.2.1 一致性正则化项讲“为什么每层要有自己的 $\lambda$”；9.2.2 广义权重衰减就是 $L_q$ 惩罚（lasso 是 $q=1$）。
+  \item 9.3 学习曲线（第 230 页）：早停法、双重下降（第 231 页）。
+  \item 9.5 残差连接（第 236 页）；9.6 模型平均（第 239 页），含 dropout（第 241 页）。
+\end{itemize}
+\textbf{Bishop 浏览}：9.4 参数共享（第 234 页），软权重共享相当于给权重一个 Gaussian 混合先验。
+
+\textbf{Prince 对照}：第 8 章看图 8.5–8.9（测试误差的来源、偏倚–方差权衡）、图 8.10–8.11（双下降，以及参数更多时插值反而更平滑）；第 9 章看图 9.1（显式正则化）、图 9.3–9.4（梯度下降与随机梯度下降的隐式正则化）、图 9.6（早停）、图 9.7（集成）、图 9.8–9.9（dropout）、图 9.13（数据增强）；第 11 章看图 11.2（层数加多反而变差）、图 11.3（梯度“破碎”）、图 11.4（残差连接）。
+\end{readbox}
+
+\subsection{先建立直觉}
+
+这一讲是你最熟悉的地盘：过拟合、偏倚–方差、岭回归、交叉验证，ESL 第 3、7 章都讲过。深度学习里的正则化大部分能直接翻译过去，但有两件事会让统计直觉“失灵”：
+\begin{enumerate}
+  \item \textbf{参数个数远多于样本量，模型却不一定过拟合}。按 ESL 第 7 章的直觉，$p\gg N$ 时不加惩罚的最小二乘应当一塌糊涂；可深度网络常常把训练误差降到 0（完全插值训练数据），测试误差还不错。这就是“双下降”要回答的问题。
+  \item \textbf{很多正则化是“隐式”的}。没有在目标函数里写惩罚项，正则化却来自训练过程本身：从 0 附近出发、用梯度下降、提前停止、小批量的噪声，都会把解推向“简单”的那一类。
+\end{enumerate}
+统计上的好消息是：偏倚–方差分解本身没有失效，失效的只是“参数个数 = 模型复杂度”这个近似。
+
+\subsection{统计对照}
+
+{\small
+\begin{longtable}{@{}p{3.2cm} p{4.0cm} p{7.3cm}@{}}
+\caption{第 3 讲的统计对照}\label{tab:L03-bridge}\\
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endfirsthead
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+正则化 & 惩罚似然；贝叶斯先验 & 深度学习里“正则化”泛指一切减小测试误差而不只是训练误差的手段，范围比统计里宽 \\
+权重衰减 & 岭回归；零均值 Gaussian 先验下的 MAP & 普通 SGD 下两者完全等价；用 Adam 时“在损失里加 $L_2$”与“每步把权重缩小一点”不再等价，后者叫 AdamW（推导~\ref{der:L03-wd}） \\
+每层单独的 $\lambda$（9.2.1） & 岭回归前要先标准化协变量 & 权重衰减对输入的线性变换不具有不变性，和岭回归一样受量纲影响 \\
+$L_q$ 惩罚（9.2.2） & lasso、桥回归（ESL 3.4.3） & 网络里很少用 $L_1$ 做变量选择，因为单个权重本来就不可识别 \\
+早停 & 岭回归的正则化路径；boosting 的迭代次数（ESL 10.12） & 线性最小二乘中，从 0 出发的梯度下降走 $\tau$ 步，近似于 $\lambda\approx1/(\eta\tau)$ 的岭回归（推导~\ref{der:L03-es}，图~\ref{fig:L03-es}） \\
+验证集 & 交叉验证里的验证折（ESL 7.10） & 网络训练很贵，通常只留一个验证集，不做 $K$ 折；样本少时这样做的方差很大 \\
+双下降 & 偏倚–方差分解；有效自由度（ESL 7.6）；广义逆给出的最小范数解 & 峰出在“刚好能插值”的地方；最优岭惩罚能把峰抹平（图~\ref{fig:L03-dd}） \\
+隐式正则化 & 梯度下降从 0 出发收敛到最小范数解；可分数据上 logistic 回归的方向收敛到最大间隔超平面（ESL 4.5.2、12.2） & 统计里少见的观点：同一个目标函数，用不同算法得到的解泛化能力不同 \\
+dropout & 自适应岭回归：惩罚按 Fisher 信息加权；也像 bagging & 线性模型输入端的 dropout 可以严格推出这个惩罚（推导~\ref{der:L03-dropout}）；深层网络里只是近似 \\
+集成 & bagging、模型平均（ESL 8.7–8.8） & 网络常用“同样数据、不同随机种子”训练多个，效果往往好于自助抽样 \\
+数据增强、输入加噪 & 对不变性的先验；Tikhonov 正则化 & Bishop (1995) 证明输入加小噪声近似于惩罚输出对输入的导数 \\
+标签平滑 & 向均匀分布收缩；给列联表加伪计数 & 防止 logit 趋于无穷，作用类似处理完全分离 \\
+过度自信的预测概率 & 过拟合导致校准斜率 $<1$（ESL 译注卷一的配套译读 Steyerberg 第 15 章，第 255 页） & 温度缩放 = 只估计斜率的 logistic 再校准（图~\ref{fig:L03-cal}） \\
+残差连接 & boosting 逐步叠加残差模型；欧拉法解微分方程 & 但各块是联合训练的，输入是不断变化的中间表示，不是固定的 $\vx$ \\
+软权重共享（9.4.1） & 分层先验，多层模型的收缩 & 权重被拉向少数几个共同的“类中心” \\
+\end{longtable}
+}
+
+\subsection{核心公式与推导}
+
+\paragraph{权重衰减。}在误差函数上加 $\frac\lambda2\vw\T\vw$（Bishop 9.2 节）：
+\[
+  \tilde E(\vw)=E(\vw)+\frac{\lambda}{2}\vw\T\vw .
+\]
+$E$ 是负对数似然时，这正是 $\vw$ 的先验取 $\Normal(\mathbf 0,\lambda^{-1}\mI)$ 时的负对数后验，最小化它得到 MAP 估计；网络只有一层、误差是平方和时，就是岭回归。和岭回归不惩罚截距一样（ESL 3.4.1），实际中通常也不惩罚偏置。
+
+\begin{derivationbox}[推导 1：为什么叫“衰减”，以及 Adam 下为什么不等价]
+\label{der:L03-wd}
+梯度下降一步：$\vw\leftarrow\vw-\eta(\nabla E+\lambda\vw)=(1-\eta\lambda)\vw-\eta\nabla E$。每步先把权重按比例缩小 $1-\eta\lambda$，再沿梯度走，所以叫权重衰减。
+
+Adam 把每个参数的更新除以 $\sqrt{\hat v_i}$（第 2 讲）。把 $\frac\lambda2\vw\T\vw$ 加进损失时，衰减项 $\lambda w_i$ 也被除以 $\sqrt{\hat v_i}$：从每一步看，梯度一直很大的参数收缩得少，梯度小的参数收缩得多。如果真的训练到收敛，停下的点仍是岭回归目标的最小点（梯度为 0 的点与用什么优化器无关）；但深度网络很少训练到收敛，训练路径上的实际收缩就因参数而异了。AdamW 把衰减从梯度里拿出来单独做，$\vw\leftarrow(1-\eta\lambda)\vw-\eta\,\hat{\vmu}/(\sqrt{\hat{\vv}}+\epsilon)$，每步对所有参数按同一比例收缩，这才与 SGD 下的“权重衰减”一致；代价是它的不动点不再是普通岭回归，相当于每个参数的惩罚还乘了 $\sqrt{\hat v_i}$。读论文时看到“weight decay”，要分清是哪一种。
+
+另一个“失灵”：网络里有批量归一化或层归一化时，把某层权重整体放大或缩小不改变网络的输出，权重的大小因此没有意义，权重衰减实际起的作用是改变有效学习率，而不是收缩。
+\end{derivationbox}
+
+\begin{derivationbox}[推导 2：早停近似于岭回归]
+\label{der:L03-es}
+线性最小二乘 $E(\vbeta)=\frac12\|\vy-\mX\vbeta\|^2$，设 $\mX=\mathbf U\mathbf D\mathbf V\T$ 是奇异值分解，奇异值 $d_j$。从 $\vbeta^{(0)}=\mathbf 0$ 出发、学习率 $\eta$ 的梯度下降走 $\tau$ 步后，在第 $j$ 个主成分方向上
+\begin{equation}
+  \mathbf v_j\T\vbeta^{(\tau)}=\bigl[1-(1-\eta d_j^2)^\tau\bigr]\,\frac{\mathbf u_j\T\vy}{d_j}.
+\end{equation}
+由 ESL 式 (3.47) 可得岭回归的对应式：$\mathbf v_j\T\hat{\vbeta}^{\text{ridge}}=\frac{d_j^2}{d_j^2+\lambda}\cdot\frac{\mathbf u_j\T\vy}{d_j}$。两个收缩因子都随 $d_j$ 增大而趋于 1：大奇异值（数据变异大）的方向先学会、几乎不收缩；小奇异值的方向被压得很厉害。$\eta d_j^2$ 很小时 $1-(1-\eta d_j^2)^\tau\approx1-e^{-\tau\eta d_j^2}$，和 $d_j^2/(d_j^2+\lambda)$ 在 $\lambda\approx1/(\eta\tau)$ 时形状相近。所以“训练多少步”扮演了 $1/\lambda$ 的角色，用验证集决定何时停止，就相当于用验证集选 $\lambda$（Bishop 9.3.1 节）。
+
+网络不是线性的，这个结论只是局部近似，但直觉一样：从 0 附近出发，梯度下降先拟合数据里最强的结构，后拟合噪声。
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L03-earlystop-ridge.pdf}
+\caption{同一份模拟数据（$N=80$，6 个相关的标准化协变量）。(a) 岭回归的系数路径，横轴是有效自由度（ESL 7.6 节）。(b) 从 0 出发的梯度下降，横轴是按推导~2 的收缩因子算出的“有效自由度”。两条路径几乎一样。}
+\label{fig:L03-es}
+\end{figure}
+
+\paragraph{双下降。}Bishop 9.3.2 节和 Prince 8.4 节都用图展示：测试误差随模型容量先下降、再上升（经典的 U 形），在模型\emph{刚好}能把训练数据拟合到误差为 0 的地方达到峰值，然后再次下降，甚至低于 U 形的最低点。图~\ref{fig:L03-dd} 用你能完全看懂的模型复现了这件事：第一层权重随机固定、只用最小二乘拟合最后一层的两层网络。这其实就是一个线性回归，协变量是 $p$ 个随机 ReLU 特征。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L03-double-descent.pdf}
+\caption{随机 ReLU 特征回归（模拟数据，$N=100$，5 维输入，噪声标准差 0.3；40 次重复取平均，每次重抽第一层）。只拟合最后一层：$p<N$ 时是普通最小二乘，$p\ge N$ 时取最小范数解 $\hat{\vbeta}=\mX^{+}\vy$，它能完全插值训练数据。(a) 测试误差（这里是相对真实函数的均方误差，不含不可约的噪声方差 $\sigma^2$）在 $p=N$ 处出现尖峰（纵轴截断，峰值高出图外），之后持续下降并低于 $p<N$ 时的最低点；每个 $p$ 都取理论最优 $\lambda$（直接按测试误差挑，是理想化的基准）的岭回归没有峰。(b) 最小范数解的范数也在 $p=N$ 处最大。}
+\label{fig:L03-dd}
+\end{figure}
+
+为什么峰在 $p=N$？$p<N$ 时，最小二乘系数估计的总方差 $\sigma^2\sum_j 1/d_j^2$ 取决于 $\mX$ 的奇异值；$p$ 接近 $N$ 时，$\mX$ 最小的奇异值趋于 0，为了把每个训练点都拟合上，系数必须变得极大（图 (b)），方差爆炸。$p$ 远大于 $N$ 后，能插值数据的解有无穷多个，最小范数解从中挑范数最小的那个，$p$ 越大，可选的余地越多，挑出来的解越“温和”。这里的正则化来自“取最小范数”，从 0 出发的梯度下降恰好收敛到这个解，所以是隐式的。用统计语言总结：
+\begin{itemize}
+  \item 偏倚–方差分解仍然成立，峰是方差项爆炸造成的；
+  \item 参数个数 $p$ 不是复杂度的好度量，真正决定方差的是解的范数、有效自由度这类量；
+  \item 选好 $\lambda$ 的岭回归没有峰，这也说明适当的正则化在任何 $p$ 下都有用。线性回归里双下降的完整理论见 Hastie、Montanari、Rosset 与 Tibshirani (2022, \emph{Annals of Statistics})，作者就是 ESL 的作者。
+\end{itemize}
+要注意，“过参数化反而好”需要条件：信号分散在很多方向上、噪声不太大。低维、高噪声的临床表格数据里，拼命加参数多半还是有害的。
+
+\paragraph{dropout。}Bishop 9.6.1 节：训练时每一步对每个单元独立地以概率 $\rho$ 把它的输出置零（剩下的乘以 $1/(1-\rho)$ 保持期望不变），预测时不再置零。直觉上它是在同时训练 $2^M$ 个共享权重的子网络，预测时取它们的平均（像 bagging）。对线性模型，它还能精确地写成一个惩罚。
+
+\begin{derivationbox}[推导 3：线性回归的 dropout 是加权岭回归]
+\label{der:L03-dropout}
+对第 $n$ 个观测，输入变成 $\tilde x_{nj}=x_{nj}m_{nj}/(1-\rho)$，$m_{nj}\sim\text{Bernoulli}(1-\rho)$ 独立。于是 $\E[\tilde x_{nj}]=x_{nj}$，$\Var(\tilde x_{nj})=x_{nj}^2\,\rho/(1-\rho)$。对掩码求期望：
+\begin{equation}
+  \E_{\mathbf m}\Bigl[\sum_n(y_n-\vbeta\T\tilde{\vx}_n)^2\Bigr]
+  =\sum_n(y_n-\vbeta\T\vx_n)^2+\frac{\rho}{1-\rho}\sum_{j}\beta_j^2\sum_n x_{nj}^2 .
+\end{equation}
+第二项就是岭惩罚，只是每个系数的惩罚权重 $\sum_n x_{nj}^2$ 不同。对 logistic 回归等 GLM，二阶近似下权重变成 Fisher 信息矩阵的对角元（Wager、Wang 与 Liang 2013）。所以 dropout 是一种“按信息量自适应”的收缩。深层网络中这只是近似，dropout 的作用也不止于此。
+\end{derivationbox}
+
+\paragraph{过度自信与校准。}过拟合的模型在训练集上把概率推向 0 和 1，在新数据上就显得过度自信：预测 90\% 的人实际只有 70\% 发生。这就是 ESL 译注卷一配套译读 Steyerberg 第 15 章（第 255 页）里说的校准斜率小于 1。深度网络很常见这个问题。最简单的补救是\emph{温度缩放}：在验证集上估计一个数 $T$，把所有 logit 除以 $T$ 再过 softmax。它就是只估计斜率、不估计截距的 logistic 再校准。图~\ref{fig:L03-cal} 用一个过拟合的 logistic 回归演示，深度网络的情形完全相同。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.56\linewidth]{figures/L03-calibration.pdf}
+\caption{模拟数据：40 个协变量中只有 5 个有效，训练集 $N=200$。直接用最大似然拟合，测试集上预测过于极端（校准斜率远小于 1）。用验证集选 $\lambda$ 的岭回归，或者对最大似然的 logit 做温度缩放（在独立验证集上估计一个斜率），都能把校准曲线拉回对角线附近。图例里的数字是测试集上实际算出的校准斜率。}
+\label{fig:L03-cal}
+\end{figure}
+
+\paragraph{残差连接。}Bishop 9.5 节与 Prince 第 11 章：网络很深时，即使不过拟合，训练误差也会随层数增加而变差（Prince 图 11.2），原因之一是梯度经过几十层的连乘后变得杂乱（图 11.3）。残差连接把每一块写成
+\begin{equation}
+  \vz^{(l+1)}=\vz^{(l)}+F_l\bigl(\vz^{(l)};\vw_l\bigr),
+\end{equation}
+每一块只学习对当前表示的“修正量”。展开得 $\vz^{(L)}=\vz^{(0)}+\sum_{l}F_l(\vz^{(l)})$，看上去很像 boosting：ESL 第 10 章的前向分步加法模型每一步也是“当前拟合 + 一个新的小模型”。区别是 boosting 每一步拟合完就冻结、每棵树都以原始 $\vx$ 为输入；残差网络所有块一起训练，每块的输入是不断变化的中间表示。另一种看法：把 $l$ 看成时间，上式是微分方程 $\mathrm d\vz/\mathrm dt=F(\vz,t)$ 的欧拉离散，这引出了 Bishop 18.3 节的神经常微分方程。
+
+梯度为什么更好传：$\partial\vz^{(l+1)}/\partial\vz^{(l)}=\mI+\partial F_l/\partial\vz^{(l)}$，连乘时总有一条“单位矩阵”通路，梯度不会因为几十个小于 1 的因子相乘而消失。
+
+\begin{pitfallbox}
+\begin{enumerate}
+  \item \textbf{双下降没有推翻偏倚–方差权衡}：分解恒等式永远成立，被推翻的只是“参数越多方差越大”。
+  \item \textbf{“weight decay”有两种}：见推导~1。论文里写 Adam 加 weight decay，可能是 $L_2$ 惩罚，也可能是 AdamW。
+  \item \textbf{dropout 撞名}：在 Fitzmaurice 和 Roback 讲义里，dropout 是纵向研究的“脱落”（一种缺失数据机制），和这里的随机失活毫无关系。
+  \item \textbf{MC dropout 不是严格的贝叶斯区间}：预测时保留 dropout、多次前向得到的离散度，常被当作“不确定性”，但它不随样本量增加按应有的速度收缩，不能当作有覆盖率保证的置信区间或后验区间。需要覆盖率保证时，用验证集做校准或 conformal 预测。
+  \item \textbf{验证集也会“用旧”}：反复看同一个验证集调超参数，验证集上的表现会变得过于乐观，最后的测试集必须只看一次。这与 ESL 7.10.2 节“交叉验证的错误做法”是同一个道理。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{自测}
+
+\begin{exercisebox}{先验与惩罚}{L03-prior}
+如果把权重衰减换成 $\lambda\sum_i|w_i|$，它对应权重的什么先验分布？它在线性回归里叫什么？为什么深度网络里很少用它来做“变量选择”？
+\end{exercisebox}
+
+\begin{exercisebox}{双下降的峰}{L03-peak}
+在图~\ref{fig:L03-dd} 的设定里，如果把训练样本量从 100 增加到 200，测试误差的峰会移到哪里？在峰的左侧附近（如 $p=180$），增加样本量一定会降低测试误差吗？
+\end{exercisebox}
+
+\begin{exercisebox}{温度缩放的局限}{L03-temp}
+温度缩放只有一个参数 $T$。它能修正哪一种校准问题，不能修正哪一种？（提示：想想校准截距和校准斜率。）
+\end{exercisebox}

@@ -1,0 +1,221 @@
+\clearpage
+\section{编码器-解码器与 U-Net}
+\label{sec:L05}
+
+\begin{readbox}
+\textbf{Bishop 精读}：10.5 图像分割（中译本第 270–274 页）。
+\begin{itemize}
+  \item 10.5.1 卷积分割（第 270 页）：为什么不能对每个像素单独切一块图去分类。
+  \item 10.5.2 上采样（第 271 页）：图 10.28 的两种“反池化”，图 10.29 记住最大值位置的做法。
+  \item 10.5.3 全卷积网络（第 272 页）：转置卷积（图 10.30），以及 Bishop 为什么劝你别叫它“反卷积”。
+  \item 10.5.4 U-net 架构（第 273 页，图 10.31）：本讲的主角，只有半页，但每句话都要读懂。
+\end{itemize}
+\textbf{Bishop 浏览}：10.6 风格迁移（第 274 页），式 (10.14) 是内容误差，式 (10.15)–(10.16) 用 Gram 矩阵（特征的协方差）定义风格误差。
+
+\textbf{Prince 对照}：图 10.11–10.13（下采样、上采样、一维转置卷积）、图 10.19–10.20（编码器-解码器做语义分割的结构与结果）、11.5.3 节和图 11.10（U-Net）、图 11.12（沙漏网络：把 U 形结构叠起来）。
+
+本讲没有合适的入门视频，直接从 Prince 图 10.19 和图 11.10 看起，再读 Bishop。
+\end{readbox}
+
+\subsection{先建立直觉}
+
+前四讲的网络都是“一张图进、一个类别出”：输入维数很高，输出维数很低，网络一路做的是\emph{压缩}。可很多任务要求输出和输入一样大：给图像的每个像素分类（语义分割）、给一张模糊图像去噪、把一句话翻译成另一句话。这时网络要先压缩、再展开：
+\begin{itemize}
+  \item \textbf{编码器}（encoder）：一路下采样，空间尺寸变小、通道变多，把“图里有什么”提炼成一个小而抽象的表示；
+  \item \textbf{解码器}（decoder）：一路上采样，把这个表示展开回原来的尺寸，逐像素给出答案。
+\end{itemize}
+问题在于，压缩是有损的：瓶颈处空间分辨率只有原图的十几分之一，“东西的边界到底在哪个像素”这类细节已经丢了，解码器凭空补不回来（图~\ref{fig:L05-ms} 的橙色实线）。U-Net 的办法很朴素：把编码器每一级的特征图直接\emph{拼接}到解码器同一级上（跳跃连接），粗的语义从瓶颈来，细的位置从跳跃连接来。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=1.8mm]},
+  enc/.style={draw=oiblue!80!black, fill=oiblue!22, minimum width=5mm, inner sep=0pt},
+  dec/.style={draw=oiorange!80!black, fill=oiorange!30, minimum width=5mm, inner sep=0pt},
+  bot/.style={draw=black!60, fill=black!12, minimum width=7mm, inner sep=0pt},
+  cat/.style={draw=oiblue!80!black, fill=oiblue!22, minimum width=5mm, inner sep=0pt}]
+% 编码器
+\node[enc, minimum height=22mm] (e1) at (0,0) {};
+\node[enc, minimum height=15mm, minimum width=6.5mm] (e2) at (1.3,-1.7) {};
+\node[enc, minimum height=10mm, minimum width=8mm] (e3) at (2.7,-3.1) {};
+\node[bot, minimum height=6mm, minimum width=10mm] (b) at (4.6,-4.3) {};
+% 解码器
+\node[dec, minimum height=10mm, minimum width=8mm] (d3) at (6.9,-3.1) {};
+\node[cat, minimum height=10mm, minimum width=8mm, anchor=east] (c3) at (d3.west) {};
+\node[dec, minimum height=15mm, minimum width=6.5mm] (d2) at (8.5,-1.7) {};
+\node[cat, minimum height=15mm, minimum width=6.5mm, anchor=east] (c2) at (d2.west) {};
+\node[dec, minimum height=22mm] (d1) at (9.9,0) {};
+\node[cat, minimum height=22mm, anchor=east] (c1) at (d1.west) {};
+\node[draw=black!60, fill=oigreen!25, minimum height=22mm, minimum width=3mm, inner sep=0pt] (out) at (11.1,0) {};
+% 主路径
+\draw[->, black!70] (e1.south) |- node[pos=0.75, below, black!70] {下采样} (e2.west);
+\draw[->, black!70] (e2.south) |- (e3.west);
+\draw[->, black!70] (e3.south) |- (b.west);
+\draw[->, black!70] (b.east) -| node[pos=0.25, below, black!70] {上采样} (d3.south);
+\draw[->, black!70] (d3.east) -| (d2.south);
+\draw[->, black!70] (d2.east) -| (d1.south);
+\draw[->, black!70] (d1.east) -- node[above, black!70] {$1\times1$} (out.west);
+% 跳跃连接
+\draw[->, oiblue, dashed] (e1.east) -- node[above] {复制并拼接} (c1.west);
+\draw[->, oiblue, dashed] (e2.east) -- (c2.west);
+\draw[->, oiblue, dashed] (e3.east) -- (c3.west);
+% 标注
+\node[black!75, above=1mm of e1] {输入};
+\node[black!75, above=1mm of out, align=center] {逐像素\\类别概率};
+\node[black!75, below=1mm of b] {瓶颈：分辨率最低、通道最多};
+\node[oiblue!80!black, align=center] at (0.9,-3.9) {编码器\\（收缩路径）};
+\node[oiorange!80!black, align=center] at (9.6,-3.9) {解码器\\（扩张路径）};
+\end{tikzpicture}
+\caption{U-Net 示意图。方块的高代表空间尺寸，宽代表通道数。蓝色是编码器各级的特征图，橙色是解码器上采样得到的特征图；虚线把编码器的特征图原样复制过去，与解码器同一级的特征图沿通道方向拼接（拼接后方块变宽），再做卷积。最后用 $1\times1$ 卷积把通道数变成类别数，经 softmax 得到每个像素的类别概率。}
+\label{fig:L05-unet}
+\end{figure}
+
+\subsection{“编码器”“解码器”在不同地方指什么}
+
+组会上这两个词出现得很多，但指的东西不完全一样。共同点只有一个：编码器把输入变成一个内部表示，解码器把内部表示变成输出。
+
+{\small
+\begin{longtable}{@{}p{2.8cm} p{5.6cm} p{6.0cm}@{}}
+\caption{“编码器”和“解码器”的几种用法}\label{tab:L05-enc}\\
+\toprule
+场合 & 编码器 & 解码器 \\
+\midrule
+\endfirsthead
+\toprule
+场合 & 编码器 & 解码器 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+U-Net、语义分割（本讲） & 下采样的卷积路径，输出多个尺度的特征图 & 上采样的卷积路径，结合跳跃连接输出逐像素的预测 \\
+自编码器、VAE（第 8 讲） & 把 $\vx$ 压缩成低维的 $\vz$；VAE 里是近似后验 $q(\vz\mid\vx)$ & 由 $\vz$ 重建 $\vx$；VAE 里是生成模型 $p(\vx\mid\vz)$ \\
+Transformer（第 7 讲） & 每个 token 能看到全部 token 的注意力层堆叠，如 BERT & 每个 token 只能看到它前面 token 的注意力层堆叠，逐个生成输出，如 GPT \\
+“预训练编码器”“骨干网络” & 在大数据上训练好的网络去掉输出层，拿来给新数据抽特征（第 1 讲的表示学习） & 接在后面、针对新任务训练的小网络，有时只是一个线性层 \\
+\end{longtable}
+}
+
+\subsection{统计对照}
+
+{\small
+\begin{longtable}{@{}p{3.2cm} p{4.0cm} p{7.3cm}@{}}
+\caption{第 5 讲的统计对照}\label{tab:L05-bridge}\\
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endfirsthead
+\toprule
+深度学习的说法 & 你学过的说法 & 对应在哪里成立、在哪里失效 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+语义分割 & 每个像素一个多分类 GLM，所有像素共用参数 & 协变量是以这个像素为中心的整幅图像，所以“邻居的信息”通过输入进入模型 \\
+逐像素交叉熵之和 & 独立工作相关下的复合似然（GEE，Fitzmaurice 第 13 章） & 每个像素的边际概率可以估得好，但像素间的相关完全没建模；不能把像素当独立观测去算面积、体积的标准误 \\
+瓶颈 & 降维；线性时就是降秩回归（ESL 3.7，卷一第 98 页） & 线性编码器加线性解码器，在平方误差下等价于降秩回归，重建输入时就是主成分（第 8 讲） \\
+下采样、池化 & 把数据粗化：分组求均值 & 见第 4 讲；步长为 2 的卷积也起同样作用 \\
+上采样 & 插值：最近邻是分段常数，双线性是分段线性 & 转置卷积是“可学习的插值”，不是卷积的逆（推导~\ref{der:L05-tconv}） \\
+跳跃连接（拼接） & 把不同分辨率的派生变量一起放进模型 & 拼接后接卷积，等于对两组变量做一般的线性组合；残差连接（第 3 讲）是“相加”，相当于把两组系数限定为相等，更受约束 \\
+粗表示 + 跳跃细节 & 多分辨率分解：粗趋势加逐级的细节残差 & 图~\ref{fig:L05-ms} 用固定的平均和插值演示；U-Net 里每一级怎样组合是学出来的 \\
+带权交叉熵（给少数类更大权重） & 病例对照抽样；加权 logistic 回归 & 权重比 $w_1/w_0$ 会让 logit 整体平移 $\ln(w_1/w_0)$，预测概率系统性偏高，要用先验校正把截距移回来 \\
+Dice 损失 & 无统计对应；它\emph{不是}恰当评分规则 & 最优解把概率压成 0 或 1，概率不再有频率含义（推导~\ref{der:L05-dice}，图~\ref{fig:L05-dice}） \\
+Dice 系数（评价指标） & F1 分数：灵敏度与阳性预测值的调和平均 & 不用真阴性，所以和阳性预测值一样依赖前景所占比例：小目标上 Dice 普遍偏低，不同数据集之间不好直接比 \\
+IoU（交并比） & Jaccard 系数 & 与 Dice 一一对应：$\text{Dice}=2J/(1+J)$ \\
+风格迁移的 Gram 矩阵（10.6） & 各通道特征在所有位置上的（未中心化的）协方差矩阵 & “内容”要求特征在同一位置相同；“风格”只要求二阶矩相同，与位置无关 \\
+\end{longtable}
+}
+
+\subsection{核心公式与结构}
+
+\paragraph{分割网络的输出与损失。}有 $C$ 个类别时，网络对第 $n$ 张图的每个像素 $(i,j)$ 输出一个概率向量 $\vy_{nij}=\softmax(\va_{nij})$，损失是所有像素交叉熵之和：
+\begin{equation}
+  E(\vw)=-\sum_{n}\sum_{i,j}\sum_{k=1}^{C}t_{nijk}\ln y_{nijk}.
+  \label{eq:L05-ce}
+\end{equation}
+这和第 1 讲的多分类交叉熵一模一样，只是“观测”从一张图变成了一个像素。像素之间显然不独立，但这不妨碍用式 \eqref{eq:L05-ce} 估计边际概率，道理和 GEE 用独立工作相关也能得到一致的回归系数相同。要注意的只是不能再把它当完整的似然：像素级的“样本量”是虚的，推断的单位是图像（或图像所属的对象）。
+
+\paragraph{上采样与转置卷积。}Bishop 10.5.2–10.5.3 节给了三种把特征图放大的方法：把每个值复制到 $2\times2$ 的格子里（类似平均池化的反操作）；只放在记下来的最大值位置、其余填 0（最大池化的反操作）；以及\emph{可学习}的转置卷积。
+
+\begin{derivationbox}[推导 1：转置卷积就是转置矩阵，以及棋盘格从哪里来]
+\label{der:L05-tconv}
+第 4 讲说过，一维卷积可以写成矩阵乘法 $\vz=\mW\vx$。步长为 2 时，$\mW$ 的行数约为列数的一半，每一行的非零元素比上一行右移两格。转置卷积用的是 $\mW\T$：$\tilde\vx=\mW\T\vz$，输入短、输出长。第 $j$ 个输出 $\tilde x_j=\sum_i W_{ij}z_i$，等于“所有覆盖到位置 $j$ 的输入”乘上核里相应的权重再相加。
+
+两点要分清：
+\begin{enumerate}
+  \item $\mW\T$ 不是 $\mW$ 的逆。一般 $\mW\T\mW\neq\mI$，下采样丢掉的信息转置卷积补不回来，它只是一个形状合适、系数可学的插值。所以 Bishop 不赞成叫它“反卷积”：数学上的反卷积是求逆。
+  \item 核宽 $k$ 不能被步长 $s$ 整除时，不同输出位置被覆盖的次数不一样（核宽 3、步长 2 时是 $1,2,1,2,\dots$），即使所有输入都相同，输出也会一高一低地交替，二维时就成了棋盘格（图~\ref{fig:L05-cb}）。网络可以学着抵消它，但往往抵消不干净。核宽取步长的整数倍，或者改成“先插值放大、再做普通卷积”，就能避免。
+\end{enumerate}
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L05-checkerboard.pdf}
+\caption{转置卷积的覆盖次数（解析计算，所有输入和权重都取 1）。(a) 一维：核宽 3、步长 2 时覆盖次数在 1 和 2 之间交替；核宽 4、步长 2 时内部各位置都被覆盖 2 次。(b)(c) 二维时覆盖次数是两个方向的乘积，核宽 3 得到棋盘格，核宽 4 内部均匀（已去掉边缘两行两列）。}
+\label{fig:L05-cb}
+\end{figure}
+
+\paragraph{U-Net。}Bishop 10.5.4 节只有一段话，要点有三：(1) 下采样让通道数可以增加而网络不至于太大，代价是丢掉位置信息；(2) 每个下采样层都有一个对应的上采样层，前者最后的特征图\emph{拼接}到后者开头的特征图上；(3) 最后一层用 $1\times1$ 卷积把通道数变成类别数，再接 softmax。图~\ref{fig:L05-unet} 是它的结构，图~\ref{fig:L05-ms} 用一维信号说明跳跃连接为什么必要：只靠瓶颈，宽的结构（台阶的大致位置）还在，窄的结构（宽 4 个点的尖峰）和边缘的准确位置都丢了；逐级把各尺度的细节加回来，才能完整还原。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L05-multiscale.pdf}
+\caption{一维多尺度分解（模拟信号，长 128）。每级两两求平均、长度减半，共四级，瓶颈长 8；每级记下“本级减去下一级放大后”的差，作为该级的细节。只用瓶颈再逐级放大（橙色实线），只剩粗轮廓；加回两级较粗的细节（黄色虚线），台阶位置已大致对上，但窄峰仍然模糊；四级细节全部加回（蓝色），完整还原。U-Net 的跳跃连接起的就是送回细节的作用，只是“怎样粗化、怎样组合”都由网络学出来。}
+\label{fig:L05-ms}
+\end{figure}
+
+\paragraph{为什么分割常用 Dice 损失，以及它的问题。}很多分割任务前景只占很小比例，逐像素交叉熵会被大量“容易的背景像素”主导，网络倾向于把小目标整个预测成背景。于是常把评价指标 Dice 系数直接拿来当损失：
+\begin{equation}
+  \text{soft Dice}=\frac{2\sum_i y_i t_i}{\sum_i y_i+\sum_i t_i},
+\end{equation}
+其中 $y_i$ 是预测概率，$t_i\in\{0,1\}$ 是标注。它看的是前景的重合程度，与背景像素有多少无关，所以对类别不平衡不敏感。代价在于它不是恰当评分规则。
+
+\begin{derivationbox}[推导 2：交叉熵是恰当评分规则，soft Dice 不是]
+\label{der:L05-dice}
+设像素 $i$ 是前景的真实概率是 $\pi_i$（例如几位标注者对边界有分歧）。\emph{恰当评分规则}是指：期望得分在预测等于真实概率时最优。
+
+\textbf{交叉熵}：$\E[-t_i\ln y_i-(1-t_i)\ln(1-y_i)]=-\pi_i\ln y_i-(1-\pi_i)\ln(1-y_i)$，对 $y_i$ 求导并令其为 0 得 $y_i=\pi_i$。所以交叉熵训练出来的概率是校准的，这也是第 3 讲的校准讨论能成立的前提。
+
+\textbf{soft Dice}：像素很多时分母集中在期望附近，期望 Dice 近似为
+\[
+  \bar D(\vy)\approx\frac{2\sum_i y_i\pi_i}{\sum_i y_i+\sum_i\pi_i}.
+\]
+固定其他像素，只看 $y_j$：分子分母都是 $y_j$ 的线性函数，这样的比值对 $y_j$ 单调，最优值只能在端点 0 或 1 取到。求导可知 $\partial\bar D/\partial y_j$ 的符号与 $\pi_j-\bar D/2$ 相同，所以最优解是
+\[
+  y_j^*=\begin{cases}1,&\pi_j>\bar D^*/2,\\0,&\pi_j<\bar D^*/2,\end{cases}
+\]
+其中 $\bar D^*$ 是能达到的最大期望 Dice。也就是说，Dice 损失把真实概率按 $\bar D^*/2$（通常小于 0.5）一刀切成 0 和 1：输出不再是概率，边界区域里的不确定性被抹掉了；而且切点低于 0.5，被判为前景的像素比按 0.5 切分时更多；在本例这种边界概率大致对称的情形下，预测的前景大小偏大（边界概率普遍很低、分布偏斜时也可能偏小）。图~\ref{fig:L05-dice} 是数值验证：最优解的期望 Dice 为 0.91，台阶恰好落在 $\pi$ 从 0.467 降到 0.433 的两个像素之间，与 $\bar D^*/2=0.453$ 一致。
+\end{derivationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/L05-dice-ce.pdf}
+\caption{一维截面上的模拟：前 25 个像素一定是前景，之后 30 个像素是前景的概率线性降到 0（标注不确定的边界带），再往后一定是背景。从这个分布抽 4000 组标注，分别求使期望交叉熵最小、期望 soft Dice 最大的预测。(a) 交叉熵的最优预测就是真实概率；soft Dice 的最优预测是一个 0–1 台阶。(b) 把预测概率加起来作为前景大小：交叉熵等于真实期望值 40.5，soft Dice 偏大（42.0）。}
+\label{fig:L05-dice}
+\end{figure}
+
+实际中常把交叉熵和 Dice 损失加在一起用，兼顾小目标和概率的意义。需要可靠的概率（比如要据此算风险、或者在边界上表达不确定性）时，不要只用 Dice 损失训练出来的输出。
+
+\paragraph{风格迁移（选读）。}Bishop 10.6 节：拿一个训练好的分类网络，在某一层上，“内容”用各位置的特征值描述，“风格”用 Gram 矩阵描述，它的第 $(k,k')$ 个元素是通道 $k$ 和通道 $k'$ 的特征在所有位置上乘积之和，也就是未中心化的协方差（差一个常数倍，书上把这个常数放在式 (10.16) 的系数里）。对所有位置求和就把位置信息丢掉了，只留下“哪些特征倾向于一起出现”，这正是我们直觉里的笔触、色调。
+
+\begin{pitfallbox}
+\begin{enumerate}
+  \item \textbf{转置卷积不是逆运算}：见推导~1。“反卷积”这个叫法在论文里很常见，读到时知道它指的是转置卷积即可。
+  \item \textbf{U-Net 的拼接不是残差连接}：残差连接是逐元素相加，要求两边形状相同；U-Net 是沿通道拼接，拼接后通道数变成两者之和。
+  \item \textbf{像素数不是样本量}：一张图几十万个像素，但它们来自同一张图、高度相关。比较两个分割模型时，先在每张图（或每个对象）上算出 Dice，再以图（或对象）为单位做配对比较，就像纵向数据先汇总到个体再分析。
+  \item \textbf{Dice 损失训练出的“概率”不能当概率用}：见推导~2。阈值取 0.5 还是 0.3，对它几乎没有影响，因为输出本来就接近 0 或 1。
+  \item \textbf{带权交叉熵会破坏校准}：和病例对照研究里的截距一样，权重改变了“患病率”，要事后校正截距。
+\end{enumerate}
+\end{pitfallbox}
+
+\subsection{自测}
+
+\begin{exercisebox}{Dice 与 F1}{L05-f1}
+用混淆矩阵的四个格子 TP、FP、FN、TN 写出 Dice 系数（把每个像素当一个观测），说明它是灵敏度和阳性预测值的调和平均。为什么它不受 TN 的影响？
+\end{exercisebox}
+
+\begin{exercisebox}{形状的计算}{L05-shape}
+输入 $256\times256$，U-Net 有 4 次 $2\times2$ 最大池化，每次池化后通道数翻倍，第一级是 64 个通道。瓶颈处的空间尺寸和通道数是多少？第一级的跳跃连接拼接后有多少个通道？（假设所有卷积都填充、不改变尺寸；解码器每次上采样后通道数减半。）
+\end{exercisebox}
+
+\begin{exercisebox}{带权交叉熵与截距}{L05-weight}
+训练时前景像素的损失乘以 $w_1=9$，背景乘以 $w_0=1$。如果网络足够灵活，它在测试时给出的前景概率 $\hat y$ 与真实概率 $\pi$ 是什么关系？怎样把 $\hat y$ 校正回 $\pi$？
+\end{exercisebox}

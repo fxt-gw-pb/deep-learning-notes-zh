@@ -1,0 +1,136 @@
+\section*{使用说明}
+\addcontentsline{toc}{section}{使用说明}
+
+\subsection*{这套讲义是什么}
+
+它不是教材，也不是翻译，而是读教材时放在手边的“导读 + 翻译词典”。深度学习的大部分概念，在统计里都有一个你已经熟悉的“近亲”：交叉熵是负对数似然，权重衰减是岭回归，变分自编码器的目标函数就是 EM 算法里的那个下界。找到这些近亲，新东西就只剩下真正新的那一小部分。但近亲不等于同一个人，每讲都会说清对应在哪里失效，免得用统计直觉去套不适用的地方。
+
+用到的书：
+\begin{itemize}
+  \item \textbf{主读}：Bishop \& Bishop《深度学习：基础与概念》中译本（人民邮电出版社，邹欣、阮思捷、刘志毅、王树良译），本地文件 \texttt{DeepLearning/教材/Bishop-Bishop\_深度学习-基础与概念\_中译本.pdf}。讲义里写“中译本第 $p$ 页”指书上印的页码；这份扫描版 PDF 的页码 $= p + 30$。中译本的节号、式号、图号与英文原版一致，读英文版也能对上。
+  \item \textbf{对照}：Prince《Understanding Deep Learning》（本地 v5.0.3 英文 PDF）。这本书最大的价值是图，讲义会直接写“看 Prince 图 3.5”。本地还有中译本《理解深度学习》（\texttt{DeepLearning/教材/Prince\_理解深度学习\_中译本.pdf}），章节号、图号与英文版相同，英文吃力时直接看中译本。
+  \item \textbf{入门}：李宏毅《深度学习教程》（苹果书，本地有）；3Blue1Brown 深度学习系列视频（B 站有中文版）。每讲开头先花半小时看它们，脑子里有了画面再读 Bishop。
+\end{itemize}
+
+\subsection*{每讲的结构}
+
+\begin{enumerate}
+  \item \textbf{本讲读什么}：Bishop 的精读节和可跳节、Prince 的对照章节和图、入门材料。
+  \item \textbf{先建立直觉}：不用公式说清这一讲在解决什么问题。
+  \item \textbf{统计对照}：一张对照表，加几个推导框把最重要的对应写严格。
+  \item \textbf{核心公式与结构}：用 Bishop 的记号把关键公式和网络结构过一遍，只讲“每一项是什么、为什么这样设计”。
+  \item \textbf{读书时容易卡住的地方}。
+  \item \textbf{自测}：至多 3 题，提示在附录。
+\end{enumerate}
+补充图都用模拟数据画，生成脚本在 \texttt{code/supfig\_L<讲号>.py}。
+
+\subsection*{10 讲总览}
+
+每周约 6–8 小时。“Bishop”一栏的页码是中译本印刷页。
+
+\begin{center}
+\small
+\begin{tabular}{@{}c p{3.6cm} p{4.3cm} p{3.2cm}@{}}
+\toprule
+讲 & 主题 & Bishop 中译本 & Prince 对照 \\
+\midrule
+1 & 从 GLM 到神经网络 & 第 6 章（149），第 1、4、5 章速览 & 第 3–5 章 \\
+2 & 训练：梯度下降与反向传播 & 第 7–8 章（181–218） & 第 6–7 章 \\
+3 & 正则化、双下降、残差连接 & 第 9 章（219–246） & 第 8–9 章，11.1–11.4 \\
+4 & 卷积网络 & 10.1–10.4（247–270） & 第 10 章 \\
+5 & 编码器-解码器与 U-Net & 10.5–10.6（270–275） & 10.4、10.5.3、11.5.3 \\
+6 & 循环网络与自注意力 & 12.1–12.2（305–326） & 12.1–12.4（循环网络只有图 12.19） \\
+7 & Transformer 的三种结构与 ViT & 12.3–12.4（326–343） & 12.5–12.10 \\
+8 & 自编码器与变分自编码器 & 15.4、16.2–16.4、第 19 章 & 第 17 章 \\
+9 & 扩散模型（GAN、流模型选读） & 第 20 章（493–516） & 第 18 章（第 15–16 章选读） \\
+10 & 深度学习为什么有效；图神经网络 & 第 13 章（图神经网络，选读） & 第 20 章；第 13 章（选读） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Bishop 里可以跳过或只翻的章：第 2–3 章（概率、标准分布）、第 4–5 章（单层网络做回归和分类，即线性回归、logistic 回归、判别分析，只需熟悉记号）、第 11 章（概率图模型）、第 14 章（采样）、第 15 章（离散潜变量与 EM）、第 16.1–16.2 节（PCA、因子分析），这些你在 ESL 和 GLM 里都学过。第 17–18 章（GAN、标准化流）放在第 9 讲选读。
+
+\subsection*{记号对照}
+
+Bishop 的记号和 ESL、Dobson 不同，最容易混的是“$y$”：在 Bishop 里 $y$ 是模型的输出（预测值），观测到的结局叫目标 $t$（target）。
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+含义 & Bishop & ESL & Dobson（GLM） \\
+\midrule
+输入（协变量）向量 & $\vx$，维数 $D$ & $X$，维数 $p$ & $\vx_i$ \\
+观测到的结局 & 目标 $t$ 或 $\vt$ & $y$，$Y$ & $y_i$ \\
+模型给出的预测 & $y(\vx,\vw)$ & $\hat f(x)$，$\hat y$ & $\hat{\mu}_i$ \\
+参数 & 权重 $\vw$（含偏置 $w_0$） & $\beta$ & $\vbeta$ \\
+样本量 & $N$ & $N$ & $N$ \\
+线性组合 & 预激活 $a=\vw\T\vx$ & 线性预测 & 线性预测 $\eta=\vx\T\vbeta$ \\
+输出层的变换 & 输出激活函数 $f(a)$ & $g^{-1}$ & 连接函数之逆 $g^{-1}(\eta)$ \\
+优化的目标 & 误差函数 $E(\vw)$ & 损失、RSS & $-\ell(\vbeta)$，或偏差 $D/2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{译名对照}
+
+本讲义的译名与你的 GLM/LMM、生存分析、ESL 三套讲义一致。Bishop 中译本有几处译法不同，读书时对照下表：
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+英文 & 本讲义 & Bishop 中译本 \\
+\midrule
+bias（统计意义：估计量的系统误差） & 偏倚 & 偏差 \\
+bias（截距参数） & 偏置 & 偏置 \\
+deviance & 偏差 & （书中少用） \\
+logistic & logistic & 逻辑斯谛 \\
+canonical link function & 典则连接函数 & 规范连接函数 \\
+Gaussian mixture & Gaussian 混合 & 高斯混合 \\
+Hessian matrix & Hessian 矩阵 & 黑塞矩阵 \\
+recurrent neural network（RNN） & 循环神经网络 & 递归神经网络 \\
+double descent & 双下降 & 双重下降 \\
+masked autoencoder & 掩码自编码器 & 掩蔽自编码器 \\
+amortized inference & 摊销推断 & 摊销推理 \\
+token & token & token \\
+\bottomrule
+\end{tabular}
+\end{center}
+最要紧的是第一行：中译本 4.3 节标题“偏差-方差权衡”就是 ESL 7.3 节的“偏倚–方差分解”，不要和 GLM 里的偏差（deviance）混起来。
+
+\subsection*{同名异义：两边意思不一样的词}
+
+下面这些词统计和深度学习都用，意思却不同，读书时最容易被带偏：
+
+{\small
+\begin{longtable}{@{}p{2.6cm} p{5.2cm} p{6.6cm}@{}}
+\toprule
+词 & 统计里的意思 & 深度学习里的意思 \\
+\midrule
+\endfirsthead
+\toprule
+词 & 统计里的意思 & 深度学习里的意思 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+inference & 推断：由样本推断总体参数，带标准误和区间 & 用训练好的模型给新数据算预测（中文常译“推理”），不涉及不确定性 \\
+score（得分） & 对数似然对\emph{参数}的导数 $\nabla_{\vtheta}\ln p$ & 扩散模型里指对数密度对\emph{数据}的导数 $\nabla_{\vx}\ln p(\vx)$（第 9 讲）；也泛指模型输出的打分 \\
+dropout & 纵向研究里的脱落（一种缺失） & 训练时随机把一部分单元的输出置零的正则化方法（第 3 讲），中文也叫“随机失活” \\
+bias & 偏倚 & 多指偏置（截距参数） \\
+kernel & 核函数：核平滑、核方法（ESL 第 6、12 章） & 多指卷积核，即一小块共享的权重（第 4 讲） \\
+logits & logit 是对数优势 $\ln\{p/(1-p)\}$ & softmax 之前的未归一化得分 $a_k$：它等于 $\ln p_k$ 加一个各类公共的常数，所以两类之差 $a_k-a_j$ 是对数优势；二分类用 sigmoid 时，唯一的那个 logit 就是对数优势 \\
+validation & 验证：常指外部验证，模型在新人群中的表现 & 验证集：从训练数据里留出、用来调超参数和决定何时停止训练的部分，相当于交叉验证里的“验证折” \\
+regression & 回归模型（含 logistic 回归） & 只指结局是连续变量的任务，与“分类”相对 \\
+hyperparameter & 调节参数，如岭回归的 $\lambda$ & 学习率、层数、批量大小等人为设定、不由梯度下降学习的量 \\
+sample & 样本：一组观测 & 常指单个观测；生成模型里的“采样”指从模型中抽一个新数据 \\
+feature map & 核方法里的特征映射 $\vphi(\vx)$ & 卷积层输出的一张“特征图”（第 4 讲） \\
+normalization & 少用；容易误解成“正态化” & 标准化，减均值除标准差（第 2 讲） \\
+prior & 先验分布 & 也泛指架构带来的“归纳偏置”，比如卷积网络对平移的假设 \\
+\end{longtable}
+}
+
+\subsection*{和你已有讲义的联系}
+
+对照表里常会写“见 ESL 译注卷一 3.4 节（第 73 页）”或“见 Dobson 译注第 3 章”。这些都是你已经学过的内容，遇到对应时回去翻一眼，比重新理解新概念快得多。各讲义的位置见 \texttt{self-learning/AGENTS.md}。

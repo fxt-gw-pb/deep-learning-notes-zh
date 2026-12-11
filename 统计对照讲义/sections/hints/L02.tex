@@ -1,0 +1,6 @@
+\subsection*{第 2 讲}
+\begin{description}
+  \item[练习 \ref{exercise:L02-cost}] 梯度下降一步约 $O(NP)$；IRLS 要算 $\mX\T\mathbf{W}\mX$（约 $O(NP^2)$）再解方程（$O(P^3)$）。$P=10$ 时 IRLS 几步就收敛，明显更好；$P=10^6$ 时 IRLS 连矩阵都存不下。
+  \item[练习 \ref{exercise:L02-batch}] 标准差约减半（$\sqrt{32/128}=1/2$）；每个 epoch 的步数变为原来的 $1/4$。
+  \item[练习 \ref{exercise:L02-bn}] 那样一个人的预测值会随同批其他人而变，一次只预测一个人时方差甚至算不出来；所以预测时用训练期间累积的均值和方差，把它当作固定的参数。
+\end{description}

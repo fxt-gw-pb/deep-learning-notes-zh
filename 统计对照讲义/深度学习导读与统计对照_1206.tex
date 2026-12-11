@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+% 深度学习导读与统计对照：10 讲。编译：python3 build.py
+\AddToHook{package/projlib-language/before}{\RequirePackage{fvextra}}
+\documentclass[11pt,a4paper,plain,CN,colored-proof=false,
+  load-custom-latin-font-file=pku-font-latin.tex,
+  load-custom-math-font-file=pku-font-math.tex,
+  load-custom-cjk-font-file=pku-font-cjk.tex]{einfart}
+\input{settings}
+\renewcommand{\PKUDocumentType}{notes}
+\renewcommand{\PKUShortTitle}{深度学习导读与统计对照}
+\renewcommand{\PKUSubtitle}{配 Bishop《深度学习：基础与概念》与 Prince《Understanding Deep Learning》}
+\usepackage{pku-notes}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage{longtable}
+\input{sections/macros}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+
+\title{深度学习导读与统计对照}
+\author{自学讲义}
+\date{2026 年 12 月}
+
+\begin{document}
+\MakeNotesTitle
+\begin{notesabstract}
+这是一套给统计背景读者的深度学习导读，共 10 讲，每讲对应一周的阅读量。
+它不重复教材，只做三件事：告诉你这周读 Bishop 哪几节、对照 Prince 哪几张图；
+把新概念翻译成你在 GLM、多层模型、生存分析和 ESL 里已经学过的统计语言，并说明这种对应在哪里成立、在哪里失效；
+用补充图和少量推导把最容易卡住的地方讲透。
+\end{notesabstract}
+\tableofcontents
+
+\input{sections/L00}
+\input{sections/L01}
+\InputIfFileExists{sections/L02}{}{}
+\InputIfFileExists{sections/L03}{}{}
+\InputIfFileExists{sections/L04}{}{}
+\InputIfFileExists{sections/L05}{}{}
+\InputIfFileExists{sections/L06}{}{}
+\InputIfFileExists{sections/L07}{}{}
+\InputIfFileExists{sections/L08}{}{}
+\InputIfFileExists{sections/L09}{}{}
+\InputIfFileExists{sections/L10}{}{}
+
+\appendix
+\InputIfFileExists{sections/A1_master}{}{}
+\InputIfFileExists{sections/A2_hints}{}{}
+\end{document}

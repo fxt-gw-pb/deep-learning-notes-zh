@@ -1,0 +1,37 @@
+# 只上传自己写的学习材料（私有仓库 fxt-gw-pb/deep-learning-notes-zh，2026-12-11 建）
+# 原书与第三方资料不进仓库：原书 PDF、官方配套、cs231n 与 MIT 课程副本
+/教材/
+/cs231n.github.io-master/
+/mit-deeplearning/
+
+# 书库：两本书的识别稿、图、英文版、官方解答受版权保护，不上传；
+# 只保留自己写的导航、勘误、检索词、说明和维护脚本
+/书库/*
+!/书库/说明.md
+!/书库/勘误.md
+!/书库/检索词.tsv
+!/书库/Bishop/
+!/书库/Prince/
+/书库/Bishop/*/*
+/书库/Prince/*/*
+!/书库/Bishop/*/00_导航.md
+!/书库/Prince/*/00_导航.md
+!/书库/_维护/
+/书库/_维护/*
+!/书库/_维护/测试.py
+!/书库/_维护/校对/
+
+# 编译中间文件
+generated/
+build/
+_preview/
+__pycache__/
+.DS_Store
+*.pyc
+*.aux
+*.log
+*.xdv
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

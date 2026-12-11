@@ -1,0 +1,6 @@
+\subsection*{第 8 讲}
+\begin{description}
+  \item[练习 \ref{exercise:L08-kl}] 一维时 $\KL=\frac12(\mu^2+\sigma^2-1-\ln\sigma^2)$。$\mu=0,\sigma=1$ 时为 0；$\mu$ 偏离 0 时按 $\mu^2/2$ 增加；$\sigma\to0$ 时 $-\ln\sigma^2\to\infty$。所以编码器不能把各个观测的后验均值拉得很开，也不能把后验压成一个点（那样就退化成普通自编码器）。
+  \item[练习 \ref{exercise:L08-linear}] 均值 $\mathbf M^{-1}\mW\T(\vx-\vmu)$，协方差 $\sigma^2\mathbf M^{-1}$，$\mathbf M=\mW\T\mW+\sigma^2\mI$：均值是 $\vx$ 的线性函数，协方差与 $\vx$ 无关，线性编码器能精确表示（若编码器只给对角协方差，取 $\mW$ 各列正交即可，见正文），缺口为 0，ELBO 等于对数似然。
+  \item[练习 \ref{exercise:L08-ln2}] 两峰各占一半概率，所以在 $q$ 的支撑上 $q=2p$，$\KL(q\,\|\,p)=\int q\ln(q/p)=\int q\ln2=\ln2$。
+\end{description}
